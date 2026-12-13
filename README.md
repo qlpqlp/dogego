@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **Use [DogeGo-org/dogego](https://github.com/DogeGo-org/dogego).** That is the repository for source, issues, and releases. [qlpqlp/dogego](https://github.com/qlpqlp/dogego) is the previous location.
+
 # DogeGo
 
 > [!NOTE]
