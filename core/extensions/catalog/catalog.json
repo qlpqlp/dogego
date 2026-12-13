@@ -1,6 +1,6 @@
 {
   "catalog_version": 1,
-  "updated": "2026-09-04",
+  "updated": "2026-12-13",
   "source": "https://github.com/dogego-org/dogego",
   "extensions": [
     {
@@ -12,7 +12,7 @@
       "homepage": "https://github.com/dogego-org/dogego",
       "repository": "https://github.com/dogego-org/dogego/tree/main/core/extensions/catalog/doginals",
       "download_url": "https://raw.githubusercontent.com/dogego-org/dogego/main/core/extensions/catalog/doginals/dist/doginals.zip",
-      "sha256": "ba1211939f65f3f6f08b26349f5f6cebf4fc2fa8e1a9e9fb7e5d2de11e6ebfdc",
+      "sha256": "4d6ea7e1503cfc1fe649a1f03518bd8b80ad5547ac735b88914c6952af731931",
       "downloads": {
         "universal": {
           "download_url": "https://raw.githubusercontent.com/dogego-org/dogego/main/core/extensions/catalog/doginals/dist/doginals-universal.zip",
@@ -75,7 +75,7 @@
         "ui_panel",
         "research_bbpow"
       ],
-      "sha256": "267658eaf13137abffd9ae0617eaa0634f22e4a2ed787bdad4b94a09dc023970",
+      "sha256": "f4d2a155d5203dd062497c5c89968a59390470a907341631d3370f06db1826dc",
       "download_url": "https://raw.githubusercontent.com/dogego-org/dogego/main/core/extensions/catalog/bbpow/dist/bbpow.zip",
       "downloads": {
         "universal": {
@@ -93,11 +93,11 @@
       "homepage": "https://github.com/dogego-org/dogego",
       "repository": "https://github.com/dogego-org/dogego/tree/main/core/extensions/catalog/zkl2",
       "download_url": "https://raw.githubusercontent.com/dogego-org/dogego/main/core/extensions/catalog/zkl2/dist/zkl2.zip",
-      "sha256": "d5cf4c141b35c12529224552c1fbfde9802653d318e25b64db7b8a26135afa02",
+      "sha256": "f610c512a0ba355384bf70ff6fc0324ccc6f0e8a47e0c4986ee92f25b8415bc2",
       "downloads": {
         "universal": {
           "download_url": "https://raw.githubusercontent.com/dogego-org/dogego/main/core/extensions/catalog/zkl2/dist/zkl2-universal.zip",
-          "sha256": "d5cf4c141b35c12529224552c1fbfde9802653d318e25b64db7b8a26135afa02"
+          "sha256": "f610c512a0ba355384bf70ff6fc0324ccc6f0e8a47e0c4986ee92f25b8415bc2"
         }
       },
       "dogego_min_version": "0.1.0",
@@ -135,11 +135,11 @@
       "homepage": "https://github.com/dogecoinfoundation/radiodoge",
       "repository": "https://github.com/dogego-org/dogego/tree/main/core/extensions/catalog/radiodoge",
       "download_url": "https://raw.githubusercontent.com/dogego-org/dogego/main/core/extensions/catalog/radiodoge/dist/radiodoge.zip",
-      "sha256": "1d3c12f7c8ae2ea5f66e8cce0711c48112b1fc8ca2fcd36eff2f6a20e7820dc1",
+      "sha256": "6ee236e7525111a7b495e886b0415d14bdd025ecfe94f144462cfdb37d870729",
       "downloads": {
         "universal": {
           "download_url": "https://raw.githubusercontent.com/dogego-org/dogego/main/core/extensions/catalog/radiodoge/dist/radiodoge-universal.zip",
-          "sha256": "1d3c12f7c8ae2ea5f66e8cce0711c48112b1fc8ca2fcd36eff2f6a20e7820dc1"
+          "sha256": "6ee236e7525111a7b495e886b0415d14bdd025ecfe94f144462cfdb37d870729"
         }
       },
       "dogego_min_version": "0.1.0",
@@ -172,11 +172,11 @@
       "homepage": "https://docs.dogeos.com/en/developers",
       "repository": "https://github.com/dogego-org/dogego/tree/main/core/extensions/catalog/dogeos",
       "download_url": "https://raw.githubusercontent.com/dogego-org/dogego/main/core/extensions/catalog/dogeos/dist/dogeos.zip",
-      "sha256": "00ee4676edf232f93618bc2b48c01cec1d6bf9b0012ef8a160a8780aca8d6af7",
+      "sha256": "a441ffa8d4578fb79185cfc536e8473f85eff9535cf54c5a3905b0f0978fdb7a",
       "downloads": {
         "universal": {
           "download_url": "https://raw.githubusercontent.com/dogego-org/dogego/main/core/extensions/catalog/dogeos/dist/dogeos-universal.zip",
-          "sha256": "00ee4676edf232f93618bc2b48c01cec1d6bf9b0012ef8a160a8780aca8d6af7"
+          "sha256": "a441ffa8d4578fb79185cfc536e8473f85eff9535cf54c5a3905b0f0978fdb7a"
         }
       },
       "dogego_min_version": "0.1.0",
@@ -208,11 +208,11 @@
       "homepage": "https://metaldoge.com",
       "repository": "https://github.com/dogego-org/dogego/tree/main/core/extensions/catalog/dogevm",
       "download_url": "https://raw.githubusercontent.com/dogego-org/dogego/main/core/extensions/catalog/dogevm/dist/dogevm.zip",
-      "sha256": "db38c1b54b7a78de12d1ec35d6529287a4f337abfafa35a38d0f9e88528232f5",
+      "sha256": "28088853b21ff43c4f496c819ae315e1a692bf82b33bdeb8d41b91f5a0aeb8aa",
       "downloads": {
         "universal": {
           "download_url": "https://raw.githubusercontent.com/dogego-org/dogego/main/core/extensions/catalog/dogevm/dist/dogevm-universal.zip",
-          "sha256": "db38c1b54b7a78de12d1ec35d6529287a4f337abfafa35a38d0f9e88528232f5"
+          "sha256": "28088853b21ff43c4f496c819ae315e1a692bf82b33bdeb8d41b91f5a0aeb8aa"
         }
       },
       "dogego_min_version": "0.1.0",
@@ -249,7 +249,7 @@
       "downloads": {
         "universal": {
           "download_url": "https://raw.githubusercontent.com/dogego-org/dogego/main/core/extensions/catalog/example-go/dist/hello-universal.zip",
-          "sha256": "cee675c4f81651dd52a26520618e18582fbd00c3dd7dc5094a1a82dc9722c2c6"
+          "sha256": "a4e8cde661acdad416084484344a4aefdce6a77c0656ba0ad3ef1f83ed7123a5"
         }
       },
       "dogego_min_version": "0.1.0",
