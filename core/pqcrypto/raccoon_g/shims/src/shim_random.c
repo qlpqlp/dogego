@@ -10,7 +10,9 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <bcrypt.h>
+#if defined(_MSC_VER)
 #pragma comment(lib, "bcrypt.lib")
+#endif
 #else
 #include <fcntl.h>
 #include <unistd.h>

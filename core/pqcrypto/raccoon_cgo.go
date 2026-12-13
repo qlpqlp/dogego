@@ -11,6 +11,9 @@ package pqcrypto
 #cgo CFLAGS: -I${SRCDIR}/raccoon_g/native -I${SRCDIR}/raccoon_g/shims/include -I${SRCDIR}/raccoon_g/shims/src -Wall -Wno-unused-function
 #cgo LDFLAGS: -lm
 #cgo linux LDFLAGS: -lgmp -lmpfr
+// Windows: MSYS2 gmp.h sets __GMP_LIBGMP_DLL unless GMP_STATICLIB is defined.
+// Without it gcc emits __imp_mpfr_* and static libmpfr.a cannot satisfy the link.
+#cgo windows CFLAGS: -DGMP_STATICLIB
 // Windows: static-link mpfr/gmp/zstd so Release .exe needs no MinGW DLLs. bcrypt stays dynamic.
 #cgo windows LDFLAGS: -Wl,-Bstatic -lmpfr -lgmp -lzstd -Wl,-Bdynamic -lbcrypt -static-libgcc
 // darwin: do not pass -lgmp/-lmpfr here (Homebrew would resolve to .dylib). Release CI and

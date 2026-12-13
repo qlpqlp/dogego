@@ -7,6 +7,11 @@
 #include "shim_random.c"
 #include "ctaes.c"
 
+#if defined(_WIN32) && !defined(GMP_STATICLIB)
+/* MSYS2 gmp.h dllimports MPFR unless this is set; static libmpfr.a has no __imp_*. */
+#define GMP_STATICLIB
+#endif
+
 #include "../native/shake256.c"
 #include "../native/polyr.c"
 #include "../native/ntt.c"
