@@ -6,12 +6,12 @@
 2. **Consensus / P2P changes** - Match Core behavior or document the difference in [INTENTIONAL_DIFFERENCES.md](INTENTIONAL_DIFFERENCES.md).
 3. **New JSON-RPC** - Register in `rpc/dispatch.go` (`SupportedMethods` + `case`), add a line in `rpc/help.go`, and extend `rpc/dispatch_sync_test.go` / `rpc/help_test.go` coverage.
 4. **Documentation** - Update [ROADMAP.md](../ROADMAP.md) checkboxes, [docs/RPC.md](RPC.md) or [docs/WALLET.md](WALLET.md) when workflows change, and `ui/docs_index.go` if the Docs tab narrative changes (`ui/docs_index_test.go` must pass).
-5. **Tests** - Run `go test ./...` from the `DogeGo/` directory (skip long `node` stress tests if needed: `go test ./... -short` where supported).
+5. **Tests** - Run `go test ./...` from the `core/` directory (skip long `node` stress tests if needed: `go test ./... -short` where supported).
 
 ## Build
 
 ```powershell
-cd DogeGo
+cd core
 go build -trimpath -o dogego.exe ./cmd/dogego
 ```
 

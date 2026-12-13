@@ -1,18 +1,53 @@
 (function (global) {
   "use strict";
 
-  /** Same repos as DogeGo version/update_sources.go (website checks all three). */
+  /** Canonical release source: dogego-org/dogego only. */
   var UPDATE_SOURCES = [
-    { owner: "qlpqlp", repo: "dogego" },
-    { owner: "dogeorg", repo: "dogego" },
-    { owner: "dogecoinfoundation", repo: "dogego" }
+    { owner: "dogego-org", repo: "dogego" }
   ];
 
-  var PLATFORM_ASSETS = [
-    { id: "windows", os: ["win"], arch: ["x64", "amd64"], asset: "dogego-windows-amd64.exe", labelKey: "download.platforms.windows.name" },
-    { id: "macos-intel", os: ["mac"], arch: ["x64", "amd64"], asset: "dogego-darwin-amd64", labelKey: "download.platforms.macosIntel.name" },
-    { id: "macos-arm", os: ["mac"], arch: ["arm64"], asset: "dogego-darwin-arm64", labelKey: "download.platforms.macosArm.name" },
-    { id: "linux", os: ["linux"], arch: ["x64", "amd64", "arm64", "arm", "x86"], asset: "dogego-linux-amd64", labelKey: "download.platforms.linux.name" }
+  /**
+   * Three OS cards. Each option is shown when that asset exists on the release.
+   * Patterns match core/packaging + .github/workflows/release.yml names.
+   */
+  var OS_CARDS = [
+    {
+      id: "windows",
+      labelKey: "download.platforms.windows.name",
+      archKey: "download.platforms.windows.arch",
+      options: [
+        { id: "windows-setup-x64", labelKey: "download.options.setupX64", re: /^dogego-.+-setup-x64\.exe$/i },
+        { id: "windows-setup-arm64", labelKey: "download.options.setupArm64", re: /^dogego-.+-setup-arm64\.exe$/i },
+        { id: "windows-exe-amd64", labelKey: "download.options.exeAmd64", re: /^dogego-windows-amd64\.exe$/i },
+        { id: "windows-exe-arm64", labelKey: "download.options.exeArm64", re: /^dogego-windows-arm64\.exe$/i }
+      ]
+    },
+    {
+      id: "macos",
+      labelKey: "download.platforms.macos.name",
+      archKey: "download.platforms.macos.arch",
+      options: [
+        { id: "macos-dmg-arm64", labelKey: "download.options.dmgArm64", re: /^dogego-.+-mac-arm64\.dmg$/i },
+        { id: "macos-dmg-amd64", labelKey: "download.options.dmgAmd64", re: /^dogego-.+-mac-amd64\.dmg$/i },
+        { id: "macos-bin-arm64", labelKey: "download.options.binDarwinArm64", name: "dogego-darwin-arm64" },
+        { id: "macos-bin-amd64", labelKey: "download.options.binDarwinAmd64", name: "dogego-darwin-amd64" }
+      ]
+    },
+    {
+      id: "linux",
+      labelKey: "download.platforms.linux.name",
+      archKey: "download.platforms.linux.arch",
+      options: [
+        { id: "linux-appimage-amd64", labelKey: "download.options.appimageAmd64", re: /^dogego-.+-x86_64\.appimage$/i },
+        { id: "linux-appimage-arm64", labelKey: "download.options.appimageArm64", re: /^dogego-.+-aarch64\.appimage$/i },
+        { id: "linux-deb-amd64", labelKey: "download.options.debAmd64", re: /^dogego_.+_amd64\.deb$/i },
+        { id: "linux-deb-arm64", labelKey: "download.options.debArm64", re: /^dogego_.+_arm64\.deb$/i },
+        { id: "linux-rpm-amd64", labelKey: "download.options.rpmAmd64", re: /^dogego-.+\.x86_64\.rpm$/i },
+        { id: "linux-rpm-arm64", labelKey: "download.options.rpmArm64", re: /^dogego-.+\.aarch64\.rpm$/i },
+        { id: "linux-bin-amd64", labelKey: "download.options.binLinuxAmd64", name: "dogego-linux-amd64" },
+        { id: "linux-bin-arm64", labelKey: "download.options.binLinuxArm64", name: "dogego-linux-arm64" }
+      ]
+    }
   ];
 
   var state = {
@@ -28,7 +63,7 @@
     Accept: "application/vnd.github+json"
   };
 
-  var RELEASES_CACHE_KEY = "dogego:releases:v1";
+  var RELEASES_CACHE_KEY = "dogego:releases:v4";
   var RELEASES_CACHE_TTL_MS = 30 * 60 * 1000;
 
   function t(key, params) {
@@ -71,6 +106,15 @@
     for (var i = 0; i < assets.length; i++) {
       var a = assets[i];
       if (a.name && a.name.toLowerCase() === want && a.browser_download_url) return a;
+    }
+    return null;
+  }
+
+  function findAssetMatching(assets, re) {
+    if (!assets || !re) return null;
+    for (var i = 0; i < assets.length; i++) {
+      var a = assets[i];
+      if (a.name && re.test(a.name) && a.browser_download_url) return a;
     }
     return null;
   }
@@ -271,51 +315,23 @@
     var cached = readReleaseCache();
     if (cached) return Promise.resolve(cached);
 
-    var sourcesChecked = [];
     var primary = UPDATE_SOURCES[0];
-    sourcesChecked.push(primary.owner + "/" + primary.repo);
+    var sourcesChecked = [primary.owner + "/" + primary.repo];
 
     return fetchLatestRelease(primary.owner, primary.repo).then(function (primaryRelease) {
-      if (primaryRelease && primaryRelease.rateLimited) {
-        return fetchFallbackRelease().then(function (fallback) {
-          if (fallback) {
-            return {
-              release: fallback,
-              sourcesChecked: sourcesChecked.concat(["docs/data/latest-release.json"])
-            };
-          }
-          return { release: null, sourcesChecked: sourcesChecked };
-        });
-      }
-
       if (primaryRelease && primaryRelease.tag) {
-        var hit = { release: primaryRelease, sourcesChecked: sourcesChecked };
+        var hit = { release: primaryRelease, sourcesChecked: sourcesChecked.slice() };
         writeReleaseCache(hit);
         return hit;
       }
-
-      var candidates = [];
-      if (primaryRelease) candidates.push(primaryRelease);
-
-      return fetchRemainingSources(1).then(function (tail) {
-        sourcesChecked = sourcesChecked.concat(tail.sourcesChecked);
-        candidates = candidates.concat(tail.results || []);
-        var best = pickBestRelease(candidates);
-        if (best && !best.fromFallback) {
-          var result = { release: best, sourcesChecked: sourcesChecked };
-          writeReleaseCache(result);
-          return result;
+      return fetchFallbackRelease().then(function (fallback) {
+        if (fallback) {
+          return {
+            release: fallback,
+            sourcesChecked: sourcesChecked.concat(["docs/data/latest-release.json"])
+          };
         }
-        if (best) return { release: best, sourcesChecked: sourcesChecked };
-        return fetchFallbackRelease().then(function (fallback) {
-          if (fallback) {
-            return {
-              release: fallback,
-              sourcesChecked: sourcesChecked.concat(["docs/data/latest-release.json"])
-            };
-          }
-          return { release: null, sourcesChecked: sourcesChecked };
-        });
+        return { release: null, sourcesChecked: sourcesChecked };
       });
     }).catch(function () {
       return fetchFallbackRelease().then(function (fallback) {
@@ -330,24 +346,40 @@
     });
   }
 
+  function resolveOptionAsset(assets, opt) {
+    if (opt.re) return findAssetMatching(assets, opt.re);
+    if (opt.name) return findAsset(assets, opt.name);
+    return null;
+  }
+
   function assetRows(release) {
     var rows = [];
-    PLATFORM_ASSETS.forEach(function (spec) {
-      var asset = findAsset(release.assets, spec.asset);
-      if (!asset) return;
+    OS_CARDS.forEach(function (card) {
+      var options = [];
+      (card.options || []).forEach(function (opt) {
+        var asset = resolveOptionAsset(release.assets, opt);
+        if (!asset) return;
+        options.push({
+          id: opt.id,
+          label: t(opt.labelKey),
+          fileName: asset.name,
+          url: asset.browser_download_url,
+          digest: digestFromAsset(asset)
+        });
+      });
+      if (!options.length) return;
       rows.push({
-        id: spec.id,
-        label: t(spec.labelKey),
-        fileName: asset.name,
-        url: asset.browser_download_url,
-        digest: digestFromAsset(asset)
+        id: card.id,
+        label: t(card.labelKey),
+        primary: options[0],
+        options: options
       });
     });
     return rows;
   }
 
-  /** Matches DogeGo/version/version.go defaults when no GitHub release exists. */
-  var SITE_CLIENT_VERSION = "0.1.0";
+  /** Matches core/version/version.go defaults when no GitHub release exists. */
+  var SITE_CLIENT_VERSION = "0.1.1";
   var SITE_CORE_BASE = "1.14.9";
   var SITE_CHANNEL = "beta";
 
@@ -525,6 +557,48 @@
     if (message && textEl) textEl.textContent = message;
   }
 
+  function clearPlatformOptions(card) {
+    var list = card.querySelector("[data-platform-options]");
+    if (list) list.innerHTML = "";
+  }
+
+  function renderPlatformOptions(card, options, releaseUrl) {
+    var list = card.querySelector("[data-platform-options]");
+    if (!list) return;
+    list.innerHTML = "";
+    if (!options || !options.length) {
+      var empty = document.createElement("li");
+      empty.className = "platform-option platform-option--empty";
+      var a = document.createElement("a");
+      a.href = releaseUrl || "#download";
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = t("download.getReleases");
+      empty.appendChild(a);
+      list.appendChild(empty);
+      return;
+    }
+    options.forEach(function (opt) {
+      var li = document.createElement("li");
+      li.className = "platform-option";
+      var link = document.createElement("a");
+      link.href = opt.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "platform-option-link";
+      var label = document.createElement("span");
+      label.className = "platform-option-label";
+      label.textContent = opt.label || opt.fileName;
+      var file = document.createElement("span");
+      file.className = "platform-option-file";
+      file.textContent = opt.fileName;
+      link.appendChild(label);
+      link.appendChild(file);
+      li.appendChild(link);
+      list.appendChild(li);
+    });
+  }
+
   function renderPlatformCardsSoon() {
     var platformGrid = document.getElementById("platform-grid");
     if (!platformGrid) return;
@@ -534,6 +608,7 @@
       card.classList.add("platform-soon");
       hidePlatformBadges(card);
       hidePlatformChecksum(card);
+      clearPlatformOptions(card);
       var link = card.querySelector(".platform-download-btn");
       if (link) {
         setPlatformDownloadBtn(link, "schedule", t("download.soonLink"));
@@ -553,6 +628,7 @@
       card.classList.add("platform-soon");
       hidePlatformBadges(card);
       hidePlatformChecksum(card);
+      clearPlatformOptions(card);
       var link = card.querySelector(".platform-download-btn");
       if (link) {
         setPlatformDownloadBtn(link, "sync", t("download.checkingTitle"));
@@ -578,22 +654,21 @@
       var match = rowById[pid];
       setPlatformBadges(card, tagDisplay, rel.prerelease);
 
-      if (match) {
+      if (match && match.primary) {
         card.classList.remove("platform-soon");
+        renderPlatformOptions(card, match.options, rel.htmlUrl);
         if (link) {
-          setPlatformDownloadBtn(link, "download", t("download.downloadLink"));
-          link.href = match.url;
+          setPlatformDownloadBtn(link, "download", match.primary.label || t("download.downloadLink"));
+          link.href = match.primary.url;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
         }
-        var hash = state.checksums[match.id] || "";
-        if (hash) {
-          setPlatformChecksum(card, hash, false);
-        } else {
-          setPlatformChecksum(card, "", false);
-        }
+        var hash = state.checksums[match.primary.id] || match.primary.digest || "";
+        if (hash) setPlatformChecksum(card, hash, false);
+        else setPlatformChecksum(card, "", false);
       } else {
         card.classList.add("platform-soon");
+        clearPlatformOptions(card);
         if (link) {
           setPlatformDownloadBtn(link, "open_in_new", t("download.getReleases"));
           link.href = rel.htmlUrl;
@@ -608,8 +683,10 @@
 
   function loadChecksums(rel, rows) {
     rows.forEach(function (row) {
-      var fromManifest = rel.checksums && rel.checksums[row.id];
-      state.checksums[row.id] = fromManifest || row.digest || "";
+      (row.options || []).forEach(function (opt) {
+        var fromManifest = rel.checksums && rel.checksums[opt.id];
+        state.checksums[opt.id] = fromManifest || opt.digest || "";
+      });
     });
     renderPlatformCardsReady(rel, rows);
     return Promise.resolve();

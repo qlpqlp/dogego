@@ -1,5 +1,4 @@
 # Copyright (c) 2026 Paulo Vidal (https://x.com/inevitable360, https://github.com/qlpqlp)
-# Copyright (c) 2026 Dogecoin Foundation
 # SPDX-License-Identifier: MIT
 #
 # Build official extension zips, refresh catalog.json sha256 / download_url fields,
@@ -10,11 +9,11 @@ on:
   push:
     branches: [main, master]
     paths:
-      - "DogeGo/extensions/catalog/**"
+      - "core/extensions/catalog/**"
       - ".github/workflows/extensions.yml"
   pull_request:
     paths:
-      - "DogeGo/extensions/catalog/**"
+      - "core/extensions/catalog/**"
       - ".github/workflows/extensions.yml"
   workflow_dispatch:
 
@@ -23,7 +22,7 @@ permissions:
 
 defaults:
   run:
-    working-directory: DogeGo
+    working-directory: core
 
 jobs:
   build-catalog:
@@ -37,7 +36,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: "1.22"
-          cache-dependency-path: DogeGo/go.sum
+          cache-dependency-path: core/go.sum
 
       - name: Build catalog packages
         env:
@@ -49,7 +48,7 @@ jobs:
         with:
           name: dogego-extension-zips
           path: |
-            DogeGo/extensions/catalog/*/dist/*.zip
+            core/extensions/catalog/*/dist/*.zip
           if-no-files-found: warn
 
       - name: Commit catalog hash updates (main only)
@@ -58,7 +57,7 @@ jobs:
           cd "${GITHUB_WORKSPACE}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add DogeGo/extensions/catalog/catalog.json DogeGo/extensions/catalog/*/dist/*.zip || true
+          git add core/extensions/catalog/catalog.json core/extensions/catalog/*/dist/*.zip || true
           if git diff --cached --quiet; then
             echo "No catalog changes to commit"
             exit 0

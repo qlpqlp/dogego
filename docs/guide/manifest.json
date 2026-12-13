@@ -18,6 +18,10 @@
           "path": "docs/STANDALONE_NODE_QUICKSTART.md"
         },
         {
+          "label": "Install & packaging",
+          "path": "docs/PACKAGING.md"
+        },
+        {
           "label": "Web UI",
           "path": "docs/WEB_UI.md"
         },
@@ -92,6 +96,22 @@
         {
           "label": "Wallet",
           "path": "docs/WALLET.md"
+        },
+        {
+          "label": "Family Mode",
+          "path": "docs/FAMILY_MODE.md"
+        },
+        {
+          "label": "Write a Check",
+          "path": "docs/WRITE_A_CHECK.md"
+        },
+        {
+          "label": "Multisig",
+          "path": "docs/MULTISIG.md"
+        },
+        {
+          "label": "Reports",
+          "path": "docs/REPORTS.md"
         }
       ]
     },
@@ -190,8 +210,16 @@
       "body": "Repo map, protocol lock, contributing, and roadmap.",
       "links": [
         {
+          "label": "Credits",
+          "path": "docs/CREDITS.md"
+        },
+        {
           "label": "Developer guide",
           "path": "docs/DEVELOPER_GUIDE.md"
+        },
+        {
+          "label": "Third-party dependencies",
+          "path": "docs/DEPENDENCIES.md"
         },
         {
           "label": "Roadmap",
@@ -241,29 +269,38 @@
     "docs/BITCOIN_WHITEPAPER.md",
     "docs/CHAIN_PARAMETERS.md",
     "docs/CONTRIBUTING.md",
+    "docs/CORE_NEXT_RELEASE.md",
     "docs/CORE_OPERATOR_RUNBOOK.md",
     "docs/CORE_PARITY_GAPS.md",
     "docs/CORE_SIDE_BY_SIDE_WORKFLOWS.md",
     "docs/CREDITS.md",
+    "docs/DEPENDENCIES.md",
     "docs/DEVELOPER_GUIDE.md",
     "docs/DOCUMENTATION.md",
     "docs/DOGEGO_RELAY_CGNAT.md",
     "docs/EXTENSIONS.md",
+    "docs/FAMILY_MODE.md",
     "docs/INTEGRATION.md",
     "docs/INTENTIONAL_DIFFERENCES.md",
     "docs/MAINNET_TESTNET_OPERATIONAL.md",
     "docs/MILESTONE_B_CERT.md",
+    "docs/MULTISIG.md",
     "docs/OPERATOR.md",
     "docs/OVERVIEW.md",
+    "docs/PACKAGING.md",
+    "docs/PQ_CARRIER.md",
     "docs/RACCOON_G_BUILD.md",
+    "docs/REPORTS.md",
     "docs/RPC.md",
     "docs/RPC_CONSOLE_TUTORIAL.md",
     "docs/SECURITY.md",
     "docs/SEGWIT_STATUS.md",
     "docs/STANDALONE_FULLNODE_ACCEPTANCE.md",
     "docs/STANDALONE_NODE_QUICKSTART.md",
+    "docs/UPGRADES.md",
     "docs/WALLET.md",
     "docs/WEB_UI.md",
+    "docs/WRITE_A_CHECK.md",
     "extensions/catalog/AUTHORING.md",
     "extensions/catalog/BUILDING.md",
     "extensions/catalog/HELLO_WORLD.md",
@@ -283,5 +320,5 @@
     "extensions/catalog/zkl2/docs/README.md",
     "extensions/catalog/zkl2/docs/USER_GUIDE.md"
   ],
-  "generatedAt": "2026-09-04T16:59:27.230Z"
+  "generatedAt": "2026-12-13T11:42:21.052Z"
 }

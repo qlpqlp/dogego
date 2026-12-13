@@ -1,0 +1,43 @@
+{
+  "manifest_version": 1,
+  "id": "dogego.dogevm",
+  "name": "DogeVM (DogecoinVM)",
+  "version": "0.1.0",
+  "author": "DogeGo",
+  "description": "DogecoinVM on Metalicus (~300x faster confirmations). Bridge DOGE from DogeGo onto DogecoinVM and withdraw back. Does not change Dogecoin.",
+  "homepage": "https://metaldoge.com",
+  "repository": "https://github.com/dogego-org/dogego/tree/main/core/extensions/catalog/dogevm",
+  "dogego_min_version": "0.1.0",
+  "permissions": ["datadir_write", "rpc_register", "ui_panel", "wallet_rpc"],
+  "networks": ["mainnet"],
+  "icon": "icon.png",
+  "docs_path": "extensions/catalog/dogevm/docs/USER_GUIDE.md",
+  "ui": { "status_method": "info" },
+  "entry": {
+    "type": "subprocess",
+    "module": "dogego.dogevm",
+    "binary": "dogevm-ext"
+  },
+  "capabilities": ["rpc", "ui_panel", "dogevm", "dogecoinvm", "bridge", "wallet_rpc", "dip21"],
+  "rpc": [
+    { "name": "info", "help": "Status, tips, wallet summary, and UI workspace." },
+    { "name": "status", "help": "Probe metaldoge.com /api/status." },
+    { "name": "getconfig", "help": "Read API base URL and poll settings." },
+    { "name": "setconfig", "help": "Update api_base_url, poll_seconds, metrics_enabled." },
+    { "name": "linkfromdogego", "help": "Unlock DogeGo, create one new address, label it for DogecoinVM, and store only that key here." },
+    { "name": "createwallet", "help": "Create encrypted DogecoinVM session wallet (passphrase)." },
+    { "name": "importwif", "help": "Import WIF into VM session wallet (same D address as DogeGo if matching key)." },
+    { "name": "unlock", "help": "Unlock VM session wallet." },
+    { "name": "lock", "help": "Lock VM session wallet." },
+    { "name": "balances", "help": "L1 + DogecoinVM balances for the session address." },
+    { "name": "dogegoaddresses", "help": "List DogeGo wallet addresses (for matching identity)." },
+    { "name": "depositaddress", "help": "Verified personal bridge deposit P2SH + dogecoin: URI." },
+    { "name": "deposit", "help": "Bridge deposit via DogeGo sendtoaddress (amount, optional preview)." },
+    { "name": "withdraw", "help": "Bridge withdraw VM→L1 with DVMO tag (to, amount, optional preview)." },
+    { "name": "vmsend", "help": "Send on DogecoinVM (to, amount, optional preview)." },
+    { "name": "confirm", "help": "Poll deposit/withdraw/send confirmation (flow, txid, chain)." },
+    { "name": "makepaymenturi", "help": "DIP-21 dogecoinvm:/dogecoin: payment URI." },
+    { "name": "parsepaymenturi", "help": "Parse DIP-21 payment URI (extension-scoped)." },
+    { "name": "httphandle", "help": "HTTP gateway for /api/ext/dogego.dogevm/*." }
+  ]
+}

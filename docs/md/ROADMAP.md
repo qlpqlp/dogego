@@ -24,6 +24,7 @@ DogeGo integrates Dogecoin Core behavior; it does **not** ship an alternate main
 | **Live runner** | `dogego-live`: `weekly-live` Core 24/24 gate, wallet.dat import, optional Milestone B soak |
 | **Threat model** | [docs/SECURITY.md](docs/SECURITY.md); non-consensus gaps in [docs/INTENTIONAL_DIFFERENCES.md](docs/INTENTIONAL_DIFFERENCES.md) |
 | **Formal audit** | Phase 9 backlog: third-party review before high-value production claims |
+| **11 Dec 2026 read** | `CODE_AUDIT.md`: Digishield vectors, checkpoint list, script-corpus gate, `checkAuxPow`, header-then-aux crash repair, extension RPC deny list, tag installers. **Fixed the same day:** near-tip connect holds bulk replay above 64 blocks of lag; dashboard restart waits out the chainstate flush instead of exiting at 90s |
 
 **Optional self-certification (DogeGo native storage):** long-haul soaks (`dogego cert live-soak`, weekly-live, workflow 10) prove resilience of DogeGo’s Go layout (`headers/`, `rawblocks/`, `utxo.cache`, Pebble `wallet.db`) - not missing Core features. Tools remain under Features and `dogego cert`; they are not open Core-parity gaps.
 
@@ -52,7 +53,7 @@ Operator-facing bar for “works like a full Dogecoin node” on **both** networ
 | **DGR / CGNAT relay** | MVP phases 1-4 | Bidirectional QUIC relay; persistent P2P tunnel pool; TLS pins; publish/push fan-in (`inv`/`tx`/`block`/`headers`); see [docs/DOGEGO_RELAY_CGNAT.md](docs/DOGEGO_RELAY_CGNAT.md) |
 | **Tx index + explorer** | MVP when `-no_tx_index` off | `reindextx` after corruption; optional `dogego indexer` sidecar for heavy analytics |
 | **Wallet mainnet + testnet** | Done (encrypt, unlock, history, coin control, address book; Core wallet.dat import) | Core-like keypool in HD `wallet.json` (not wallet.dat BDB); HWI via `signer_cmd` (native USB/HID declined) |
-| **PQ commitments** | Done (OP_RETURN + TX_C/TX_R carrier; wallet flags; web Send; GET /api/core-pq-probe; dogego cert pq) | More soak testing welcome; not a consensus fork. |
+| **PQ commitments** | Done (OP_RETURN, proof send TX_C, proof reveal TX_R; wallet flags; web Send; GET /api/core-pq-probe; dogego cert pq) | More soak testing welcome; not a consensus fork. |
 | **OS login autostart** | Done (`autostart`: `login` \| `disable` in `dogecoinconf.json`) | `dogego cert autostart`; restart-resume probe + `core_restart_resume_check.ps1` when `autostart=login` |
 | **Optional self-cert (native DB)** | Offline crash suite + Features probes done | Optional: `dogego cert live-soak` / weekly-live / workflow 10 for long-haul resilience of Go storage (not a missing Core feature) |
 
@@ -63,7 +64,7 @@ Operator-facing bar for “works like a full Dogecoin node” on **both** networ
 To decide when DogeGo is truly standalone-ready, use:
 
 - [docs/STANDALONE_FULLNODE_ACCEPTANCE.md](docs/STANDALONE_FULLNODE_ACCEPTANCE.md)
-- [docs/CORE_PARITY_GAPS.md](docs/CORE_PARITY_GAPS.md) - operator-facing summary of unchecked Core parity (mirrors Features tab backlog)
+- [docs/CORE_PARITY_GAPS.md](docs/CORE_PARITY_GAPS.md) - operator-facing summary of unchecked Core parity (mirrors the Docs tab Features section backlog)
 - Cross-platform offline certification: **`dogego cert offline`** (`offlinegate/`; `scripts/ci_offline_gate.{ps1,sh}`), **`dogego cert operator`** (`operatorworkflow/`; `scripts/operator_workflow_cert.{ps1,sh}`), **`dogego cert wallet-import`** (`walletimport/`; `scripts/wallet_import_cert.{ps1,sh}`), **`dogego cert wallet-migration`** (`walletmigration/`; `scripts/wallet_migration_cert.{ps1,sh}`), **`dogego cert field-evidence`** (`fieldevidence/`; `scripts/field_evidence_cert.{ps1,sh}`), **`dogego cert pq`** (`pqcert/`; `scripts/pq_cert.{ps1,sh}`) - drift-guarded via `docs/scripts_cert_test.go`
 
 This matrix is now the release gate for "Core-equivalent full node" status (consensus behavior, crash/recovery guarantees, P2P robustness, mempool parity, and operator RPC workflows).
@@ -173,7 +174,7 @@ Use **`dogego cert wallet-migration`** for wallet.dat-only live probe/import (`-
 | **Wallet.dat fixtures** | `dogego cert wallet-migration` | BDB probe/extract/import E2E; optional `-live-probe` / `-live-import` when node + `DOGEGO_WALLET_DAT` set |
 | **Wallet import (extended)** | `dogego cert wallet-import` | BIP39/BIP38 + signer + UI/RPC import paths; includes wallet-migration offline suites |
 | **Milestone E operator (deep)** | `dogego cert operator` | Core consensus/store/node/rpc + field-evidence + wallet-import (~5-20 min; `-skip-field-evidence` / `-skip-wallet-import` for slices) |
-| **PQ format/carrier (optional)** | `dogego cert pq` | OP_RETURN commitment + TX_C/TX_R carrier format tests; **no production PQ safety claim**; `scripts/pq_cert.ps1` / `scripts/pq_cert.sh` |
+| **PQ format/carrier (optional)** | `dogego cert pq` | OP_RETURN commitment plus proof send (TX_C) and proof reveal (TX_R) format tests; **no production PQ safety claim**; `scripts/pq_cert.ps1` / `scripts/pq_cert.sh` |
 
 | Milestone | ROADMAP line | Command (workflow 10) | Pass bar |
 |-----------|--------------|------------------------|----------|
@@ -484,7 +485,7 @@ Smoke on a dev machine (no PS1 Core gate): `dogego cert weekly-live -skip-script
 - [x] **MVP:** `CheckTransaction` rejects **empty scriptPubKey** and **non-zero OP_RETURN** outputs (`bad-txns-unspendable-output`); `decoderawtransaction` / `getblock` `scriptSig.dogego_redeem` + **`dogego_redeem_pushes`** (nested/multisig redeems)
 - [x] **MVP:** `verifychain` **verbose** third param + explicit error when **headers_aux.bin** missing for auxpow headers in range; failures logged via **`applog`** when `verbose=false`
 - [x] **MVP:** `verifychain` level **4** uses in-memory **UTXO cache** for `ConnectBlock` prevouts when cache tip covers the verified range (`ConnectBlockPrevOutView`)
-- [x] **MVP:** **`-assumevalid`** (Core default on mainnet height **5,050,000**) - skip ECDSA/script verification on buried blocks in the best chain; tip window (~**20,160** blocks) still fully verified; `verifychain` forces full scripts (`consensus/assumevalid.go`, `dogecoinconf.json` / `-assumevalid`; `0` = verify all)
+- [x] **MVP:** **`-assumevalid`** (DogeGo mainnet default height **6,205,500**, block time 2026-05-13 23:58:06 UTC; Dogecoin Core 1.14.9 uses height **5,050,000**) - skip ECDSA/script verification on buried blocks in the best chain; tip window (~**20,160** blocks) still fully verified; `verifychain` forces full scripts (`consensus/assumevalid.go`, `dogecoinconf.json` / `-assumevalid`; `0` = verify all)
 - [x] **MVP:** **bulk IBD connect deferral** below assume-valid height - throttle `ConnectBlock` / frontier connect during forward download; flush on catch-up (`node/blockstore_coverage.go`); **never defer below height 4096** (genesis window coinbase connect)
 - [x] **Core parity:** **coinbase subsidy cap** at block store - `CheckBlockCoinbaseSubsidyPayload` before `Raw.Put` (Core `ConnectBlock` rule; legacy bug hint on mainnet)
 - [x] **Core parity:** **UTXO replay via ConnectBlock** - `SyncUtxoCache` / `RebuildUtxoThrough` (no `ApplyBlockRaw`-only catch-up); truncate rebuild uses connect path
@@ -773,8 +774,8 @@ DogeGo does **not** read or write Dogecoin Core `blocks/` + `chainstate/` LevelD
 - [x] **Operator UX:** **Settings wallet encrypt/change passphrase** - **`POST /api/wallet/encrypt`**, **`POST /api/wallet/passphrase-change`** from Settings → Wallet (`ui/wallet_encrypt_api.go`) - **S**
 - [x] **Operator UX:** **node restart reliability** - detached replacement spawn, **`-waitpid`**, preserve CLI args (`cmd/dogego/restart_spawn*.go`, `store/process_wait.go`, `POST /api/control/restart`) - **S**
 - [x] **Operator UX:** **uacomment / node-tip UX** - auto HD node-tip when wallet enabled; manual tip address only when wallet disabled; wizard aligned (`ui/uacomment_preview.go`, `setup.html`) - **S**
-- [x] **Operator UX:** **system tray v2** - running version line, Open Console, View activity logs, check/download/dismiss updates (`desktop/tray_run.go`, `desktop/open_url.go`) - **S**
-- [x] **Operator UX:** **low disk space guard** - poll datadir volume (~30s); pause full-block getdata at **≤1 GiB** free; Overview banner + tray/desktop notify; auto-resume above 1 GiB (`diskspace/`, `ui/disk_api.go`) - **S**
+- [x] **Operator UX:** **system tray v2** - running version line, Open Dashboard, Open Console, Send Doge, Receive Doge, check/download/dismiss updates (`desktop/tray_run.go`, `desktop/open_url.go`) - **S**
+- [x] **Operator UX:** **low disk space guard** - poll datadir volume (~30s); pause full-block getdata at **≤2 GiB** free; Overview banner + tray/desktop notify; auto-resume above 2 GiB (`diskspace/`, `ui/disk_api.go`) - **S**
 - [x] **Operator UX:** **auto-update** - daily GitHub Releases check, Overview banner + **Install update** button, tray menu, native OS notification, **`POST /api/update/download`** with SHA256 verify, **`POST /api/update/apply`** install+restart, **`-replacetarget`** install path swap, **`dogego version -check`**, **`scripts/check_update.ps1`** / **`check_update.sh`** (`version/updatecheck.go`, `version/update_download.go`, `ui/update_api.go`, `desktop/notify*.go`) - **S**
 - [x] **Operator UX:** **GitHub release workflow** - tag **`v*`** builds windows/linux/darwin binaries + **`.sha256`** sidecars (`.github/workflows/release.yml`) - **S**
 - [x] **Operator UX:** **monthly wallet backup reminder** - Receive tab banner when no **`dogego_backup_last_download`** in 30 days; dismiss snoozes 30 days (`wallet-backup-remind`, `ui/static/app.js`) - **S**
@@ -842,7 +843,7 @@ DogeGo does **not** read or write Dogecoin Core `blocks/` + `chainstate/` LevelD
 - [x] **`createrawtransaction`** `pqcommit` output (`tag` + 32-byte `commitment` hex) via `BuildPQCommitmentScript`.
 - [x] Web UI **wallet flags** (`pq_commitments`, `avoid_reuse`) + optional PQ OP_RETURN on **Send** tab (`/api/wallet/flags`, `/api/wallet/send`).
 - [x] **Verification path** (off-chain format + pqcrypto verify) - `dogego_verifypqcommitment` / `dogego_verifypqcarrier` + `consensus.VerifyPQCommitmentScriptHex` / `VerifyPQCarrierPair`; offline **`dogego cert pq`** (`pqcert/`); live **`GET /api/core-pq-probe`**; mempool relay standardness for PQ OP_RETURN + carrier P2SH - shipped (more soak testing welcome; not consensus-enforced)
-- [x] **Phase-1 TX_C/TX_R P2SH carrier** (`consensus/pq_carrier.go`, `pqcrypto/`, `dogego_createpqcarrier`, `dogego_sendpqcarrier`, `dogego_verifypqcarrier`) - format + sign/verify metadata; Raccoon-G vendors [libdogecoin `src/raccoon_g`](https://github.com/dogecoinfoundation/libdogecoin/tree/0.1.5-dev/src/raccoon_g) / [Core PR #8](https://github.com/dogecoinfoundation/dogecoin/pull/8); **no consensus fork**
+- [x] **Phase-1 proof send (TX_C) and proof reveal (TX_R)** (`consensus/pq_carrier.go`, `pqcrypto/`, `dogego_createpqcarrier`, `dogego_sendpqcarrier`, `dogego_verifypqcarrier`) - format + sign/verify metadata; Raccoon-G vendors [libdogecoin `src/raccoon_g`](https://github.com/dogecoinfoundation/libdogecoin/tree/0.1.5-dev/src/raccoon_g) / [Core PR #8](https://github.com/dogecoinfoundation/dogecoin/pull/8); **no consensus fork**
 - [x] **Wallet flags** **`pq_commitments_enabled`** + **`pq_carrier_enabled`** + separate PQ key storage (`wallet/pq_carrier.go`); Settings → Wallet toggles; Send → Advanced carrier mode (`pq_mode: carrier`); History detects `carrier_scriptsig` via `walletPQMetaFromTxHex`
 - [x] PQ ships for testing; more soak welcome; not a consensus-enforced PQ softfork.
 
@@ -963,6 +964,15 @@ Optional **extensions** (no mainnet consensus fork). Third-party packages ship `
 - [x] **MVP:** **solo background miner mempool inclusion**
 
 ---
+
+## Wallet tools
+
+These are dashboard pages under Wallet. Each one can be shown or hidden in Settings → Display & menu.
+
+- [x] **Write a Check** - Time-locked P2SH bank check (unlock date, optional expiry back to this wallet). Funding uses the normal Send path. The recipient gets the cash-out key and redeem script.
+- [x] **Family Mode** - Named members on `m/44'/3'/0'/3/index`. The activation QR is a Dogecoin xprv for DogecoinWallet.org, derived only while this wallet is unlocked.
+- [x] **Accounting reports** - Date range over wallet history, with received, sent, and net totals, plus CSV, JSON, and a printable view.
+- [x] **Multisig wallet** - n-of-m P2SH from `createmultisig`, including a key from this wallet. The address is watch-imported. Show or hide any of these menus from Settings.
 
 ## Ongoing (all phases)
 

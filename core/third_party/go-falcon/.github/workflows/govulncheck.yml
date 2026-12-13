@@ -1,0 +1,33 @@
+name: govulncheck
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Push-time runs only know about advisories published before the
+  # commit; the weekly run catches advisories published afterwards
+  # against an unchanged tree.
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  govulncheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The genkat module replaces github.com/algorand/falcon with
+          # the reference submodule, so scanning it needs the submodule
+          # present.
+          submodules: true
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: govulncheck (go-falcon)
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - name: govulncheck (tools/genkat)
+        working-directory: tools/genkat
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...

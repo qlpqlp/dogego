@@ -33,11 +33,11 @@ Official quickstart: [Developer Quickstart](https://docs.dogeos.com/en/developer
 
 After enable, open the DogeOS panel:
 
-- **Home** — tip block, chain ID, gas, RPC URL, network table, docs/faucet/explorer links
-- **Metrics** — background probes, 15m uptime %, latency, chain-id match, history table
-- **Helpers** — MetaMask `wallet_addEthereumChain`, Hardhat, Foundry, ethers, viem, curl, cast
-- **Tools** — balance, contract check, receipt, block, raw RPC
-- **Settings** — `chikyu-testnet` / `mainnet`, custom RPC, poll interval, metrics on/off
+- **Home** - tip block, chain ID, gas, RPC URL, network table, docs/faucet/explorer links
+- **Metrics** - background probes, 15m uptime %, latency, chain-id match, history table
+- **Helpers** - MetaMask `wallet_addEthereumChain`, Hardhat, Foundry, ethers, viem, curl, cast
+- **Tools** - balance, contract check, receipt, block, raw RPC
+- **Settings** - `chikyu-testnet` / `mainnet`, custom RPC, poll interval, metrics on/off
 
 ## RPC methods
 
@@ -87,6 +87,6 @@ Host proxies `/api/ext/dogego.dogeos/*` to `httphandle`:
 
 ## See also
 
-- [EXAMPLES.md](EXAMPLES.md) — copy-paste tooling
+- [EXAMPLES.md](EXAMPLES.md) - copy-paste tooling
 - [Building on DogeOS](https://docs.dogeos.com/en/developers)
 - [Contract deployment tutorial](https://docs.dogeos.com/en/developers/guides/contract-deployment-tutorial)

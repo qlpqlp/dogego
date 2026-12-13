@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # linux/amd64, linux/arm64, darwin/arm64, windows/amd64,
+        # windows/arm64. TestFprBranchless disassembles the compiled
+        # fpr layer on every one of these, so the branchless guarantee
+        # is re-proven per OS, architecture and Go release.
+        os:
+          - ubuntu-latest
+          - ubuntu-24.04-arm
+          - macos-latest
+          - windows-latest
+          - windows-11-arm
+        go: [stable, oldstable]
+        # One linux/amd64 job on the minimum supported Go release
+        # declared in go.mod.
+        include:
+          - os: ubuntu-latest
+            go: "1.21"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+      - name: gofmt
+        if: runner.os != 'Windows'
+        run: test -z "$(gofmt -l .)"
+      - name: vet
+        run: go vet ./...
+      - name: test
+        run: go test ./...
+
+  # Check the Go port against the reference C implementation (the
+  # pinned submodule) via the genkat module: the committed KAT vectors
+  # must be reproducible from the pinned reference commit, and a
+  # bounded differential run must match byte for byte on fresh random
+  # inputs. Determinism makes one platform sufficient; the C code is
+  # only the oracle here, so linux/amd64 with the stable Go release is
+  # all this needs.
+  genkat:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/genkat
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: vet and test
+        run: |
+          go vet ./...
+          go test .
+      - name: regenerate KAT vectors and require no drift
+        run: |
+          go run . -mode gen
+          git diff --exit-code ../../testdata
+      - name: differential check against the C reference
+        run: go run . -mode diff -n 20
+
+  # Build-only coverage for architectures without hosted runners. The
+  # branchless test cannot run here (no classifier for these targets),
+  # but this keeps the package compiling everywhere Go does.
+  cross-compile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - { goos: linux, goarch: "386" }
+          - { goos: linux, goarch: arm }
+          - { goos: linux, goarch: riscv64 }
+          - { goos: linux, goarch: ppc64le }
+          - { goos: linux, goarch: s390x }
+          - { goos: darwin, goarch: amd64 }
+          - { goos: freebsd, goarch: amd64 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: build
+        env:
+          GOOS: ${{ matrix.target.goos }}
+          GOARCH: ${{ matrix.target.goarch }}
+        # go test -c links a test binary without running it; linking is
+        # what triggers the linker's static nosplit stack-bound check
+        # for the go:nosplit fpr functions, with the tighter limits of
+        # the 32-bit targets included.
+        run: |
+          go build ./...
+          go vet ./...
+          go test -c -o /dev/null .

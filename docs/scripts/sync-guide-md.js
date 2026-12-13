@@ -47,8 +47,8 @@ ensureDir(outMd);
 ensureDir(path.dirname(manifestPath));
 
 const files = [];
-walkMd(path.join(repoRoot, "DogeGo", "docs"), "docs", files);
-walkMd(path.join(repoRoot, "DogeGo", "DIPs"), "DIPs", files);
+walkMd(path.join(repoRoot, "core", "docs"), "docs", files);
+walkMd(path.join(repoRoot, "core", "DIPs"), "DIPs", files);
 
 // Selected extension docs (user-facing guides, not every catalog file)
 const extDocs = [
@@ -72,11 +72,11 @@ const extDocs = [
   "extensions/catalog/bbpow/docs/HARD_FORK.md",
 ];
 for (const rel of extDocs) {
-  const src = path.join(repoRoot, "DogeGo", ...rel.split("/"));
+  const src = path.join(repoRoot, "core", ...rel.split("/"));
   if (fs.existsSync(src)) files.push({ src, rel });
 }
 
-const roadmap = path.join(repoRoot, "DogeGo", "ROADMAP.md");
+const roadmap = path.join(repoRoot, "core", "ROADMAP.md");
 if (fs.existsSync(roadmap)) files.push({ src: roadmap, rel: "ROADMAP.md" });
 
 const written = [];
@@ -96,6 +96,7 @@ const sections = [
     links: [
       { label: "Documentation index", path: "docs/DOCUMENTATION.md" },
       { label: "Standalone node quickstart", path: "docs/STANDALONE_NODE_QUICKSTART.md" },
+      { label: "Install & packaging", path: "docs/PACKAGING.md" },
       { label: "Web UI", path: "docs/WEB_UI.md" },
       { label: "Operator config", path: "docs/OPERATOR.md" },
     ],
@@ -133,6 +134,10 @@ const sections = [
       { label: "RPC reference", path: "docs/RPC.md" },
       { label: "RPC console tutorial", path: "docs/RPC_CONSOLE_TUTORIAL.md" },
       { label: "Wallet", path: "docs/WALLET.md" },
+      { label: "Family Mode", path: "docs/FAMILY_MODE.md" },
+      { label: "Write a Check", path: "docs/WRITE_A_CHECK.md" },
+      { label: "Multisig", path: "docs/MULTISIG.md" },
+      { label: "Reports", path: "docs/REPORTS.md" },
     ],
   },
   {
@@ -175,7 +180,9 @@ const sections = [
     icon: "code",
     body: "Repo map, protocol lock, contributing, and roadmap.",
     links: [
+      { label: "Credits", path: "docs/CREDITS.md" },
       { label: "Developer guide", path: "docs/DEVELOPER_GUIDE.md" },
+      { label: "Third-party dependencies", path: "docs/DEPENDENCIES.md" },
       { label: "Roadmap", path: "ROADMAP.md" },
       { label: "Contributing", path: "docs/CONTRIBUTING.md" },
       { label: "Overview", path: "docs/OVERVIEW.md" },

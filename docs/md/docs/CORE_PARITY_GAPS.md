@@ -12,7 +12,7 @@ Dogecoin **Core** (`src/`) is the consensus and operator specification. DogeGo t
 | **open** | Large backlog item (often **XL** effort) |
 | **declined** | Intentionally out of scope - see [INTENTIONAL_DIFFERENCES.md](INTENTIONAL_DIFFERENCES.md) |
 
-**Sources:** [ROADMAP.md](../ROADMAP.md) (unchecked `[ ]` lines), [STANDALONE_FULLNODE_ACCEPTANCE.md](STANDALONE_FULLNODE_ACCEPTANCE.md), web **Features** tab (`GET /api/capabilities` → `core_parity_gaps`).
+**Sources:** [ROADMAP.md](../ROADMAP.md) (unchecked `[ ]` lines), [STANDALONE_FULLNODE_ACCEPTANCE.md](STANDALONE_FULLNODE_ACCEPTANCE.md), web **Docs** tab, Features section (`GET /api/capabilities` → `core_parity_gaps`).
 
 ---
 
@@ -24,6 +24,25 @@ All of the following must be true ([STANDALONE_FULLNODE_ACCEPTANCE.md](STANDALON
 2. Differential harness shows **no consensus divergence** on the adopted corpus.
 3. Crash-consistency and corruption-recovery suites pass on CI **and** long-haul soak.
 4. Main operator workflows pass **without manual repair** (IBD, restart, reindex, prune, wallet basics).
+
+---
+
+## 11 December 2026 critical-path read
+
+Detail is in `CODE_AUDIT.md` in the core module (not copied into this guide). Summary of what that read found:
+
+| Area | Result |
+|------|--------|
+| Digishield | Core `dogecoin_tests.cpp` vectors are ported in `consensus/difficulty_test.go` (heights 9599, 145000, 145107, 149423, 145001). Formula is in `consensus/difficulty.go`. |
+| Checkpoints | 23 mainnet heights through 5050000 in `chain/checkpoints.go`, plus reboot-testnet genesis. Genesis hashes are tested. No automated compare against a Core checkout. |
+| Script interpreter | `TestCoreScriptTestsRunnerSubset` requires at least 1055 passing legacy rows when Core `script_tests.json` is present beside this repo. Witness rows stay skipped. The JSON is not vendored. |
+| AuxPoW | `checkAuxPow` matches the checks that real mainnet parents must pass. A few zero-field rejects are stricter than Core. Field proofs from 371337 are committed. |
+| Mempool / RPC | Policy constants match Core (weight 400000, datacarrier 83, dust 0.001 DOGE, min relay 0.001 DOGE/KB, ancestor/descendant 25 and 101 KB, BIP125 rules 2 and 5). The partial rows below are the live 24/24 soak, not missing defaults. Operator RPC error corpus is 1568 subtests. |
+| Header + AuxPoW commit | Two writes. Headers sync first, then `headers_aux.bin`. Startup pads a short aux journal and can rebuild aux from stored bodies. |
+| Extension host | Wallet RPC allowlist. `dumpprivkey`, `dumpwallet`, import, passphrase, and backup stay forbidden. |
+| Installers | Tag workflow builds Inno, dmg, deb, rpm, and AppImage. Not executed in this read. |
+| **UTXO connect under 8192 blocks of lag** | **fixed.** Bulk replay is held while the lag is above 64 blocks, so the catch-up does not flush every block. |
+| **Dashboard restart** | **fixed.** Replacement waits out the chainstate flush and does not start while the parent still holds the datadir. |
 
 ---
 
@@ -88,6 +107,7 @@ DogeGo **never** reads/writes Core `blocks/` + `chainstate/` LevelDB ([ROADMAP P
 
 | Area | Status |
 |------|--------|
+| Remove confirmed txs | **live** - `RemoveForBlockRaw` on **ConnectBlock** (incl. early-return races) and on **Put** (even if merkle validate fails); plus `pruneMempoolAgainstUnconnectedBodies` when mempool opens / every ~30s while connect lag remains (BIP35 window ≤2016). Without that sweep, size can look high vs explorers while UTXO trails stored tip |
 | Admission (standardness, fees, packages) | partial - **58** templates; **`submitpackage` CPFP** package-unit min relay + `fees.effective-includes` + `replaced-transactions`; Features **`stateful_live`** embeds **`setup_parity_*`** from **`GET /api/core-setup-parity`** on reboot testnet + **`GET /api/mempool/stateful-status`**; live 24/24 on reboottestnet via scripts |
 | Ancestor/descendant accounting | partial - diamond/fan-out + seeded DAG property suite (`mempool/package_dag_property_test.go`); live package-RBF vs Core still open |
 | Fee estimation quality + persistence | partial - `fee_history.json` + `fee_estimates.dat` analogue |
@@ -107,7 +127,7 @@ DogeGo **never** reads/writes Core `blocks/` + `chainstate/` LevelDB ([ROADMAP P
 | Web wallet Send fee hints | partial | `/api/wallet/send` returns `fee_hint` on insufficient funds (`wallet_send_hints.go`; `TestWalletSendHTTPInsufficientFundsFeeHint`) |
 | Recovery RPC idempotency under load | partial | Double-call reindextx / reindexblockfilters / recoverheaders / truncatetoheight / savemempool / loadmempool / upgradetxindex / **pruneblockchain** in offline CI gate (`ci_offline_gate.*`, `dogego cert offline`; aligned suites incl. autostart/founder/runner + wallet.dat migration fixtures) |
 | Wallet + chain restart persistence | partial | `wallet.db` **Pebble** (pure-Go LSM) tx index + scan cursor beside `wallet.json` (`wallet/txdb`); concurrent-read friendly, no cgo/WAL-checkpoint dance on Windows `Close`; live wallet index on each sequential **`ConnectBlock`**; **`wallet_utxo_scan.cache.json`** load/save for balance queries; **`chain_active.manifest.json`** checkpoint with **`utxo.cache`**; catch-up rescan skipped when already indexed through contiguous tip (`node/wallet_catchup_test.go`); **`rescan`** / wallet catch-up skip **`SyncUtxo`** when chainActive covers bodies; startup skips **`SyncUtxo`** when loaded snapshot matches contiguous bodies; caught-up connect worker + solo-miner debounced **`utxo.cache`** save |
-| **Core keypool / wallet.dat semantics** | **partial** - **L** | Native BDB read for wallet.dat (`wallet/bdb`, `wallet/corewallet`); **native encrypted decryption** via `CCrypter` scheme (SHA512 master key + AES-256-CBC) with `options.passphrase` for **`ckey`** and **`walletdescriptorckey`**; `dogego_probewalletdat` dry-run + `dogego_importwalletdat` **`keypool_hint`** + **`pool_indices_replayed`** (`encrypted_keys`, `needs_passphrase`, **`pool_count`**, **`pool_pubkeys`**, **`pool_entries`**, **`pool_keys_matched`/`pool_keys_unmatched`** pool-only rows, **`pool_unmatched_entries`**, **`pool_unmatched_hint`**, **`keypool_refill_size`** on import, **`pool_index_min`/`pool_index_max`**); **`keypoolrefill`** fills receive+change **up to** `newsize` (Core TopUpKeyPool; no append-past-target); payment to a still-pooled receive address **consumes** that keypool slot on scan (`ConsumeReceiveKeypoolAddress`); **`wallet/pool_replay.go`** reserves matched BIP44 receive pubkeys into `hd_keypool` on import (skips already-issued index 0 / consumed getnewaddress keys; still stores Core indices) and stores Core indices in **`hd_keypool_core_index`** (`pool_core_indices_stored`; **`getwalletinfo`** / **`dogego_probewalletdat`** / **`getaddressinfo`** / **`validateaddress`** / **`dogego_listwalletaddresses`** when wallet wired; **`iskeypool`** for unused receive **and** change keypool entries; Receive address book keypool tags; **`GET /api/core-wallet-probe`** / **`scripts/core_wallet_workflow.ps1`** **`address_book_keypool_count`** / **`address_book_core_pool_indices_stored`** + **`validateaddress`/`getaddressinfo` `iskeypool` round-trip** + **`pool_core_indices_stored` vs address book count** + **`keypool_topup_ok`** after **`getnewaddress`**); **`dogego cert preflight`/`provision`/`weekly-live`** notes **`wallet_dat_pool_unmatched_hint`** / **`wallet_dat_keypool_refill_size`**; Receive tab + `/api/wallet/probe-walletdat`; **`dogego cert wallet-import`** (offline superset) + **`dogego cert wallet-migration`** (wallet.dat live probe/import); offline synthetic BDB fixtures (unencrypted + encrypted + descriptor-encrypted E2E); dogego-live weekly can require a real fixture via `-require-wallet-dat` |
+| **Core keypool / wallet.dat semantics** | **partial** - **L** | Native BDB read for wallet.dat (`wallet/bdb`, `wallet/corewallet`); **native encrypted decryption** via `CCrypter` scheme (SHA512 master key + AES-256-CBC) with `options.passphrase` for **`ckey`** and **`walletdescriptorckey`**; `dogego_probewalletdat` dry-run + `dogego_importwalletdat` **`keypool_hint`** + **`pool_indices_replayed`** (`encrypted_keys`, `needs_passphrase`, **`pool_count`**, **`pool_pubkeys`**, **`pool_entries`**, **`pool_keys_matched`/`pool_keys_unmatched`** pool-only rows, **`pool_unmatched_entries`**, **`pool_unmatched_hint`**, **`keypool_refill_size`** on import, **`pool_index_min`/`pool_index_max`**); **`keypoolrefill`** fills receive+change **up to** `newsize` (Core TopUpKeyPool; no append-past-target); an incoming transaction to a still-pooled receive address **consumes** that keypool slot on scan (`ConsumeReceiveKeypoolAddress`); **`wallet/pool_replay.go`** reserves matched BIP44 receive pubkeys into `hd_keypool` on import (skips already-issued index 0 / consumed getnewaddress keys; still stores Core indices) and stores Core indices in **`hd_keypool_core_index`** (`pool_core_indices_stored`; **`getwalletinfo`** / **`dogego_probewalletdat`** / **`getaddressinfo`** / **`validateaddress`** / **`dogego_listwalletaddresses`** when wallet wired; **`iskeypool`** for unused receive **and** change keypool entries; Receive address book keypool tags; **`GET /api/core-wallet-probe`** / **`scripts/core_wallet_workflow.ps1`** **`address_book_keypool_count`** / **`address_book_core_pool_indices_stored`** + **`validateaddress`/`getaddressinfo` `iskeypool` round-trip** + **`pool_core_indices_stored` vs address book count** + **`keypool_topup_ok`** after **`getnewaddress`**); **`dogego cert preflight`/`provision`/`weekly-live`** notes **`wallet_dat_pool_unmatched_hint`** / **`wallet_dat_keypool_refill_size`**; Receive tab + `/api/wallet/probe-walletdat`; **`dogego cert wallet-import`** (offline superset) + **`dogego cert wallet-migration`** (wallet.dat live probe/import); offline synthetic BDB fixtures (unencrypted + encrypted + descriptor-encrypted E2E); dogego-live weekly can require a real fixture via `-require-wallet-dat` |
 | **Full wallet RPC + external signer** | **partial** - **L** | UTXO-cache fast path for **`getwalletinfo`**, **`listunspent`**, **`listtransactions`**, **`gettransaction`**, **`listsinceblock`**, **`liststucktransactions`**, **`resendwallettransactions`**; filtered UTXO scans for fund/send; confirmed send **`fee`** + **`hex`** in **`wallet.db`** (block scan, **`sendtoaddress`**, **`sendrawtransaction`** wallet spends, **`bumpfee`**, web Send); non-wallet / pre-index **`hex`** still needs block load when **`tx_index_embed_tx`** false; `enumeratesigners`, `signerdisplayaddress`, `signer_cmd` + PSBT hook in `walletprocesspsbt`; **`getwalletinfo.signer_cmd_configured`** + wallet probe device notes; Milestone E **`psbt_roundtrip_ok`** / **`psbt_bip32_deriv_ok`** probe |
 | **Hardware PSBT** | **partial** - **L** | BIP32 deriv paths on fund/process; optional HWI-compatible `signer_cmd` in `walletprocesspsbt` (signer errors propagated; `SignTimeout` on HWI subprocess); mocksigner offline e2e; **`psbt_bip32_deriv_ok`** + **`hardware_psbt_hint`** (incl. when local round-trip succeeds with `signer_cmd` set) on wallet probe / Features card / `core_wallet_workflow.ps1`; native USB/HID without HWI subprocess not in scope |
 | Mining (generatetoaddress, aux templates, GBT) | **done** - Digishield GBT bits + BIP22 longpoll; `createauxblock`/`submitauxblock`; `GET /api/core-mining-probe` + `dogego cert mining` + `scripts/core_mining_workflow.ps1`; optional Core GBT compare when tips align |
@@ -119,8 +139,8 @@ DogeGo **never** reads/writes Core `blocks/` + `chainstate/` LevelDB ([ROADMAP P
 | Area | Status |
 |------|--------|
 | Recognize FLC1/DIL2/RCG4 + RPC/web Send | partial (MVP done; `dogego cert pq` + `GET /api/core-pq-probe`; web Settings + Send carrier mode) |
-| TX_C/TX_R P2SH carrier encode/parse + `dogego_*pqcarrier` RPCs | partial (MVP done; verifier-side PQ only; `pq_carrier` wallet flag; `pqcert/`) |
-| Falcon/Dilithium + Raccoon backends (`pqcrypto/`) | partial (Falcon+Dilithium pure-Go; Raccoon-G = vendored Foundation `src/raccoon_g` by [Ed Tubbs](https://github.com/edtubbs) / [Core PR #8](https://github.com/dogecoinfoundation/dogecoin/pull/8) via `CGO_ENABLED=1 -tags raccoon_g`; no placeholder; [CREDITS.md](CREDITS.md)) |
+| Proof send (TX_C) and proof reveal (TX_R) encode/parse + `dogego_*pqcarrier` RPCs | partial (MVP done; verifier-side PQ only; `pq_carrier` wallet flag; `pqcert/`) |
+| Falcon/Dilithium + Raccoon backends (`pqcrypto/`) | partial (Falcon-512 is classic compressed, the liboqs encoding, pure Go; Dilithium pure-Go; Raccoon-G = vendored `src/raccoon_g` by [Ed Tubbs](https://github.com/edtubbs) / [Core PR #8](https://github.com/dogecoinfoundation/dogecoin/pull/8) via `CGO_ENABLED=1 -tags raccoon_g`; no placeholder; [CREDITS.md](CREDITS.md)) |
 | Mempool relay policy (PQ OP_RETURN + carrier P2SH) | **partial** - `pq_commitment_op_return` / `pq_carrier_p2sh_accept` / `pq_commitment_nonzero_reject` in offline mempool corpus + `TestMempoolAdmissionAcceptsPQ*` |
 | Production PQ safety claim | **not claimed** (verifier MVP only) |
 
@@ -157,11 +177,11 @@ DogeGo is **not a line-by-line port of Dogecoin Core**. It is a **pure-Go reimpl
 | **Certification != features** | Much recent work is **operator probes**, offline gates (`dogego cert offline`), and doc drift guards - necessary for sign-off, invisible as "new RPCs". |
 | **Live milestones are operator-owned** | Milestones **B/D/E** need `dogego-live` runner, Core side-by-side, 24/24 weekly-live, 60min soak - cannot be closed in code alone. |
 | **Intentional non-goals** | Litecoin parent chain for AuxPoW. BIP152 is **partial** (v1 HB relay; auxpow fallback). |
-| **Wallet.dat** | Native BDB import works; Core's separate keypool **file** cannot be reproduced 1:1 without storing keys in Core's format (DogeGo uses HD `wallet.json`). |
+| **Wallet.dat** | Native BDB import works. The keypool behaves like Core's; it is stored in HD `wallet.json` instead of a `wallet.dat` pool (storage format, not a gap). |
 
 **What is already strong:** legacy script tests **1059/1059**, **58/58** mempool policy corpus offline, **180+** RPC methods, native wallet.dat migration, web UI, offline cert green.
 
-**What the Features tab measures:** Milestone **E** operator-cert probes (Core compare, dogego-live runner, side-by-side scripts) - **not** "is my solo testnet node broken". Solo testnet without Core beside it should show **Compare** as optional (no `core_rpc_addr`), **Runner** preflight without `-require-core`, **Maintenance** / **End-to-end** as OK with "Syncing (checks OK)" during IBD, and **Mempool** running from embedded testdata (not Skipped in shipped binaries). Full cert still needs Core + `dogego-live`.
+**What the Docs tab Features section measures:** Milestone **E** operator-cert probes (Core compare, dogego-live runner, side-by-side scripts) - **not** "is my solo testnet node broken". Solo testnet without Core beside it should show **Compare** as optional (no `core_rpc_addr`), **Runner** preflight without `-require-core`, **Maintenance** / **End-to-end** as OK with "Syncing (checks OK)" during IBD, and **Mempool** running from embedded testdata (not Skipped in shipped binaries). Full cert still needs Core + `dogego-live`.
 
 **Solo testnet probe fixes (recent):** embedded mempool corpus; runner `RequireCore` only when `core_rpc_addr` set; compare/mempool/maintenance skip Core RPC unless explicitly configured; IBD-tolerant maintenance; offline stateful summary on mempool probe; `GET /api/core-setup-parity`; wallet probe informational notes (empty address book after new address, wallet.dat pool-only rows) no longer yellow warnings; **operator cert solo metrics** (`solo_ok` / `solo_pass` on `/api/core-operator-cert` and summary) count optional/skipped Core gates as pass for solo operators; field evidence probe notes `milestone_a_mainnet_only` on testnet; **solo protocol-lock sanity** on `GET /api/core-compare` (`deployment.protocol_lock` vs consensus params when Core is not configured).
 
@@ -178,9 +198,9 @@ When you close a ROADMAP checkbox or acceptance-matrix row:
 
 ---
 
-## Web dashboard mapping (Features tab)
+## Web dashboard mapping (Docs tab, Features section)
 
-The **Features** tab is the live operator view of this document. Data comes from `GET /api/capabilities`:
+The **Features & protocol parity** section of the **Docs** tab is the live operator view of this document. Data comes from `GET /api/capabilities`:
 
 | JSON field | UI section |
 |------------|------------|
@@ -208,7 +228,7 @@ Related: [WEB_UI.md](WEB_UI.md) (dashboard tabs), Docs tab section **DogeGo vs D
 | `GET /api/core-workflow10-probe` | E | Workflow 10 preflight (`dogego cert workflow10 -skip-scripts`) |
 | `GET /api/core-reindex-probe` | E | Check-only reindex/index workflow (`getrpcinfo`, `getindexinfo`) + optional Core **`getindexinfo`** compare when caught up |
 | `GET /api/core-bip152-probe` | E | BIP152 v1: `getpeerinfo` `bip152_hb_to`/`bip152_hb_from` + HB negotiate when caught up + optional Core HB parity notes + **`cmpct_relay_schema_ok`** + `dogego_cmpct_*` relay counters from `getblockchaininfo` |
-| `GET /api/core-pq-probe` | E | PQ format/carrier offline probe (FLC1/DIL2/RCG4 OP_RETURN + TX_C/TX_R round-trip; verifier-side only) |
+| `GET /api/core-pq-probe` | E | PQ format offline probe (FLC1/DIL2/RCG4 OP_RETURN plus proof send TX_C and proof reveal TX_R; verifier-side only) |
 | `GET /api/core-wallet-probe` | E | Wallet workflow: getwalletinfo, getbalance, getnewaddress, validateaddress, address book + keypool/core-pool counts, **`pq_commitments_enabled`/`pq_commitments_ok`**, **`wallet_pq_send_ok`** (PQ OP_RETURN in confirmed send hex), **`pq_carrier_enabled`** when set, setlabel round-trip, enumeratesigners, **`wallet_listtransactions_ok`** (<3s for 40 rows), optional **PSBT round-trip** (`psbt_roundtrip_ok`, **`psbt_bip32_deriv_ok`**) |
 | `GET /api/core-maintenance` | E | `verifychain` levels **2** and **4**, `getindexinfo`, `getchaintxstats`, `getblockfilter` (+ Core **`verifychain`** + **`getindexinfo`** + **`getchaintxstats`** + **`getblockfilter`** at shared tip when caught up) |
 | `GET /api/core-restart-resume` | E | `rawblocks_sync.json` checkpoint vs contiguous + IBD assist pool |

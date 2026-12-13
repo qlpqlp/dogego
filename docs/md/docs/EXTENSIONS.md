@@ -13,7 +13,8 @@ Extension lifecycle: **browse catalog → install → enable → disable → uni
 | **Allowlisted permissions** | `chain_read`, `chain_index`, `datadir_write`, `p2p_extension`, `rpc_register`, `ui_panel`, `wallet_rpc` (enforced at runtime via scoped host) |
 | **Install verify** | Every package must ship `dogego.extension.json` (schema v1); zip path traversal blocked; HTTPS-only remote installs |
 | **SHA256 optional** | Catalog entries may pin `sha256` of release zip |
-| **Wallet via RPC** | With `wallet_rpc`, extensions call whitelisted wallet methods only. Unlock with `walletpassphrase` before sign/send |
+| **Wallet via RPC** | With `wallet_rpc`, extensions call whitelisted wallet methods only. Unlock with `walletpassphrase` before sign/send. `dumpprivkey` stays forbidden |
+| **New address for an extension** | Any extension with `wallet_rpc` may ask the host for `provision_new_address` plus the wallet passphrase. DogeGo unlocks, creates one new address, writes the address book as that extension's name and id, and returns only that new key. Existing keys stay in DogeGo |
 | **Extension icons** | PNG in the extension package (`icon.png` or subfolder); served via `GET /api/extensions/icon?id=…` |
 
 ## Install sources
@@ -29,7 +30,7 @@ Installed files live under `<datadir>/<network>/extensions/<id>/`.
 
 Default catalog URL:
 
-`https://raw.githubusercontent.com/qlpqlp/dogego/main/DogeGo/extensions/catalog/catalog.json`
+`https://raw.githubusercontent.com/dogego-org/dogego/main/core/extensions/catalog/catalog.json`
 
 Package layout and cross-platform build rules: [extensions/catalog/README.md](../extensions/catalog/README.md) and [extensions/catalog/BUILDING.md](../extensions/catalog/BUILDING.md).
 
@@ -149,6 +150,24 @@ Package: [extensions/catalog/radiodoge/](../extensions/catalog/radiodoge/). Buil
 dogego-cli dogego_instextensionzip path/to/radiodoge-universal.zip
 dogego-cli dogego_enableextension dogego.radiodoge
 dogego-cli dogego_ext_dogego_radiodoge_probe
+```
+
+## Catalog: `dogego.dogevm`
+
+**DogeVM** connects DogeGo to [DogecoinVM](https://metaldoge.com/) on Metalicus (~300x faster payment finality):
+
+- **Bridge deposit**: verified personal P2SH on Dogecoin L1, paid via DogeGo `sendtoaddress`
+- **Bridge withdraw**: DogecoinVM `DVMO` payout back to your `D…` address
+- **DIP-21** (extension only): `dogecoinvm:` payment URIs/QRs for stores - does not change core `dogecoin:` handling
+- **HTTP**: `/api/ext/dogego.dogevm/v1/*` (status, info, makepaymenturi, parsepaymenturi)
+- **Not** Dogecoin L1 consensus; Metal/peg stay at metaldoge.com
+
+Package: [extensions/catalog/dogevm/](../extensions/catalog/dogevm/). Docs: [USER_GUIDE](../extensions/catalog/dogevm/docs/USER_GUIDE.md), [EXAMPLES](../extensions/catalog/dogevm/docs/EXAMPLES.md).
+
+```bash
+dogego-cli dogego_instextensionzip path/to/dogevm-universal.zip
+dogego-cli dogego_enableextension dogego.dogevm
+dogego-cli dogego_ext_dogego_dogevm_status
 ```
 
 ## Catalog: `dogego.dogeos`

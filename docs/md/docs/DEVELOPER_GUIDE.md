@@ -9,7 +9,7 @@ Where everything lives, how to build and test, and how to add features without g
 ## Repository layout
 
 ```text
-DogeGo/
+core/
 ├── cmd/dogego/          CLI entry (node, genesis, ping, …)
 ├── chain/               Network identity: magic, ports, genesis, seeds, checkpoints
 ├── config/              dogecoinconf.json schema, merge, validation, RPC defaults
@@ -39,7 +39,7 @@ DogeGo/
 └── dogedata/            Default datadir (gitignored; created at runtime)
 ```
 
-Parent repo **[Dogecoin Core](https://github.com/dogecoin/dogecoin)** (C++) is the **normative spec** for consensus and chain params. DogeGo lives in **[github.com/qlpqlp/dogego](https://github.com/qlpqlp/dogego)**; chain params are mirrored in Go under `chain/` and `consensus/` (see [CHAIN_PARAMETERS.md](CHAIN_PARAMETERS.md)).
+Parent repo **[Dogecoin Core](https://github.com/dogecoin/dogecoin)** (C++) is the **normative spec** for consensus and chain params. DogeGo lives in **[github.com/dogego-org/dogego](https://github.com/dogego-org/dogego)**. Chain params are mirrored in Go under `chain/` and `consensus/` (see [CHAIN_PARAMETERS.md](CHAIN_PARAMETERS.md)).
 
 ---
 
@@ -62,7 +62,7 @@ Parent repo **[Dogecoin Core](https://github.com/dogecoin/dogecoin)** (C++) is t
 ## Build & run
 
 ```powershell
-cd DogeGo
+cd core
 go build -o dogego.exe ./cmd/dogego
 .\dogego.exe node
 ```
@@ -71,7 +71,7 @@ First run without datadir opens the **setup wizard** (Web UI). Config file: `%AP
 
 **Plain HTTP (DogeBox):** `.\dogego.exe node -notls` or `DOGEGO_NO_TLS=1`  -  skips local HTTPS / CA install. See [WEB_UI.md](WEB_UI.md#local-https-and--notls).
 
-**Raccoon-G in releases:** GitHub Actions does **not** cross-compile CGO. Each OS builds on a native runner with GMP/MPFR (`CGO_ENABLED=1 -tags raccoon_g`), then **static-links** those libs so downloads work out of the box. Why: [pqcrypto/raccoon_g/BUILD.md](../pqcrypto/raccoon_g/BUILD.md). The Foundation in-tree port is by [Ed Tubbs](https://github.com/edtubbs) ([@EdTubbs](https://x.com/EdTubbs)); see [CREDITS.md](CREDITS.md). Local Windows `build.ps1` stays pure-Go; use a Release binary or `./build_raccoon.sh` for Raccoon.
+**Raccoon-G in releases:** GitHub Actions does **not** cross-compile CGO. Each OS builds on a native runner with GMP/MPFR (`CGO_ENABLED=1 -tags raccoon_g`), then **static-links** those libs so downloads work out of the box. Why: [pqcrypto/raccoon_g/BUILD.md](../pqcrypto/raccoon_g/BUILD.md). The in-tree port is by [Ed Tubbs](https://github.com/edtubbs) ([@EdTubbs](https://x.com/EdTubbs)); see [CREDITS.md](CREDITS.md). Local Windows `build.ps1` stays pure-Go; use a Release binary or `./build_raccoon.sh` for Raccoon.
 
 Debug from VS Code: use **Go: launch** on `cmd/dogego` (see repo `.vscode/launch.json` if configured).
 
@@ -99,7 +99,7 @@ Debug from VS Code: use **Go: launch** on `cmd/dogego` (see repo `.vscode/launch
 | **`walletmigration`** | Wallet.dat migration offline cert suites (`dogego cert wallet-migration`) |
 | **`operatorworkflow`** | Milestone E standalone operator cert (`dogego cert operator`) |
 | **`walletimport`** | BIP39/BIP38 + signer + wallet.dat import cert (`dogego cert wallet-import`) |
-| **`pqcert`** | PQ OP_RETURN + TX_C/TX_R carrier format cert (`dogego cert pq`; no production PQ safety claim) |
+| **`pqcert`** | Format cert for the OP_RETURN commitment, the proof send (TX_C), and the proof reveal (TX_R) (`dogego cert pq`; no production PQ safety claim) |
 | **`fieldevidence`** | Milestone A field-evidence offline cert suites (`dogego cert field-evidence`) |
 | **`offlinegate`** | Offline cert suite list + testdata bootstrap (`dogego cert offline`, CI scripts) |
 | **`ibdconvergence`** | Forward IBD progress cert (`dogego cert ibd-convergence`; mirrors `scripts/ibd_convergence_check.ps1`) |
@@ -165,7 +165,7 @@ Cross-platform bundle shared by **`dogego cert offline`**, **`scripts/ci_offline
 Milestone A field evidence: **`fieldevidence/`** (`suites.go`, `run.go`). Milestone E standalone operator cert: **`operatorworkflow/verify.go`**. Wallet migration: **`walletmigration/verify.go`**. Wallet import superset: **`walletimport/verify.go`**.
 
 ```powershell
-cd DogeGo
+cd core
 go run ./cmd/dogego cert offline
 go run ./cmd/dogego cert field-evidence   # Milestone A mainnet field block/header gates
 go run ./cmd/dogego cert wallet-migration   # BDB probe/extract/import fixtures
@@ -274,7 +274,7 @@ When you change behavior, update **at least one** of:
 |----------|--------|
 | Operators | `docs/OPERATOR.md`, `docs/CORE_OPERATOR_RUNBOOK.md` |
 | Integrators | `docs/RPC.md`, `docs/INTEGRATION.md` |
-| Contributors | `docs/DEVELOPER_GUIDE.md`, `docs/CHAIN_PARAMETERS.md`, `docs/ARCHITECTURE.md` |
+| Contributors | `docs/DEVELOPER_GUIDE.md`, `docs/DEPENDENCIES.md`, `docs/CHAIN_PARAMETERS.md`, `docs/ARCHITECTURE.md` |
 | Web UI Docs tab | `ui/docs_index.go` |
 | Parity tracking | `docs/CORE_PARITY_GAPS.md`, `ui/core_parity_gaps.go` |
 

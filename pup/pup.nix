@@ -4,8 +4,8 @@
 # Starts the setup wizard (no -datadir / no seeded dogecoinconf.json).
 # cwd is /storage/dogego so wizard default ./dogedata → /storage/dogego/dogedata.
 #
-# Plain HTTP: native DogeGo -notls + DOGEGO_NO_TLS (commit 02932c9+). Do NOT pin
-# pre-notls revs (e.g. 9d88c34) — wizard defaults force webui_tls_local + CA install,
+# Plain HTTP: native DogeGo -notls + DOGEGO_NO_TLS. Do NOT pin
+# pre-notls revs (e.g. 9d88c34). Wizard defaults force webui_tls_local + CA install,
 # and omitempty JSON makes the old setup UI treat "TLS off" as "TLS on" when saving.
 #
 # DogeBox proxies from a private IP: set DOGEGO_TRUST_PRIVATE_CLIENTS=1 so setup
@@ -24,8 +24,11 @@
 
 let
   src = pkgs.fetchgit {
-    url = "https://github.com/qlpqlp/dogego.git";
-    # Includes -notls, DOGEGO_TRUST_PRIVATE_CLIENTS, setup uacomment-preview.
+    url = "https://github.com/dogego-org/dogego.git";
+    # v0.1.1 source lives in core/. After that commit is on dogego-org/dogego,
+    # set rev to it and replace hash (and goModules outputHash below) from the
+    # Nix "got: sha256-..." mismatch. The rev below is the previous pin and
+    # will not match this pup until that refresh.
     rev = "f3fd3a56a628699a6fa0bf6f5ca68b7d826a67bf";
     hash = "sha256-ikmuCWwYfxCtGWZK8KHqq4uVow6niequQJXOZAnc44w=";
   };
@@ -47,7 +50,7 @@ let
       runHook preConfigure
       export GOCACHE=$TMPDIR/go-cache
       export GOPATH=$TMPDIR/go
-      cd DogeGo
+      cd core
       runHook postConfigure
     '';
     buildPhase = ''
@@ -69,113 +72,16 @@ let
 
   dogego_bin = pkgs.stdenv.mkDerivation {
     pname = "dogego";
-    version = "0.1.0";
+    version = "0.1.1";
     inherit src;
 
-    nativeBuildInputs = [ pkgs.go_1_24 pkgs.python3 ];
+    nativeBuildInputs = [ pkgs.go_1_24 ];
 
     dontConfigure = true;
 
-    # Keep dashboard on the pup IP after wizard finish (upstream pin still
-    # replaces merged config with localhost:2013 from setup.html defaults).
-    # Drop when pup.nix pins a rev that includes the webui-align fix.
-    postPatch = ''
-      ${pkgs.python3}/bin/python3 - <<'PY'
-from pathlib import Path
-
-main = Path("DogeGo/cmd/dogego/main.go")
-mt = main.read_text(encoding="utf-8")
-old_main = """\t\tmerged = config.FromFile(saved)
-\t\tif wantNoTLS {
-\t\t\tconfig.ApplyNoTLSMerged(&merged)
-\t\t}
-\t\tskipBrowserThisStart = true
-\t}"""
-new_main = """\t\tmerged = config.FromFile(saved)
-\t\tif wantNoTLS {
-\t\t\tconfig.ApplyNoTLSMerged(&merged)
-\t\t\tconfig.DisableLocalTLS(&saved)
-\t\t}
-\t\t// Wizard JSON defaults to localhost:2013. Re-apply CLI listen flags so DogeBox
-\t\t// (and any -webui beyond loopback) keeps the dashboard reachable after setup.
-\t\tconfDirty := wantNoTLS
-\t\tif visited["webui"] {
-\t\t\tmerged.WebUI = strings.TrimSpace(*webui)
-\t\t\tsaved.WebUI = merged.WebUI
-\t\t\tconfDirty = true
-\t\t}
-\t\tif visited["nobrowser"] {
-\t\t\tmerged.NoBrowser = *nobrowser
-\t\t\tsaved.NoBrowser = merged.NoBrowser
-\t\t\tconfDirty = true
-\t\t}
-\t\tif visited["tray"] {
-\t\t\tmerged.Tray = *tray
-\t\t\tsaved.Tray = config.TrayPtr(merged.Tray)
-\t\t\tconfDirty = true
-\t\t}
-\t\tif confDirty {
-\t\t\tif err := config.Save(savePath, saved); err != nil {
-\t\t\t\tfmt.Fprintf(os.Stderr, "DogeGo: warning: could not refresh conf after setup: %v\\n", err)
-\t\t\t}
-\t\t}
-\t\tskipBrowserThisStart = true
-\t}"""
-if old_main not in mt:
-    raise SystemExit("main.go post-wizard patch target not found")
-main.write_text(mt.replace(old_main, new_main, 1), encoding="utf-8")
-
-setup = Path("DogeGo/ui/setup.go")
-st = setup.read_text(encoding="utf-8")
-old_seed = "\tseed = config.SetupWizardSeed(seed)\n\thtml, err := fs.ReadFile(static, \"static/setup.html\")"
-new_seed = """\tseed = config.SetupWizardSeed(seed)
-\t// DogeBox / non-loopback -webui: keep the listen address in the saved conf.
-\tif ha, _, err := net.SplitHostPort(strings.TrimSpace(listenAddr)); err == nil {
-\t\tswitch strings.ToLower(strings.Trim(ha, "[]")) {
-\t\tcase "localhost", "127.0.0.1", "::1", "":
-\t\tdefault:
-\t\t\tseed.WebUI = listenAddr
-\t\t}
-\t}
-\thtml, err := fs.ReadFile(static, "static/setup.html")"""
-if old_seed not in st:
-    raise SystemExit("setup.go seed patch target not found")
-st = st.replace(old_seed, new_seed, 1)
-if "\t\"net\"\n" not in st and "\n\t\"net\"\n" not in st:
-    st = st.replace("\t\"io/fs\"\n\t\"net/http\"\n", "\t\"io/fs\"\n\t\"net\"\n\t\"net/http\"\n", 1)
-old_f = """\t\tf := req.File
-\t\tif seed.NoTLS {
-\t\t\tconfig.DisableLocalTLS(&f)
-\t\t}
-\t\tstartNode := true"""
-new_f = """\t\tf := req.File
-\t\tif seed.NoTLS {
-\t\t\tconfig.DisableLocalTLS(&f)
-\t\t}
-\t\tif !req.DualInstance {
-\t\t\twu := strings.TrimSpace(f.WebUI)
-\t\t\thost := wu
-\t\t\tif h, _, err := net.SplitHostPort(wu); err == nil {
-\t\t\t\thost = h
-\t\t\t}
-\t\t\tswitch strings.ToLower(strings.Trim(host, "[]")) {
-\t\t\tcase "", "localhost", "127.0.0.1", "::1":
-\t\t\t\tif ha, _, err := net.SplitHostPort(strings.TrimSpace(listenAddr)); err == nil {
-\t\t\t\t\tswitch strings.ToLower(strings.Trim(ha, "[]")) {
-\t\t\t\t\tcase "localhost", "127.0.0.1", "::1", "":
-\t\t\t\t\tdefault:
-\t\t\t\t\t\tf.WebUI = listenAddr
-\t\t\t\t\t}
-\t\t\t\t}
-\t\t\t}
-\t\t}
-\t\tstartNode := true"""
-if old_f not in st:
-    raise SystemExit("setup.go save patch target not found")
-setup.write_text(st.replace(old_f, new_f, 1), encoding="utf-8")
-print("DogeGo pup: patched post-wizard webui bind for DogeBox")
-PY
-    '';
+    # v0.1.1 already keeps a non-loopback -webui in the saved conf
+    # (ui.alignWebUIWithListen and the post-wizard refresh in cmd/dogego).
+    # Do not postPatch those files. The old patch targets are gone and Nix would stop the build.
 
     buildPhase = ''
       runHook preBuild
@@ -186,7 +92,7 @@ PY
       export CGO_ENABLED=0
       export GOPROXY=off
       export GOSUMDB=off
-      cd DogeGo
+      cd core
       rm -rf vendor
       cp -r --reflink=auto ${goModules} vendor
       go build -mod=vendor -trimpath -ldflags="-s -w" -o dogego ./cmd/dogego
@@ -285,7 +191,7 @@ PY
 
   monitor = pkgs.stdenv.mkDerivation {
     pname = "dogego-monitor";
-    version = "0.1.0";
+    version = "0.1.1";
     src = ./monitor;
     nativeBuildInputs = [ pkgs.go_1_24 ];
     dontConfigure = true;

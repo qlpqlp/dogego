@@ -7,7 +7,7 @@ Works on **Windows, Linux, and macOS**. Prefer `dogego cert …` and the web das
 ## 1. Build
 
 ```bash
-cd DogeGo
+cd core
 go build -o dogego ./cmd/dogego
 ```
 
@@ -21,7 +21,7 @@ Windows tip: you can name the binary `dogego.exe` (`go build -o dogego.exe ./cmd
 
 Open **http://localhost:2013/** - complete setup (network **mainnet** for public chain, **testnet** for reboot testnet). Recommended for a public full node: `p2p_connectivity=both`, `upnp=auto`, bundled+zstd block storage.
 
-**Reboot testnet:** peer discovery queries **`seed.dogego.org` first** (DogeBox running a DogeGo full node on the new testnet, so fresh installs find a peer quickly), then Core fixed seeds. Details: [CHAIN_PARAMETERS.md](CHAIN_PARAMETERS.md).
+**Peer discovery:** mainnet queries **`seed.dogego.org` and `seed.thedogego.org` first**, then the Core DNS seeds. Reboot testnet queries **`tseed.dogego.org` and `tseed.thedogego.org` first**, then Core fixed seeds (DogeGo full nodes on the new testnet, so fresh installs find a peer quickly). Details: [CHAIN_PARAMETERS.md](CHAIN_PARAMETERS.md).
 
 ## 3. Verify build capability (mainnet)
 
@@ -48,7 +48,7 @@ Example curl:
 ```bash
 curl -sS --user USER:PASS -H 'content-type: application/json' \
   -d '{"jsonrpc":"1.0","id":1,"method":"getblockchaininfo","params":[]}' \
-  http://127.0.0.1:22557/
+  http://127.0.0.1:22555/
 ```
 
 During IBD, **header %** can sit near **~8%** while **blocks** / stored bodies are much lower - normal. Headers should pass **510000** within minutes on a current build (post-aux era). Confirm on disk: `dogedata/mainnet/headers_sync.json` `tip_height`.

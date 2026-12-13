@@ -11,7 +11,7 @@ DogeGo is **beta** (`version.Beta = true`). It targets Core-compatible behavior 
    Must exit `0` (CI uses the same gate).
 
 2. **P2P port**  
-   Stop **Dogecoin Core** on the same network before starting DogeGo. Mainnet P2P is **22556** - only one process can bind it. The setup wizard now **blocks** start when the port is taken.
+   Stop **Dogecoin Core** on the same network before starting DogeGo if both would bind the same TCP port. Default mainnet P2P is **22556** (override with `"port"` / wizard / Settings). The setup wizard **blocks** start when the chosen port is taken.
 
 3. **Solo operator cert**  
    On Overview, **Operator cert**, use **solo** pass (`solo_ok`) for beta sign-off. Optional Core compare (`core_rpc_addr`) is not required.
@@ -28,14 +28,8 @@ DogeGo is **beta** (`version.Beta = true`). It targets Core-compatible behavior 
 - Web dashboard (wallet send/receive, BlockStep, Analytics)
 - JSON-RPC (180+ methods, Core-shaped errors on operator paths)
 - Native `wallet.dat` import (with passphrase for encrypted wallets)
+- HD receive/change keypool like Core's (`keypoolrefill`, `iskeypool`), stored in `wallet.json`
 - Offline mempool policy corpus (58/58) and legacy script tests (1059/1059)
-
-## What is not beta-ready
-
-- Production exchange / custody use (use **Dogecoin Core**)
-- Full Core keypool file semantics 1:1
-- Milestone B/D/E live soak on mainnet with Core side-by-side
-- Litecoin parent chain for AuxPoW deep reorgs
 
 ## Quick smoke test
 

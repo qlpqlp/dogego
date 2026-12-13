@@ -68,8 +68,8 @@ DogeGo sets this bit when `dogego_relay_cgnat.inbound_relay=true` and the subsys
 | `enabled` | `false` | Master switch (restart required). |
 | `inbound_relay` | `false` | Run public QUIC relay listener. |
 | `outbound_relay` | auto for `cgnat`/`both` when enabled | Dial and register with relays. |
-| `listen` | `:24433` | UDP QUIC bind address (inbound). |
-| `relay_port` | `24433` | QUIC port assumed on P2P peers with relay service bit. |
+| `listen` | `:24433` | UDP QUIC bind address (inbound). Change with `relay_port` when using a custom UDP port (Settings / wizard / conf). |
+| `relay_port` | `24433` | QUIC port assumed on P2P peers with relay service bit (and what clients dial unless a seed lists another `host:port`). |
 | `relay_seeds` | `[]` | Static `host:port` QUIC targets. |
 | `relay_dnsseed` | `""` | One or more DNS hostnames (newline-separated in the web UI). Each hostname's **TXT records** list `host:port` relay lines (not Dogecoin P2P dnsseeds). |
 | `auth_token` | `""` | Optional shared secret on `REGISTER` (empty = open). |
@@ -118,15 +118,15 @@ Frame format: magic `DGR1`, type `u8`, length `u32` BE, payload.
 
 | Traffic | Protocol | Default port | Who opens router? |
 |---------|----------|--------------|-------------------|
-| Dogecoin P2P | TCP | 22556 (testnet) / network default | Optional inbound forward for classic listening |
-| DGR relay | **UDP** | **24433** | **Operator only** - forward UDP 24433 to the relay machine |
-| CGNAT client | UDP outbound | dials **24433** on the operator | **No** inbound forward needed on the client |
+| Dogecoin P2P | TCP | **22556** mainnet / **44556** testnet, or `"port"` | Optional inbound forward for classic listening |
+| DGR relay | **UDP** | **24433** or `"relay_port"` / `"listen"` | **Operator only** - forward that UDP port to the relay machine |
+| CGNAT client | UDP outbound | dials operator `relay_port` (or seed `host:port`) | **No** inbound forward needed on the client |
 
-Clients and operators use the **same QUIC port (24433)**; only the operator listens, the client connects out.
+Clients and operators should use the **same QUIC port** (default **24433**, or your custom `relay_port`); only the operator listens, the client connects out. Configure in the setup wizard, Settings → P2P → DogeGo relay, or `dogecoinconf.json` (see [OPERATOR.md](OPERATOR.md) § Custom P2P and DGR ports).
 
 When **`outbound_relay`** is enabled, DogeGo also:
 
-1. **Auto-addnode** each relay seed hostname on the **Dogecoin P2P port** (e.g. `qlplock.ddns.net:24433` → persistent `addnode qlplock.ddns.net:44556` on testnet).
+1. **Auto-addnode** each relay seed hostname on the **Dogecoin P2P port** (e.g. `relay.example:24433` → persistent `addnode relay.example:44556` on testnet).
 2. **Prefer DGR P2P tunnel** (`P2P_FRAME`) before direct TCP for outbound peer dials, even when `p2p_connectivity` is `both` or `classic` (not only `cgnat`).
 
 ## Discovery order
@@ -218,7 +218,7 @@ When a CGNAT client registers with an operator (`using_relay: true`):
 | **Network → operator → client** | When the operator receives `inv`, `tx`, `block`, or `headers` on P2P (primary or relay peers), it fans out via `P2P_PUSH` to all registered CGNAT clients. Clients process pushes like inbound P2P (mempool, block fetch, header sync). |
 | **Sync** | Outbound `P2P_FRAME` tunnel with **persistent peer TCP pool** + **`P2P_TUNNEL`** push for unsolicited peer traffic + pushed `inv`/`block`/`headers` keep the client current without inbound TCP. |
 
-**Operator requirements:** synced full node, UDP **24433** + TCP **P2P port** forwarded, `inbound_relay: true`.
+**Operator requirements:** synced full node, UDP **`relay_port`** (default 24433) + TCP **P2P port** (default or `"port"`) forwarded, `inbound_relay: true`.
 
 **Client requirements:** `p2p_connectivity: cgnat`, `outbound_relay: true`, `relay_seeds` pointing at the operator QUIC address.
 

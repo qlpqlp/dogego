@@ -4,10 +4,14 @@ DogeGo exposes a **Dogecoin Core-compatible JSON-RPC** HTTP API. Most integratio
 
 ## Endpoints
 
-| Service | Default (configurable) | Protocol |
-|---------|------------------------|----------|
-| JSON-RPC | `127.0.0.1:22555` (mainnet-style port in `dogecoinconf.json`) | HTTP POST |
-| Web dashboard | `localhost:2013` | HTTP GET (UI + `/api/*`) |
+| Service | Mainnet | Reboot testnet | Protocol |
+|---------|---------|----------------|----------|
+| JSON-RPC | `127.0.0.1:22555` | `127.0.0.1:44555` | HTTP POST |
+| Inbound P2P | TCP **22556** (or `"port"`) | TCP **44556** (or `"port"`) | Dogecoin P2P |
+| DGR relay (optional) | UDP **24433** (or `dogego_relay_cgnat.relay_port`) | same | QUIC |
+| Web dashboard | `localhost:2013` | `localhost:2013` (dual-run **:2014**) | HTTP GET (UI + `/api/*`) |
+
+Set `"network": "mainnet"` or `"network": "testnet"` and `"rpc"` in `dogecoinconf.json` (or the setup wizard / Settings). Defaults match Dogecoin Core. Use `"rpc": "127.0.0.1:22557"` only when Core already owns `:22555`. Optional `"port"` / DGR `relay_port`: [OPERATOR.md](OPERATOR.md) § Custom P2P and DGR ports.
 
 Bind both to **loopback** unless you deliberately expose them behind a TLS reverse proxy. See [OPERATOR.md](OPERATOR.md) and [SECURITY.md](SECURITY.md).
 
@@ -71,7 +75,7 @@ Integrators building a **local control panel** can poll loopback REST-style endp
 
 | Endpoint | Purpose |
 |----------|---------|
-| `GET /api/summary` | Sync, network, wallet balance strip; **`wallet_index_height`**, **`needs_rescan`**, **`wallet_scan_index_ok`**, **`wallet_history_fast_path`**, **`wallet_listtransactions_utxo_walk`**, **`wallet_listtransactions_scan_pending`**, **`wallet_history_deferred`**, **`wallet_history_defer_reason`** (`ibd_active`, `connect_lag`, `scan_building`), **`scanning`** when wallet wired; **`addrbook_*`** tried/new bucket stats when P2P wired; History tab defers heavy **`listtransactions`** while scan builds index (>64 UTXOs); **`bip152_hb_to`** / **`bip152_hb_from`** / **`bip152_hb_max`** when P2P is wired; **`dogego_mempool_offline_corpus_*`** + **`dogego_mempool_parity_*`** when probe cache warm |
+| `GET /api/summary` | Sync, network, wallet balance strip; **`wallet_index_height`**, **`needs_rescan`**, **`wallet_scan_index_ok`**, **`wallet_history_fast_path`**, **`wallet_listtransactions_utxo_walk`**, **`wallet_listtransactions_scan_pending`**, **`wallet_history_deferred`**, **`wallet_history_defer_reason`** (`ibd_active`, `connect_lag`, `scan_building`), **`scanning`** when wallet wired; **`addrbook_*`** tried/new bucket stats when P2P wired; History tab defers heavy **`listtransactions`** while scan builds index (>64 UTXOs); **`bip152_hb_to`** / **`bip152_hb_from`** / **`bip152_hb_max`** when P2P is wired; **`dogego_mempool_offline_corpus_*`** + **`dogego_mempool_parity_*`** when probe cache warm; **`mining_active`** / **`mine_requested`** and wallet scan fields (**`wallet_index_height`**, **`needs_rescan`**, **`scanning`**, related flags) are patched on every light live refresh so Overview charts stay correct during IBD (a full summary rebuild only runs every 20s while catching up). **`mine_requested`** reflects `mine` in config at process start, so it stays `false` when mining was started for this run from `POST /api/services`; use **`mining_active`** (or the `mining` row on **`GET /api/services`**) for the live state |
 | `GET /api/p2p` | P2P connectivity snapshot (mode, peers, UPnP, IBD lanes, **`addrbook_*`** bucket stats, **`addrman_info`** Core-shaped summary, BIP152 HB counts) |
 | `GET /api/wallet` | Wallet balance + immature mining + UTXO count (UTXO-cache fast path when node wired); **`keypool_size`**, **`pool_core_indices_stored`**, **`hd_keypool_core_index`**, **`wallet_index_height`**, **`chain_active_height`**, **`needs_rescan`**, **`wallet_scan_index_ok`**, **`wallet_history_fast_path`**, **`wallet_listtransactions_utxo_walk`**, **`wallet_listtransactions_scan_pending`**, **`wallet_history_deferred`**, **`wallet_history_defer_reason`**, **`rescan_from_height`**, **`scanning`**, **`signer_cmd_configured`** when disk/RPC wired; dashboard auto-starts incremental rescan once per session when caught up and (**`needs_rescan`** or **`wallet_listtransactions_utxo_walk`** with many UTXOs); reloads History when scan index becomes ready |
 | `POST /api/wallet/rescan` | Background wallet block rescan (default from index+1; `{ "full": true }` from genesis; optional `"start_height"`) - backfills **`fee_koinu`** and tx hex in **`wallet.db`** |
@@ -80,7 +84,7 @@ Integrators building a **local control panel** can poll loopback REST-style endp
 | `GET /api/wallet/addresses` | Address book rows (`dogego_listwalletaddresses`; sorted by HD path/type; **`iskeypool`** and **`hd_keypool_core_index`** when stored) |
 | `POST /api/wallet/address/new` | New receive address (Core `getnewaddress`; loopback; wallet unlock if PIN enabled) |
 | `POST /api/wallet/address/label` | Set address label (Core `setlabel`; loopback; wallet unlock if PIN enabled) |
-| `POST /api/wallet/send` | Send DOGE; optional **`pq_mode: "carrier"`** when **`pq_carrier_enabled`** (TX_C/TX_R via `dogego_sendpqcarrier`); fee-related errors include `fee_hint` + `suggested_fee_rate` |
+| `POST /api/wallet/send` | Send DOGE; optional **`pq_mode: "carrier"`** when **`pq_carrier_enabled`** (proof send TX_C, then proof reveal TX_R, via `dogego_sendpqcarrier`); fee-related errors include `fee_hint` + `suggested_fee_rate` |
 | `GET/POST /api/wallet/flags` | Read/toggle **`pq_commitments_enabled`** and **`pq_carrier_enabled`** (Settings → Wallet; mirrors `setwalletflag`) |
 | `POST /api/wallet/import` | Import mnemonic, BIP38, or Core `wallet.dat` (`type`: `mnemonic` \| `bip38` \| `walletdat`; wallet.dat accepts `path`, optional `passphrase`, optional `via_core_rpc`; native import may return pool metadata + **`keypool_hint`** + **`pool_unmatched_hint`** + **`keypool_refill_size`** + **`pool_indices_replayed`** when HD replay succeeds) |
 | `POST /api/wallet/keypool-refill` | Core **`keypoolrefill`** for HD wallets (optional `{ "new_size": 100 }`; loopback; returns updated **`keypool_size`** / **`change_keypool_size`** when available) |
@@ -107,7 +111,7 @@ Integrators building a **local control panel** can poll loopback REST-style endp
 | `GET /api/core-bip152-probe` | BIP152 v1: `getpeerinfo` `bip152_hb_to` / `bip152_hb_from` schema + HB negotiation when caught up; `getblockchaininfo` **`dogego_cmpct_*`** relay counters + **`cmpct_relay_schema_ok`** when caught up with peers; optional Core `getpeerinfo` when `core_rpc_addr` set |
 | `GET /api/core-ibd-convergence-probe` | IBD progress snapshot (headers/blocks/contiguous, connect boost, body coverage); mirrors `ibdconvergence.CollectSnapshot`; timed window remains `dogego cert ibd-convergence` / `scripts/ibd_convergence_check.ps1` |
 | `GET /api/core-addrman-probe` | Partial Core addrman snapshot (`getaddrmaninfo` + `getblockchaininfo` **`dogego_addrbook_*`** cross-check); mirrors `scripts/core_addrman_workflow.ps1` |
-| `GET /api/core-pq-probe` | PQ format/carrier offline probe (FLC1/DIL2/RCG4 OP_RETURN + TX_C/TX_R round-trip; verifier-side only; bundled in **`GET /api/core-probes`**) |
+| `GET /api/core-pq-probe` | PQ format offline probe (FLC1/DIL2/RCG4 OP_RETURN plus proof send TX_C and proof reveal TX_R; verifier-side only; bundled in **`GET /api/core-probes`**) |
 
 These require a **loopback client** (browser on the same machine). Do not expose the dashboard to the public internet without a proxy and auth.
 

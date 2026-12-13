@@ -1,10 +1,12 @@
 # Copyright (c) 2026 Paulo Vidal (https://x.com/inevitable360, https://github.com/qlpqlp)
-# Copyright (c) 2026 Dogecoin Foundation
 # SPDX-License-Identifier: MIT
 #
-# Build and publish DogeGo release binaries when a version tag is pushed (v*).
+# Build and publish DogeGo release binaries and installers when a version tag is pushed (v*).
 # Each OS uses a native runner so CGO can link the vendored Raccoon-G-44 port
 # (libgmp + libmpfr). Cross-compiling CGO from Linux → Windows/macOS is not used.
+# Installers are also built natively: Inno Setup (Windows), hdiutil/iconutil (macOS .dmg),
+# nFPM + appimagetool (Linux .deb/.rpm/AppImage). The release job adds checksums.txt
+# and manifest.json. Details: core/docs/PACKAGING.md.
 name: Release
 
 on:
@@ -23,7 +25,7 @@ permissions:
 
 defaults:
   run:
-    working-directory: DogeGo
+    working-directory: core
 
 jobs:
   build:
@@ -37,10 +39,36 @@ jobs:
             goos: linux
             goarch: amd64
             asset: dogego-linux-amd64
+          # Native arm64 runner: CGO links vendored Raccoon-G (libgmp + libmpfr).
+          - runs-on: ubuntu-24.04-arm
+            goos: linux
+            goarch: arm64
+            asset: dogego-linux-arm64
           - runs-on: windows-latest
             goos: windows
             goarch: amd64
             asset: dogego-windows-amd64.exe
+            msystem: MINGW64
+            mingw_bin: /mingw64/bin
+            mingw_packages: >-
+              mingw-w64-x86_64-gcc
+              mingw-w64-x86_64-pkg-config
+              mingw-w64-x86_64-gmp
+              mingw-w64-x86_64-mpfr
+              mingw-w64-x86_64-zstd
+          # Native Windows on ARM runner for CGO Raccoon-G + Inno Setup arm64.
+          - runs-on: windows-11-arm
+            goos: windows
+            goarch: arm64
+            asset: dogego-windows-arm64.exe
+            msystem: CLANGARM64
+            mingw_bin: /clangarm64/bin
+            mingw_packages: >-
+              mingw-w64-clang-aarch64-clang
+              mingw-w64-clang-aarch64-pkg-config
+              mingw-w64-clang-aarch64-gmp
+              mingw-w64-clang-aarch64-mpfr
+              mingw-w64-clang-aarch64-zstd
           # macos-13 retired; Intel CGO needs macos-15-intel (see actions/runner-images#13046).
           - runs-on: macos-15-intel
             goos: darwin
@@ -56,7 +84,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: "1.22"
-          cache-dependency-path: DogeGo/go.sum
+          cache-dependency-path: core/go.sum
 
       # --- Linux: apt GMP/MPFR (+ zstd for Pebble CGO) ---
       - name: Install Raccoon-G deps (Linux)
@@ -65,20 +93,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential pkg-config libgmp-dev libmpfr-dev libzstd-dev
 
-      # --- Windows: MSYS2 MinGW toolchain + GMP/MPFR/zstd ---
+      # --- Windows: MSYS2 toolchain + GMP/MPFR/zstd (amd64 MinGW64 / arm64 CLANGARM64) ---
       - name: Setup MSYS2 (Windows)
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: ${{ matrix.msystem }}
           update: true
           path-type: inherit
-          install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-pkg-config
-            mingw-w64-x86_64-gmp
-            mingw-w64-x86_64-mpfr
-            mingw-w64-x86_64-zstd
+          install: ${{ matrix.mingw_packages }}
 
       # --- macOS: Homebrew GMP/MPFR/zstd ---
       - name: Install Raccoon-G deps (macOS)
@@ -148,22 +171,21 @@ jobs:
         env:
           CGO_ENABLED: "1"
           GOOS: windows
-          GOARCH: amd64
+          GOARCH: ${{ matrix.goarch }}
+          MINGW_BIN: ${{ matrix.mingw_bin }}
         run: |
           set -euo pipefail
-          export PATH="/mingw64/bin:$PATH"
+          export PATH="${MINGW_BIN}:$PATH"
           mkdir -p dist
-          # Static-link GMP/MPFR/zstd so the release .exe does not need libmpfr-6.dll on PATH
-          # (CI has MinGW; end users downloading from GitHub Releases do not).
+          # Static-link GMP/MPFR/zstd so the release .exe does not need MinGW DLLs on PATH.
           export CGO_LDFLAGS="-Wl,-Bstatic -lmpfr -lgmp -lzstd -Wl,-Bdynamic -lbcrypt -static-libgcc"
-          go build -tags raccoon_g -trimpath -ldflags="-s -w" -o "dist/${{ matrix.asset }}" ./cmd/dogego
-          # Fail the release if we accidentally shipped a dynamic MinGW crypto dependency.
+          # -H=windowsgui: no console window on double-click, Start Menu or sign-in autostart.
+          go build -tags raccoon_g -trimpath -ldflags="-s -w -H=windowsgui" -o "dist/${{ matrix.asset }}" ./cmd/dogego
           if objdump -p "dist/${{ matrix.asset }}" | grep -Ei 'DLL Name:.*(libmpfr|libgmp|libzstd)'; then
             echo "::error::Windows binary still imports MinGW DLLs (libmpfr/libgmp/libzstd). Refusing to publish."
             objdump -p "dist/${{ matrix.asset }}" | grep -i 'DLL Name' || true
             exit 1
           fi
-          # Smoke without mingw64 on PATH (simulates a normal Windows user).
           PATH="/usr/bin:/bin" ./dist/${{ matrix.asset }} version
           echo "Windows DLL imports:"
           objdump -p "dist/${{ matrix.asset }}" | grep -i 'DLL Name' || true
@@ -181,18 +203,55 @@ jobs:
       - name: SHA256 sidecar (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
-        working-directory: DogeGo/dist
+        working-directory: core/dist
         run: |
           $h = (Get-FileHash -Algorithm SHA256 ./${{ matrix.asset }}).Hash.ToLower()
           Set-Content -NoNewline -Path ./${{ matrix.asset }}.sha256 -Value $h
+
+      # --- Installers (native tools on each runner; see core/docs/PACKAGING.md) ---
+      - name: Install Inno Setup (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: choco upgrade innosetup -y --no-progress
+
+      - name: Package installer (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./packaging/package.ps1 -Exe dist/${{ matrix.asset }} -Arch ${{ matrix.goarch }} -Dist out -SkipManifest
+
+      - name: Install packaging tools (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          echo 'deb [trusted=yes] https://repo.goreleaser.com/apt/ /' | sudo tee /etc/apt/sources.list.d/goreleaser.list
+          sudo apt-get update
+          sudo apt-get install -y nfpm file desktop-file-utils
+          case "${{ matrix.goarch }}" in amd64) ai=x86_64 ;; arm64) ai=aarch64 ;; esac
+          sudo curl -fsSL -o /usr/local/bin/appimagetool "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-${ai}.AppImage"
+          sudo chmod +x /usr/local/bin/appimagetool
+
+      - name: Package (macOS / Linux)
+        if: runner.os != 'Windows'
+        env:
+          BIN: dist/${{ matrix.asset }}
+          DIST: out
+          GOARCH: ${{ matrix.goarch }}
+          SKIP_MANIFEST: "1"
+          REQUIRE_APPIMAGE: "1"
+        run: bash packaging/package.sh
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.asset }}
           path: |
-            DogeGo/dist/${{ matrix.asset }}
-            DogeGo/dist/${{ matrix.asset }}.sha256
+            core/dist/${{ matrix.asset }}
+            core/dist/${{ matrix.asset }}.sha256
+            core/out/windows/*-Setup-*.exe
+            core/out/macos/*.dmg
+            core/out/linux/*.deb
+            core/out/linux/*.rpm
+            core/out/linux/*.AppImage
 
   release:
     name: Publish GitHub Release
@@ -201,20 +260,95 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache-dependency-path: core/go.sum
+      - name: Tag must match version/version.go
+        working-directory: core
+        run: |
+          set -euo pipefail
+          got="$(go run ./packaging/tools/pkgtool version)"
+          want="${GITHUB_REF_NAME#v}"
+          if [ "$want" != "$got" ]; then
+            echo "::error::tag is v$want but version/version.go reports $got (set ClientVersion / Beta, then retag)"
+            exit 1
+          fi
+          echo "publishing $got"
       - uses: actions/download-artifact@v4
         with:
-          path: artifacts
+          path: ${{ github.workspace }}/artifacts
           merge-multiple: true
-      - name: List release files
-        run: find artifacts -type f | sort
+      - name: Checksums and manifest
+        run: |
+          set -euo pipefail
+          rel="${{ github.workspace }}/release"
+          mkdir -p "$rel"
+          find "${{ github.workspace }}/artifacts" -type f ! -name '*.sha256' -exec cp {} "$rel/" \;
+          go run ./packaging/tools/pkgtool manifest -dist "$rel"
+          ls -la "$rel"
+          cat "$rel/checksums.txt"
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: artifacts/**/*
+          files: release/*
           body: |
-            Official binaries include **Raccoon-G-44** (vendored libdogecoin in-tree port) on Linux, Windows, and macOS.
+            **Install**
+            - Windows: `DogeGo-<version>-Setup-x64.exe` (Intel/AMD) or `DogeGo-<version>-Setup-arm64.exe` (Windows on ARM). Language picker, Start Menu, optional desktop shortcut, optional start at sign-in. Portable: `dogego-windows-amd64.exe` / `dogego-windows-arm64.exe`.
+            - macOS: `DogeGo-<version>-mac-arm64.dmg` (Apple Silicon) or `-mac-amd64.dmg` (Intel). Drag DogeGo to Applications. Not notarized yet: first launch with right-click > Open.
+            - Linux: `.deb` / `.rpm` / `.AppImage` for amd64 and arm64, plus raw `dogego-linux-amd64` / `dogego-linux-arm64`.
+            - In-app updater uses the Setup on Windows Setup installs, otherwise the matching raw binary.
+            - Verify downloads with `checksums.txt`; `manifest.json` lists every file with platform, arch and SHA256.
+
+            Official binaries include **Raccoon-G-44** (vendored libdogecoin in-tree port) on Linux (amd64/arm64), Windows (amd64/arm64), and macOS (amd64/arm64).
 
             Release builds **static-link** GMP/MPFR/zstd on all platforms so downloads run out of the box (no MSYS2 DLLs, no apt `libgmp`/`libmpfr`, no Homebrew dylibs).
 
             Falcon / Dilithium PQ also ship in all builds.
+
+            Releases: https://github.com/dogego-org/dogego/releases
+
+  website:
+    name: Refresh dogego.org download fallback
+    needs: release
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write docs/data/latest-release.json from this tag
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          UPDATE_EMBEDDED: "1"
+        run: node docs/scripts/write-latest-release.js
+      - name: Sync documentation markdown into docs/md
+        run: node docs/scripts/sync-guide-md.js
+      - name: Build locale bundles
+        run: node docs/scripts/build-locales.js
+      - name: Commit website fallback (best effort)
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/latest-release.json docs/index.html docs/md docs/guide || true
+          if git diff --cached --quiet; then
+            echo "no website files to commit"
+            exit 0
+          fi
+          git commit -m "docs: refresh download fallback for ${GITHUB_REF_NAME}"
+          git push origin HEAD:${{ github.event.repository.default_branch }} || echo "::warning::could not push website fallback commit (branch protection?); Pages still deploys from this job"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,2239 @@
+{
+  "meta": {
+    "code": "pt-PT",
+    "name": "Portuguese (Portugal)",
+    "native": "Português (Portugal)"
+  },
+  "lang": {
+    "label": "Idioma",
+    "choose": "Escolher idioma",
+    "aria": "Selecionar idioma da interface"
+  },
+  "common": {
+    "browse": "Procurar",
+    "browseTitle": "Abrir a janela de ficheiros do sistema",
+    "pickFolder": "Escolher uma pasta",
+    "pickFile": "Escolher um ficheiro",
+    "back": "Voltar",
+    "next": "Seguinte",
+    "save": "Guardar configuração",
+    "saveStart": "Guardar e iniciar nó",
+    "beta": "Beta",
+    "preRelease": "Software em pré-lançamento",
+    "lockWallet": "Bloquear carteira",
+    "toggleSidebar": "Alternar barra lateral",
+    "pinSidebar": "Fixar barra lateral aberta",
+    "collapseSidebar": "Recolher para ícones",
+    "refresh": "Atualizar",
+    "run": "Executar",
+    "show": "Mostrar {name}",
+    "helpAlways": "Fixar texto de ajuda ao clicar (mantém-se aberto até fechar)",
+    "on": "ligado",
+    "off": "desligado",
+    "yes": "sim",
+    "no": "não",
+    "close": "Fechar",
+    "dismiss": "Dispensar",
+    "cancel": "Cancelar",
+    "unlock": "Desbloquear"
+  },
+  "security": {
+    "pinVerifying": "A verificar o PIN…"
+  },
+  "dgr": {
+    "adminTitle": "Relé QUIC DogeGo (CGNAT)",
+    "adminHint": "Túnel UDP/QUIC para Starlink e NAT de operador. Ativado automaticamente quando o modo P2P é CGNAT, both ou classic.",
+    "liveTitle": "Estado em tempo real (esta execução)",
+    "liveHint": "Reinicie o nó após alterar as definições DGR. Mostra o relé QUIC em execução a partir de GET /api/dgr.",
+    "role": "Função",
+    "roleOff": "desligado",
+    "roleOn": "ligado",
+    "roleInbound": "Entrada rdogego (servidor QUIC)",
+    "roleOutbound": "Cliente de saída (CGNAT)",
+    "uptime": "Tempo ativo",
+    "listenCfg": "Escuta (config)",
+    "listenBound": "UDP associado",
+    "advertise": "Anúncio público",
+    "relayPort": "Porta do relé",
+    "serviceBit": "Bit de serviço",
+    "usingRelay": "A usar relé",
+    "activeRelay": "Relé ativo",
+    "clients": "Clientes",
+    "discovery": "Alvos de descoberta",
+    "dialOk": "Ligação OK / falha",
+    "serverCert": "Cert. servidor SHA-256",
+    "activeRelayCert": "Cert. relé ativo",
+    "tlsPin": "Pin TLS OK / falha",
+    "rateLimited": "Taxa limitada",
+    "copyPin": "Copiar",
+    "useServerCertPin": "Usar pin do cert. servidor em tempo real",
+    "starting": "Subsistema DGR a iniciar…",
+    "warnNoRelay": "Relé de saída não registado - adicione seeds de relé ou aguarde peers P2P com NODE_DOGEGO_RELAY_CGNAT."
+  },
+  "nav": {
+    "wallet": "Carteira",
+    "node": "Nó",
+    "home": "Início",
+    "menu": "Menu",
+    "menuClose": "Fechar menu",
+    "send": "Enviar",
+    "receive": "Receber",
+    "transactions": "Histórico",
+    "overview": "Visão geral",
+    "blockstep": "BlockStep",
+    "explorer": "Pesquisar",
+    "mempool": "Mempool",
+    "guide": "Guia",
+    "settings": "Definições",
+    "analytics": "Análises",
+    "docs": "Documentação",
+    "features": "Funcionalidades",
+    "console": "Consola",
+    "lockDashboard": "Bloquear dashboard",
+    "unlockDashboard": "Desbloquear dashboard",
+    "extensions": "Extensões",
+    "extensionsGroup": "Configurações",
+    "reportIssue": "Reportar problema",
+    "checks": "Passar um cheque",
+    "family": "Modo família",
+    "multisig": "Multisig",
+    "reports": "Relatórios"
+  },
+  "dashboard": {
+    "tlsCertTitle": "HTTPS local",
+    "tlsCertHint": "Se o seu browser mostrar um aviso de certificado, isso é normal com o HTTPS local do DogeGo. O tráfego é encriptado nesta máquina. Confie na CA local do DogeGo em Definições → Interface para remover o aviso, ou execute dogego tls trust-ca.",
+    "codeReviewTitle": "Código ainda não auditado",
+    "codeReviewBody": "O DogeGo está em versão beta e este código ainda não foi formalmente auditado. Se utilizar as funcionalidades da carteira, tenha cuidado e use apenas pequenas quantias. O comportamento pode ainda mudar à medida que o código é revisto e melhorado."
+  },
+  "wizard": {
+    "title": "DogeGo - configuração",
+    "firstRun": "Primeira execução",
+    "stepKicker": "Passo {n} de {total}",
+    "noticeBadge": "Beta",
+    "noticeAck": "Li e compreendi este aviso",
+    "noticeContinue": "Continuar para a configuração",
+    "steps": {
+      "profile": "Perfil",
+      "data": "Dados",
+      "network": "Rede",
+      "sync": "Sincronização",
+      "finish": "Concluir"
+    },
+    "stepMeta": [
+      {
+        "title": "Escolha a sua configuração",
+        "desc": "Selecione um perfil - pode ajustar os detalhes nos ecrãs seguintes."
+      },
+      {
+        "title": "Pasta de dados",
+        "desc": "Onde ficam os ficheiros da cadeia. A rede e o modo vêm do seu perfil."
+      },
+      {
+        "title": "Rede e verificações",
+        "desc": "Conectividade P2P, firewall e verificações automáticas de porta/CGNAT."
+      },
+      {
+        "title": "Sincronização e indexador",
+        "desc": "Opções de descarregamento do nó completo (ignoradas no modo SPV)."
+      },
+      {
+        "title": "Painel e conclusão",
+        "desc": "Interface web, PIN opcional e depois iniciar o nó."
+      }
+    ],
+    "profileEssential": "Toque num cartão abaixo. Cada opção define a rede, o modo do nó, a carteira e os valores predefinidos P2P.",
+    "profiles": {
+      "firstRun": {
+        "title": "Experimentar testnet",
+        "sub": "Nó completo · carteira ativa · ideal para a primeira execução",
+        "tags": [
+          "testnet",
+          "completo",
+          "peers automáticos"
+        ]
+      },
+      "mainnet": {
+        "title": "Nó completo mainnet",
+        "sub": "Dogecoin de produção - sincronização mais longa, validação completa",
+        "tags": [
+          "mainnet",
+          "completo",
+          "relay"
+        ]
+      },
+      "mainnetWallet": {
+        "title": "Mainnet + carteira",
+        "sub": "Nó completo com Enviar/Receber - defina um PIN do painel ao concluir",
+        "tags": [
+          "mainnet",
+          "carteira",
+          "completo"
+        ]
+      },
+      "spvWallet": {
+        "title": "SPV leve + carteira",
+        "sub": "Apenas cabeçalhos · pouco disco · compatível com CGNAT",
+        "tags": [
+          "testnet",
+          "spv",
+          "cgnat"
+        ]
+      }
+    },
+    "showAdvanced": "Mostrar opções avançadas nos passos seguintes",
+    "loadingTitle": "A iniciar o DogeGo",
+    "loadingSave": "A guardar a configuração e a iniciar o seu nó…",
+    "tlsCertTitle": "HTTPS local",
+    "tlsCertHint": "Se o seu browser mostrar um aviso de certificado, isso é normal com o HTTPS local do DogeGo. O dashboard usa um certificado gerado automaticamente para que o tráfego fique encriptado nesta máquina. Confie na CA local do DogeGo (ativada por omissão) para remover o aviso, ou desative o HTTPS mais tarde em Definições → Interface.",
+    "loadingHttpsHint": "A abrir o dashboard encriptado… Um aviso único de certificado do browser é normal até a CA do DogeGo ser confiada.",
+    "loadingFounder": "A executar o preflight do fundador…",
+    "loadingDashboard": "À espera do dashboard…",
+    "loadingHint": "Tanta paciência. Wow.",
+    "dataEssential": "Escolha uma pasta de dados e a rede. Deixe a descoberta de peers automática, exceto se tiver um seed conhecido.",
+    "dataEssentialDual": "Escolha uma pasta de dados partilhada para os dois nós. A descoberta de peers fica automática, exceto se definir um seed.",
+    "whatSetupDoes": "O que esta configuração faz",
+    "networkEssential": "Conectividade e verificações automáticas antes de iniciar. Use cgnat no Starlink ou quando não conseguir reencaminhar portas.",
+    "syncEssential": "O nó completo descarrega a cadeia. O <strong>formato de disco recomendado</strong> fica ativo: ficheiros <code>blk*.dat</code> agrupados e um índice de transações compacto (a pesquisa no explorador continua completa). A compressão de blocos fica desligada até a ativar.",
+    "spvSkip": "Modo SPV - as opções de sincronização do nó completo não são usadas. Continue para P2P.",
+    "finishEssential": "Quase pronto. As predefinições são seguras: a maioria só precisa de <strong>fazer uma cópia da carteira</strong> e <strong>escolher uma frase-passe</strong>. Tudo isto pode ser alterado mais tarde em Definições.",
+    "finishEssentialDual": "Quase pronto. Vão correr dois nós: mainnet em <code>localhost:2013</code> e testnet em <code>localhost:2014</code>. Faça cópia das duas carteiras e escolha uma frase-passe. O PIN abaixo tranca os dois painéis.",
+    "backupTitle": "Cópia de segurança da carteira (obrigatório)",
+    "backupBody": "Descarregue uma cópia de wallet.json e guarde-a offline num local seguro. Sem cópia de segurança não pode recuperar fundos se o dispositivo falhar.",
+    "backupEncryptWarning": "Este ficheiro contém a sua seed HD e todas as chaves privadas (incluindo importações) em texto simples, a menos que encripte a carteira. Defina um PIN do dashboard no passo anterior (bloqueia apenas esta UI), depois após o arranque execute Consola → encryptwallet com uma passphrase forte para encriptar wallet.json no disco. Trate as cópias de segurança como dinheiro. Guarde offline e encriptado quando possível.",
+    "pinNotWalletEncrypt": "Opcional: deixe desmarcado para iniciar sem PIN do dashboard. Quando ativado, ambos os campos devem ter exatamente 6 dígitos e coincidir. O PIN do dashboard é hash em web_security.json e apenas protege esta sessão do browser; não encripta wallet.json. Use encryptwallet após o arranque para encriptação de chaves no disco.",
+    "backupPending": "Descarregue a cópia de segurança da carteira e confirme que a guardou em segurança.",
+    "backupConfirm": "Cópia descarregada - marque a caixa depois de a guardar em segurança.",
+    "backupReady": "Cópia de segurança confirmada. Pode iniciar o nó.",
+    "backupAck": "Guardei a cópia de segurança da carteira num local seguro",
+    "backupAckRequired": "Confirme que guardou a cópia de segurança da carteira antes de iniciar.",
+    "walletEncryptTitle": "Encriptar carteira ao iniciar",
+    "walletEncryptEnable": "Encriptar wallet.json agora (Core encryptwallet)",
+    "walletEncryptHint": "Recomendado após descarregar a cópia de segurança acima. O ficheiro de backup está em texto simples. Guarde offline. Após encriptação o nó arranca bloqueado; desbloqueie com esta passphrase para enviar (dashboard ou dogego-cli walletpassphrase).",
+    "walletPass": "Passphrase da carteira",
+    "walletPassConfirm": "Confirmar passphrase",
+    "walletPassRequired": "Introduza uma passphrase da carteira quando a encriptação está ativada.",
+    "walletPassMismatch": "A passphrase da carteira e a confirmação devem coincidir.",
+    "downloadBackup": "Descarregar cópia de segurança",
+    "dashboardApi": "Painel e API",
+    "dashboardSecurity": "Segurança do painel (recomendado)",
+    "optionalFlags": "Flags opcionais",
+    "advancedRelay": "Avançado - política de relay da mempool (opcional)",
+    "reviewTitle": "Rever",
+    "preflightTitle": "Verificações automáticas",
+    "preflightRerun": "Executar novamente",
+    "preflightHint": "Executa ao abrir este passo - firewall, portas, se o TCP 22556 de entrada chega até si e deteção de CGNAT com instruções de reencaminhamento de porta.",
+    "preflightUseCgnat": "Usar a solução CGNAT",
+    "footLove": "Programado com carinho para toda a comunidade Dogecoin.",
+    "footSaved": "Guardado em dogecoinconf.json - altere a qualquer momento em Definições do painel.",
+    "langTitle": "Escolha o seu idioma",
+    "langLead": "O DogeGo e o assistente de configuração vão usar este idioma. Pode alterá-lo mais tarde no menu de idiomas no topo.",
+    "themeLabel": "Aspeto",
+    "langContinue": "Continuar"
+  },
+  "settings": {
+    "title": "Definições",
+    "essentialDesc": "Altere aqui a rede, a pasta de dados e o PIN do painel. Reinicie o nó após alterar caminhos ou P2P.",
+    "advancedDesc": "Guardado em dogecoinconf.json. A maioria das opções aplica-se após reiniciar o nó dogego. Passe o rato sobre ? em cada campo para ajuda breve.",
+    "servicesTitle": "Serviços (esta execução)",
+    "servicesHint": "Inicie ou pare subsistemas imediatamente. Tudo nos separadores abaixo entra em vigor no próximo arranque do nó, salvo indicação em contrário.",
+    "tabs": {
+      "general": "Geral",
+      "wallet": "Carteira",
+      "tools": "Ferramentas",
+      "sync": "Sincronização e índice",
+      "p2p": "P2P",
+      "interface": "Interface",
+      "updates": "Atualizações",
+      "extensions": "Extensões",
+      "advanced": "Avançado"
+    },
+    "extensionsTitle": "Extensões",
+    "extensionsHint": "Extensões opcionais do DogeGo. Navegue nas fontes do catálogo, instale zips, ative ou desative. As extensões nunca acedem às chaves da carteira.",
+    "extensionsDetails": "Detalhes",
+    "extensionsCatalogSources": "Fontes do catálogo",
+    "extensionsCatalogSourcesHint": "Pasta GitHub ou URL catalog.json. A fonte oficial DogeGo vem por defeito.",
+    "extensionsCatalogSourcesPlaceholder": "https://github.com/owner/repo/tree/main/path/to/extensions/",
+    "extensionsCatalogSourcesAdd": "Adicionar fonte",
+    "extensionsRefresh": "Atualizar catálogo",
+    "extensionsInstallZip": "Instalar zip",
+    "walletTitle": "Carteira e pós-quântico",
+    "walletHint": "Definições da carteira HD integrada. Os compromissos OP_RETURN pós-quânticos aplicam-se no próximo envio quando ativados abaixo.",
+    "walletBuiltInTitle": "Carteira integrada",
+    "walletEnable": "Ativar carteira integrada",
+    "walletEnableHint": "Desmarque para definir nowallet na config. Guarde a config e reinicie o nó.",
+    "walletEncryptTitle": "Encriptação do ficheiro da carteira",
+    "walletEncryptHint": "Encripta wallet.json no disco (Core encryptwallet). Separado do PIN do dashboard em Definições → Interface.",
+    "walletEncryptOff": "O ficheiro da carteira não está encriptado. Defina uma passphrase abaixo para encriptar wallet.json no disco.",
+    "walletEncryptLoading": "A verificar o estado de encriptação da carteira…",
+    "walletEncryptLocked": "Chaves de gasto bloqueadas. Desbloqueie para enviar ou assinar (Core walletpassphrase).",
+    "walletEncryptUnlocked": "Chaves de gasto desbloqueadas até {time}.",
+    "walletEncryptUnlockedOpen": "Chaves de gasto desbloqueadas (sem bloqueio automático).",
+    "walletUnlockKeys": "Desbloquear chaves",
+    "walletLockKeys": "Bloquear chaves",
+    "walletPqTitle": "Envios pós-quânticos",
+    "walletPqHint": "Quando ativo, cada envio inclui um compromisso OP_RETURN Fase-1 (FLC1 por defeito). Gravado em wallet.json de imediato.",
+    "walletHistoryTitle": "Histórico da carteira",
+    "walletDisabledConfig": "Carteira desativada na config (nowallet). Guarde a config e reinicie o nó.",
+    "walletUnavailable": "Carteira não carregada nesta execução.",
+    "walletPqOn": "Envios pós-quânticos ativos - {tag} OP_RETURN em cada envio.",
+    "walletPqOff": "Envios pós-quânticos desativados. Ative abaixo para anexar compromissos FLC1.",
+    "walletPqCarrierOn": "Envio da prova e revelação da prova estão ligados. Um envio pode bloquear moedas num envio da prova e depois publicar a prova com uma revelação.",
+    "walletPqCarrierOff": "Envio da prova e revelação estão desligados. Ative pq_carrier abaixo.",
+    "generalTitle": "Caminhos e rede",
+    "networkBothHint": "Uma rede, ou ambas. Ambas inicia um segundo nó nesta mesma pasta: mainnet em localhost:2013 e testnet em localhost:2014. Cada cadeia fica na sua pasta. Reinicie para aplicar.",
+    "seedPeerSummary": "Peer seed fixo (opcional)",
+    "syncTitle": "Nó completo e sincronização",
+    "syncHint": "Controla o descarregamento histórico de blocos e os índices locais. Ignorado quando o modo do nó é SPV.",
+    "syncOptionsGroup": "Sincronização de blocos e armazenamento",
+    "filterIndexMaint": "Manutenção do índice de filtros de blocos",
+    "syncAnalyticsGroup": "Sidecar de análises",
+    "miningGroup": "Mineração",
+    "miningHint": "Testnet reboot e mainnet: mineração solo embutida (`mine`). Preferir GPU usa OpenCL quando disponível; senão CPU multi-núcleo. Solo em mainnet usa AuxPoW.",
+    "txIndexMaint": "Manutenção do índice de transações",
+    "filterMaint": "Manutenção do índice de filtros de blocos",
+    "analyticsTitle": "Análises",
+    "miningTitle": "Mineração",
+    "toolsTitle": "Ferramentas do nó e ações RPC",
+    "toolsHint": "Execute comandos RPC comuns com formulários guiados. Organizados por categoria; não é necessário o separador Consola.",
+    "p2pTitle": "Conectividade P2P",
+    "p2pHint": "Quantos peers manter e se aceita ligações de entrada. É necessário reiniciar.",
+    "dgrTitle": "Relay DogeGo (CGNAT)",
+    "dgrHint": "Contorna NAT de operador registando-se em relays DogeGo públicos via QUIC. As métricas aparecem em Visão geral → Rede e em GET /api/dgr.",
+    "dgrSetupLead": "Duas funções: escolha uma. Isto é separado da porta P2P Dogecoin 22556 (TCP).",
+    "dgrPathClientTitle": "Usar um relé (cliente CGNAT)",
+    "dgrPathClientBody": "Para Starlink, redes móveis ou domésticas sem entrada. Liga-se a um relé DogeGo público via QUIC UDP, sem encaminhamento de portas no router.",
+    "dgrPathClientPorts": "O seu nó: UDP de saída para relé:24433 · P2P Dogecoin mantém-se apenas TCP de saída.",
+    "dgrPathOperatorTitle": "Operar um relé (operador público)",
+    "dgrPathOperatorBody": "Para VPS ou servidor doméstico com IP público. Aloja o relé QUIC para clientes CGNAT tunelarem através de si.",
+    "dgrPathOperatorPorts": "Encaminhe UDP 24433 no router/firewall para esta máquina (TCP 22556 é P2P normal, não o relé).",
+    "dgrRoleOff": "Desligado",
+    "dgrRoleOffSub": "Sem relé QUIC",
+    "dgrRoleClient": "Usar relé (cliente)",
+    "dgrRoleClientSub": "Sem port forward · liga a relés públicos",
+    "dgrRoleOperator": "Operar relé (operador)",
+    "dgrRoleOperatorSub": "IP público · abrir UDP 24433",
+    "dgrShowAdvanced": "Mostrar campos DGR avançados",
+    "dgrSuggestCgnat": "Dica: escolha Usar relé (cliente) acima, adicione o host:24433 do operador em Endereços de relé públicos, depois Guarde e reinicie.",
+    "dgrSuggestBoth": "Dica: se não puder aceitar P2P de entrada, escolha Usar relé (cliente). Se tiver IP público e quiser ajudar outros, escolha Operar relé (operador) e abra UDP 24433.",
+    "interfaceTitle": "Visualização e navegação",
+    "interfaceIntro": "Personalize o layout do dashboard, segurança PIN e como a web UI é servida.",
+    "appearanceGroup": "Aspeto",
+    "themeLabel": "Tema",
+    "themeSystem": "Sistema (seguir o dispositivo)",
+    "themeSystemShort": "Sistema",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "themeHint": "Sistema segue a definição clara ou escura do seu dispositivo e muda automaticamente.",
+    "accentLabel": "Cor de destaque",
+    "accentHint": "O predefinido é o dourado clássico do DogeGo. Os presets incluem o azul da Dogecoin Wallet; a barra de matiz define qualquer cor e deriva os tons dim e soft.",
+    "accentHueLabel": "Matiz",
+    "squareCorners": "Cantos retos (sem arredondamento)",
+    "squareCornersHint": "Aplica-se a todos os cartões, botões, campos e gráficos da web UI.",
+    "interfaceDisplayGroup": "Ecrã e menu",
+    "dashboardBindsGroup": "Ligações do dashboard",
+    "developerGroup": "Opções de programador",
+    "debugLogIntro": "Optional on-disk debug.log for troubleshooting. Leave off for normal sync. The web Console only needs that tab open.",
+    "printToConsoleHint": "Off by default. Not the web Console tab. Can stall sync if stderr backs up.",
+    "debugCategoriesHint": "Separate from the level above. Type all for every topic, or a short list such as net,ibd,peer.",
+    "debugLevelHint": "Pick one card only: Info, Debug, or Trace.",
+    "updatesTitle": "Atualizações de software",
+    "updatesHint": "Verifica GitHub Releases em github.com/dogego-org/dogego. Desative com DOGEGO_NO_UPDATE_CHECK=1.",
+    "mempoolGroup": "Mempool e taxas de relé",
+    "rpcAuthGroup": "Escuta e autenticação JSON-RPC",
+    "simpleMode": "Painel simples (ocultar Documentação, Funcionalidades, Consola)",
+    "simpleHint": "O menu completo é mostrado por predefinição. O modo simples oculta separadores só para operadores.",
+    "navTogglesHint": "Escolha que secções aparecem na barra lateral e na barra inferior:",
+    "navReset": "Repor menu para mostrar tudo",
+    "securityTitle": "Segurança (PIN de 6 dígitos)",
+    "securityChecklistTitle": "Lista de verificação de segurança do nó",
+    "securityChecklistHint": "Estado em direto deste nó. Guarde a configuração e reinicie quando alterar binds ou TLS.",
+    "securityChecklistEncryptOk": "Carteira mainnet encriptada em disco",
+    "securityChecklistEncryptWarn": "Carteira mainnet ainda em texto simples; encripte antes de depositar ou enviar",
+    "securityChecklistRpcAuthOk": "Autenticação JSON-RPC ativada (cookie ou utilizador/palavra-passe)",
+    "securityChecklistRpcAuthWarn": "Ative rpc_cookie ou rpc_user/password antes de expor o RPC",
+    "securityChecklistRpcLoopOk": "JSON-RPC ligado ao loopback ou desativado",
+    "securityChecklistRpcLoopWarn": "JSON-RPC escuta além do loopback; use TLS e autenticação",
+    "securityChecklistWebLoopOk": "Dashboard ligado ao loopback",
+    "securityChecklistWebLoopWarn": "O dashboard escuta além do loopback; ative o PIN webui_remote_auth e TLS",
+    "securityChecklistRemoteAuthOk": "PIN do dashboard em LAN obrigatório (webui_remote_auth)",
+    "securityChecklistRemoteAuthWarn": "Dashboard fora do loopback sem webui_remote_auth; saldo/histórico podem ficar expostos na LAN",
+    "securityChecklistTlsOk": "HTTPS ativado (dashboard ou JSON-RPC)",
+    "securityChecklistTlsInfo": "Opcional: ative o HTTPS local em HTTPS local abaixo",
+    "localTlsTitle": "HTTPS local (opcional)",
+    "localTlsIntro": "Novas instalações pelo assistente ativam HTTPS a menos que tenha arrancado com -notls / DOGEGO_NO_TLS=1 (DogeBox). Desligue aqui o HTTPS para HTTP simples. Quando ligado, o DogeGo gera uma CA local em datadir/tls/; reinicie após Guardar.",
+    "localTlsTrustBtn": "Instalar CA para este browser",
+    "localTlsTrustHint": "Também: dogego tls trust-ca num terminal. O Chrome em Linux precisa de libnss3-tools (certutil). O Firefox usa o seu próprio armazenamento; importe local-ca.crt manualmente.",
+    "localTlsStatusOff": "HTTPS local desligado (HTTP simples). Ative os interruptores acima, guarde e reinicie.",
+    "localTlsStatusOn": "HTTPS ativo após reinício. CA confiada nesta conta de utilizador.",
+    "localTlsStatusUntrusted": "Certificados HTTPS prontos; CA ainda não confiada. Os browsers avisarão até instalar a CA.",
+    "localTlsTrustOk": "CA local instalada no armazenamento de confiança do utilizador do SO.",
+    "localTlsTrustFail": "Não foi possível instalar a CA",
+    "rpcBindsSummary": "Ligações RPC e do painel",
+    "walletFlagsSummary": "Flags da carteira (em execução)",
+    "walletRescanBtn": "Reanalisar histórico da carteira",
+    "walletRescanFullBtn": "Reanálise completa (genesis)",
+    "walletRescanStarted": "Reanálise da carteira iniciada em segundo plano.",
+    "walletRescanBusy": "Reanálise da carteira já em curso.",
+    "walletRescanFailed": "Não foi possível iniciar a reanálise da carteira.",
+    "walletRescanNeeds": "Índice da carteira até ao bloco {indexed}; cadeia no bloco {tip}. A reanálise preenche metadados de taxa e hex das transações.",
+    "walletRescanNeedsFastPath": "Carteira indexada até ao bloco {indexed}; cadeia no bloco {tip}. Histórico rápido; reanálise preenche metadados de taxa e hex.",
+    "walletRescanScanning": "Reanálise da carteira em curso…",
+    "walletRescanOk": "Índice da carteira atualizado até ao bloco {tip}.",
+    "walletHistoryFastPath": "Histórico indexado (listtransactions rápido para receções).",
+    "walletListtransactionsUtxoWalk": "listtransactions percorre {n} UTXO para histórico de receções; execute reanálise para indexar wallet.db.",
+    "advancedTitle": "Mempool, relay e autenticação RPC",
+    "advancedHint": "Chaves de política estilo Core em dogecoinconf.json (koinu por kB salvo indicação em contrário).",
+    "packageLimits": "Limites de pacotes da mempool (Core -limit*)",
+    "standardness": "Standardness (política de relay Core)",
+    "standardnessHint": "Standardness é o filtro de relay deste nó. Escolhe quais transações não confirmadas ficam e são reencaminhadas. Não muda quais blocos são válidos.",
+    "zmqTitle": "Notificações ZMQ (compatível com Core)",
+    "zmqHint": "Endpoints PUB para bots/exchanges (tcp://127.0.0.1:28332 ou 127.0.0.1:28332). É necessário reiniciar.",
+    "coreParityTitle": "Comparação opcional com Core de referência",
+    "coreParityHint": "Apenas se executar Dogecoin Core ao lado do DogeGo para verificar paridade de protocolo. Deixe vazio para um nó DogeGo totalmente autónomo. Aplica após Guardar - sem reinício.",
+    "signerCmdHint": "JSON stdin/stdout compatível com HWI (enumeratesigners, signerdisplayaddress, PSBT). Reinício necessário após Guardar.",
+    "coreTestBtn": "Testar ligação Core (opcional)",
+    "coreCertStatus": "Certificação operador live",
+    "coreTestBusy": "A testar JSON-RPC Core…",
+    "coreTestOk": "Core acessível",
+    "coreTestFail": "Core inacessível",
+    "signerTestBtn": "Testar assinador externo",
+    "signerTestBusy": "A testar assinador HWI…",
+    "signerTestOk": "Assinador pronto",
+    "signerTestWarn": "Assinador respondeu, sem dispositivos",
+    "signerTestFail": "Teste do assinador falhou",
+    "saveConfig": "Guardar configuração",
+    "restartModalTitle": "Reiniciar o DogeGo?",
+    "restartModalBody": "Configuração guardada com sucesso. A maioria das definições aplica-se depois de reiniciar o DogeGo.",
+    "restartModalManualBody": "O DogeGo vai reiniciar completamente este processo e o dashboard volta a ligar-se em poucos segundos. (Mineração/mempool/análises podem ser alternadas em Serviços sem reinício completo; configuração guardada como P2P, TLS e datadir continua a precisar de reinício do processo.)",
+    "restartModalPrompt": "Reiniciar agora?",
+    "restartModalNoteAutostart": "Arranque automático",
+    "restartModalNoteTip": "Dica de user-agent",
+    "restartModalAutostartHint": "Esta nota é só sobre o arranque automático no início de sessão do SO (arranque após reinício ou login). Clicar em Reiniciar agora reinicia na mesma o DogeGo nesta sessão. Se o arranque automático falhou, inicie o DogeGo manualmente após um reinício ou desligue o arranque automático.",
+    "restartLater": "Mais tarde",
+    "restartNow": "Reiniciar agora",
+    "footDisclaimer": "",
+    "walletBackupHint": "A mesma cópia de segurança que Receber → Cópia de segurança. O ficheiro é transferido apenas deste nó para este navegador. O DogeGo não mostra o ficheiro da carteira no ecrã. Guarde-o offline.",
+    "walletBackupTitle": "Cópia de segurança e restauro",
+    "walletRescanFromBtn": "Reanalisar a partir deste bloco",
+    "walletRescanFromHint": "Volta a ler os blocos já guardados neste nó, desde a altura indicada até à ponta guardada. O histórico e as moedas da carteira são reconstruídos a partir desses blocos. A cadeia não é recuada e nada é transferido de novo.",
+    "walletRescanFromNeedHeight": "Introduza uma altura de bloco inicial (0 ou superior).",
+    "walletRescanFromStarted": "Reanálise da carteira iniciada em segundo plano a partir do bloco {height}.",
+    "walletRescanHeightLabel": "Bloco inicial",
+    "wallet2faTitle": "Autenticação de dois fatores (TOTP)",
+    "wallet2faHint": "Pede um código de 6 dígitos de uma aplicação de autenticação ao desbloquear a carteira e novamente em transações acima do montante definido. Requer uma carteira encriptada.",
+    "wallet2faEnable": "Configurar 2FA",
+    "wallet2faScan": "Leia este código QR com a sua aplicação de autenticação (Aegis, Google Authenticator, 1Password, ...) e introduza o código apresentado.",
+    "wallet2faSecret": "Ou introduza esta chave manualmente:",
+    "wallet2faCode": "Código da aplicação",
+    "wallet2faThreshold": "Pedir código para transações acima de (DOGE)",
+    "wallet2faConfirm": "Ativar 2FA",
+    "wallet2faRecoveryHint": "Guarde estes códigos de recuperação num local seguro. Cada um funciona uma vez se perder o telemóvel. Não voltarão a ser mostrados.",
+    "wallet2faCopy": "Copiar códigos",
+    "wallet2faSaved": "Já os guardei",
+    "wallet2faSaveThreshold": "Guardar montante",
+    "wallet2faDisable": "Desativar 2FA",
+    "wallet2faOn": "A 2FA está ativa.",
+    "wallet2faOnDetail": "Transações acima de {amount} DOGE precisam de um código. Códigos de recuperação restantes: {left}.",
+    "wallet2faOff": "A 2FA está desativada.",
+    "wallet2faUnlockLead": "Introduza a frase-passe da carteira para alterar a 2FA.",
+    "wallet2faThresholdBad": "Introduza um montante DOGE positivo.",
+    "wallet2faEnabledMsg": "A 2FA está ativa. O desbloqueio e envios grandes passam a pedir um código.",
+    "wallet2faThresholdSaved": "Guardado.",
+    "wallet2faDisabledMsg": "A 2FA está desativada."
+  },
+  "field": {
+    "datadir": {
+      "label": "Diretório de dados",
+      "help": "Todos os ficheiros da cadeia e dogecoinconf.json ficam aqui. Subpastas separadas por rede. Não compatível com o diretório de dados do Dogecoin Core.",
+      "hint": "Criado se não existir. O DogeGo usa o seu próprio esquema (headers.bin, rawblocks/, indexes/) - não blocks/ ou chainstate/ do Dogecoin Core.",
+      "placeholder": "ex.: C:\\Dogedata ou ./dogedata"
+    },
+    "network": {
+      "label": "Rede",
+      "help": "mainnet = Dogecoin real. testnet = testnet reboot. Mainnet + testnet corre os dois nós nesta pasta (localhost:2013 e localhost:2014). Reinicie para aplicar."
+    },
+    "nodeMode": {
+      "label": "Modo do nó",
+      "help": "full = descarrega corpos de blocos (necessário para explorador e a maioria do RPC). spv = apenas cabeçalhos, uso de disco muito menor."
+    },
+    "peer": {
+      "label": "Peer (opcional)",
+      "help": "Um host:porta para ligar primeiro. Deixe vazio exceto se souber um peer seed fiável. A descoberta é automática: o testnet reiniciado consulta primeiro tseed.dogego.org e tseed.thedogego.org, o mainnet consulta primeiro seed.dogego.org e seed.thedogego.org e depois os seeds DNS Dogecoin.",
+      "placeholder": "Vazio = descoberta automática"
+    },
+    "p2p": {
+      "label": "Conectividade P2P",
+      "help": "cgnat = apenas saída (Starlink/CGNAT). classic = escuta de entrada. both = mistura predefinida com relays de saída extra."
+    },
+    "firewall": {
+      "label": "Firewall do SO",
+      "help": "auto = adiciona regras Windows/Linux/macOS para P2P quando em falta. always = gere sempre as regras. never = ignora a firewall do SO."
+    },
+    "upnp": {
+      "label": "UPnP / NAT-PMP",
+      "help": "auto = mapeia a porta P2P no router ao escutar (classic/both). enable = tenta sempre. disable = desligado (Core -upnp=0)."
+    },
+    "maxOutbound": {
+      "label": "Máx. saída",
+      "help": "Total de sessões P2P de saída, incluindo o peer principal de sincronização. Mais peers podem acelerar o descarregamento de blocos.",
+      "placeholder": "8"
+    },
+    "maxInbound": {
+      "label": "Máx. entrada",
+      "help": "Ligações de entrada quando a escuta está ativa (modos classic/both).",
+      "placeholder": "12"
+    },
+    "noTxIndex": {
+      "label": "Desativar índice de transações",
+      "help": "Quando ativo, não constrói indexes/tx. Poupa disco mas limita a pesquisa de tx/endereços no explorador. Deixe desligado para explorador completo."
+    },
+    "blockLayout": {
+      "label": "Esquema de armazenamento de blocos",
+      "help": "bundled (recomendado): ficheiros blk*.dat estilo Core, menos sobrecarga do sistema de ficheiros. perfile: um ficheiro .bin por bloco (legado)."
+    },
+    "blockZstd": {
+      "label": "Comprimir blocos armazenados (zstd)",
+      "help": "Compressão transparente em disco. O P2P continua a enviar blocos normais na rede. Poupa disco em nós completos."
+    },
+    "txEmbed": {
+      "label": "Incorporar bytes completos de tx no índice",
+      "help": "Quando desligado (recomendado), o índice guarda apenas ponteiros de bloco; as txs carregam dos ficheiros de blocos. Quando ligado, duplica bytes de tx no índice."
+    },
+    "analytics": {
+      "label": "Sidecar de análises incorporado",
+      "help": "Catálogo Pebble opcional para o separador Análises. Pode desativar em discos pequenos; pode executar dogego indexer pela CLI."
+    },
+    "ibdOptimize": {
+      "label": "Otimizar o download inicial de blocos",
+      "help": "Quando ligado (por omissão), o DogeGo prioriza durante o IBD a sincronização headers-first e o download paralelo de blocos: mais peers de assistência, salto de script assumevalid ao estilo Core em blocos enterrados, conjunto UTXO mais tempo em RAM (menos flushes do utxo.cache; combine com dbcache / orçamento RAM automático), menos rotação de peers por paragens durante o IBD profundo de corpos, e indexação de análises adiada até os corpos alcançarem a ponta.",
+      "hint": "Prioriza cabeçalhos/corpos, assumevalid, ligação UTXO intensiva em RAM, e pausa as análises até a ponta ser alcançada (foco IBD ao estilo Bitcoin Core)."
+    },
+    "debugEnable": {
+      "label": "Escrever debug.log detalhado (debug)",
+      "help": "Ativa um debug.log ao estilo Core no datadir da rede. Requer Guardar e um reinício do nó. Use Trace + all apenas enquanto diagnostica problemas de IBD ou P2P."
+    },
+    "debuglevel": {
+      "label": "Nível de debug (debuglevel)",
+      "help": "info = linhas de operador. debug = detalhe por categoria. trace = verbosidade máxima (handshakes, mensagens wire, IBD)."
+    },
+    "debug": {
+      "label": "Categorias (debug)",
+      "help": "Categorias Core -debug: all (ou 1), ou CSV net,ibd,netmsg,peer,index.",
+      "placeholder": "all  ou  net,ibd,netmsg,peer,index"
+    },
+    "printToConsole": {
+      "label": "Also mirror to OS stderr (printtoconsole)",
+      "help": "Mirrors Info lines to process stderr. Off by default. Not the web Console tab."
+    },
+    "blockWorkers": {
+      "label": "Workers de sincronização de blocos",
+      "help": "Peers extra que descarregam corpos de blocos em paralelo durante a sincronização inicial. 0 = automático (geralmente 2-6).",
+      "placeholder": "0 = automático"
+    },
+    "rawBackfill": {
+      "label": "Preenchimento de blocos brutos na ponta",
+      "help": "Quantos blocos na ponta dos cabeçalhos obter logo após a sincronização. -1 = apenas génesis; vazio = predefinição automática."
+    },
+    "reindexClear": {
+      "label": "Limpar índice primeiro",
+      "help": "Ao reconstruir o índice de transações, apaga indexes/tx antes de analisar rawblocks/. Use se o índice estiver corrompido."
+    },
+    "webui": {
+      "label": "Escuta do painel web",
+      "help": "Onde esta interface é servida. Mantenha 127.0.0.1 exceto se souber como proteger o acesso remoto."
+    },
+    "rpc": {
+      "label": "Escuta JSON-RPC (opcional)",
+      "help": "Permite que outras apps chamem o RPC do dogego. Vazio = desativado. Use 127.0.0.1 apenas em máquinas de confiança."
+    },
+    "uacomment": {
+      "label": "Comentário user-agent",
+      "help": "Cadeia opcional anexada à mensagem de versão P2P para os peers identificarem o seu nó.",
+      "placeholder": "Mostrado aos peers no handshake P2P"
+    },
+    "pinSection": {
+      "help": "Um PIN opcional de 6 dígitos protege a vista da carteira e Enviar. Deixe desligado para iniciar sem pedido de PIN. Quando ativo, ambos os campos devem ter exatamente 6 números. Hash em disco; 3 tentativas erradas bloqueiam durante 1 hora. Altere depois em Definições → Interface."
+    },
+    "pinNow": {
+      "label": "Definir um PIN de 6 dígitos agora (opcional)",
+      "help": "Protege Enviar e o saldo da carteira neste painel. Deixe desmarcado para iniciar sem pedido de PIN."
+    },
+    "pinNew": {
+      "label": "PIN de 6 dígitos",
+      "help": "Exatamente seis dígitos. Guardado com hash em disco - não é a mesma coisa que a passphrase encryptwallet da carteira."
+    },
+    "pinConfirm": {
+      "label": "Confirmar PIN",
+      "help": "Deve coincidir com o PIN acima antes de o nó iniciar."
+    },
+    "webauthn": {
+      "label": "Permitir biometria do dispositivo (WebAuthn) com PIN",
+      "help": "Após desbloqueio por PIN, use opcionalmente impressão digital/rosto neste dispositivo. Requer HTTPS ou localhost."
+    },
+    "nowebui": {
+      "label": "Desativar interface web após arranque",
+      "help": "Deixa de servir este painel após o nó iniciar (nowebui). RPC e P2P continuam a correr."
+    },
+    "nobrowser": {
+      "label": "Não abrir o browser automaticamente",
+      "help": "Quando desligado, o DogeGo abre o painel no browser predefinido após o arranque."
+    },
+    "nowallet": {
+      "label": "Desativar carteira incorporada",
+      "help": "Executa um nó só de relay ou só de observação sem Enviar/Receber nesta interface."
+    },
+    "mine": {
+      "label": "Mineração solo na testnet reboot (mine)",
+      "help": "Blocos de testnet de baixa dificuldade quando mine=true. Não para mineração de produção na mainnet."
+    },
+    "showAdvanced": {
+      "help": "Mostra peer, RPC, relay da mempool e outros campos de operador nos passos seguintes do assistente."
+    },
+    "profile": {
+      "help": "Cada perfil define rede, modo do nó, carteira e valores predefinidos P2P. Pode alterar tudo nos passos seguintes."
+    },
+    "dgrEnabled": {
+      "label": "dogego_relay_cgnat.enabled",
+      "help": "Interruptor principal do relay CGNAT QUIC integrado (bit de serviço NODE_DOGEGO_RELAY_CGNAT)."
+    },
+    "dgrInbound": {
+      "label": "Relay de entrada (operador rdogego)",
+      "help": "Executa um relay QUIC público que regista clientes CGNAT. Use em servidores com IP público."
+    },
+    "dgrOutbound": {
+      "label": "Relay de saída (cliente CGNAT)",
+      "help": "Liga-se a relays públicos quando o TCP de entrada está bloqueado (Starlink, NAT de operador)."
+    },
+    "dgrListen": {
+      "label": "Escuta QUIC",
+      "help": "Endereço UDP para clientes de relay de entrada, ex.: :24433 em todas as interfaces."
+    },
+    "dgrPort": {
+      "label": "Porta do relay (descoberta)",
+      "help": "Porta anunciada nos registos de serviço P2P para descoberta de relays.",
+      "hint": "Predefinição 24433. Operadores: reencaminhem esta porta UDP. Clientes: ligam aos relays nesta porta, salvo se um seed indicar outra. Define dogego_relay_cgnat.relay_port (e listen enquanto estiver na predefinição)."
+    },
+    "dgrSeeds": {
+      "label": "Seeds estáticos de relay (host:porta, um por linha)",
+      "help": "Relays públicos conhecidos para ligar quando o relay de saída está ativo."
+    },
+    "dgrDns": {
+      "label": "DNS seed do relay (registos TXT)",
+      "help": "Nome DNS com registos TXT que listam entradas host:porta de relays."
+    },
+    "dgrMaxClients": {
+      "label": "Máx. clientes de entrada",
+      "help": "Máximo de clientes CGNAT registados neste relay de entrada."
+    },
+    "dgrMaxConns": {
+      "label": "Máx. sessões de relay de saída",
+      "help": "Túneis QUIC paralelos para relays públicos a partir deste nó CGNAT."
+    },
+    "dgrToken": {
+      "label": "Token de autenticação (segredo partilhado opcional)",
+      "help": "Segredo partilhado entre operador do relay e clientes. Deixe vazio para relays abertos."
+    },
+    "dgrTlsPins": {
+      "label": "Pins TLS do relé (SHA-256 hex, um por linha)",
+      "help": "Pins de confiança opcionais para ligações de saída ao relé. Copie server_cert_sha256 do GET /api/dgr do relé operador. Deixe vazio para aceitar qualquer cert. autoassinado."
+    },
+    "dgrMaxFrames": {
+      "label": "Máx. frames por sessão / seg",
+      "help": "Limite de taxa do operador de entrada para frames DGR por cliente registado (predefinição 60)."
+    },
+    "dgrMaxP2PProxy": {
+      "label": "Máx. proxy P2P / seg",
+      "help": "Limite de taxa do operador de entrada para pedidos proxy P2P_FRAME por cliente (predefinição 20)."
+    },
+    "dgrMaxRegister": {
+      "label": "Máx. REGISTER / min por IP",
+      "help": "Limite do operador de entrada para tentativas REGISTER por IP de cliente por minuto (predefinição 10)."
+    },
+    "dgrSection": {
+      "help": "Relay de alcance QUIC integrado com bit de serviço NODE_DOGEGO_RELAY_CGNAT (1<<29). Nós rdogego públicos executam inbound_relay; clientes CGNAT executam outbound_relay para tunelar P2P quando o TCP de entrada está bloqueado."
+    },
+    "simpleMode": {
+      "help": "O modo simples oculta Explorador, Consola, Documentação e outros separadores de operador. Pode reativar qualquer separador abaixo."
+    },
+    "helpAlways": {
+      "help": "Em telemóvel e janelas estreitas, a ajuda abre num popover ao clicar. Quando fixada, mantém-se até fechar."
+    },
+    "pinSecurity": {
+      "help": "Protege saldo da carteira, histórico e Enviar neste painel. O PIN tem hash em disco (bcrypt). Três tentativas erradas bloqueiam o desbloqueio durante 1 hora. A biometria opcional do dispositivo exige introdução do PIN - nada é guardado no browser."
+    },
+    "pinCurrent": {
+      "label": "PIN atual (se estiver a alterar)",
+      "help": "Obrigatório ao alterar ou remover um PIN do painel existente."
+    },
+    "pinDisable": {
+      "label": "Desativar PIN (introduza o atual)",
+      "help": "Introduza o PIN atual e clique em Remover proteção por PIN para abrir a vista da carteira sem desbloqueio."
+    },
+    "secBiometric": {
+      "label": "Usar biometria do dispositivo após PIN (WebAuthn)",
+      "help": "Desbloqueio opcional mais rápido neste dispositivo após a primeira introdução do PIN numa sessão."
+    },
+    "miningAddr": {
+      "label": "Endereço de mineração (opcional)",
+      "help": "P2PKH das recompensas solo. Um endereço válido aqui é o pagamento coinbase, mesmo com a carteira ativa. Vazio: endereço de receção da carteira."
+    },
+    "mineConfig": {
+      "label": "Ativar mineração (mine)",
+      "help": "Quando true, corre o minerador solo embutido (legado em testnet/alturas iniciais; AuxPoW no tip mainnet). Guarde e reinicie, ou use Iniciar nesta execução."
+    },
+    "gpuMiner": {
+      "label": "Preferir GPU quando disponível",
+      "help": "Usa OpenCL embutido quando os drivers expõem OpenCL.dll; senão CPU multi-núcleo. Sem binário externo."
+    },
+    "gpuMinerPath": {
+      "label": "Caminho do executável do minerador (obsoleto)",
+      "help": "Obsoleto. Arranque de minerador externo removido; a mineração é embutida."
+    },
+    "gpuMinerDevice": {
+      "label": "Dispositivo",
+      "help": "gpu prefere OpenCL quando disponível; cpu força o hasher de CPU."
+    },
+    "gpuMinerArgs": {
+      "label": "Args extra do minerador (obsoleto)",
+      "help": "Obsoleto. Ignorado."
+    },
+    "walletEnable": {
+      "label": "Ativar carteira integrada",
+      "help": "Se desativado, define nowallet em dogecoinconf.json. Guarde a config e reinicie o nó."
+    },
+    "pqCommitments": {
+      "label": "Envios preparados para quantum (pq_commitments)",
+      "help": "Adiciona campos opcionais de compromisso preparados para quantum nos envios quando suportado."
+    },
+    "pqCarrier": {
+      "label": "Envios PQ carrier (pq_carrier)",
+      "help": "O envio da prova bloqueia moedas e depois a revelação da prova publica a prova e devolve essas moedas."
+    },
+    "avoidReuse": {
+      "label": "Evitar reutilização de endereços (avoid_reuse)",
+      "help": "Prefere endereços de receção novos ao construir transações."
+    },
+    "showSummary": {
+      "label": "Mostrar JSON de depuração em Visão geral → Sincronização",
+      "help": "Mostra o JSON bruto do resumo de sincronização para operadores a depurar IBD."
+    },
+    "persistMempool": {
+      "label": "Persistir mempool em disco (persistmempool)",
+      "help": "Guarda transações não confirmadas entre reinícios. Usa disco extra na pasta da cadeia."
+    },
+    "maxMempool": {
+      "label": "Mempool máx. (MB)",
+      "help": "RAM máxima para o pool de transações em memória (-maxmempool). Quando cheio, txs com taxa mais baixa são expulsas primeiro. Predefinição 300 MB se deixar vazio."
+    },
+    "dbcache": {
+      "label": "Cache DB / UTXO (MB)",
+      "help": "-dbcache ao estilo Core: orçamento de RAM para o conjunto de trabalho UTXO antes de ser escrito no chainstate em disco. 0 = automático a partir da RAM livre, depois limitado abaixo do teto de RAM do processo. Maior acelera a ligação no IBD. Requer reinício."
+    },
+    "processRam": {
+      "label": "Teto de RAM do processo (MB)",
+      "help": "Limite para este processo DogeGo (limite de heap Go). Vazio = automático, no máximo 2048 MB. Um valor definido é respeitado: o dbcache é dimensionado abaixo dele e o conjunto UTXO transborda para o chainstate em disco. Baixe em portáteis pequenos; suba para sincronizar mais depressa. Guardado como process_ram_mb. Requer reinício."
+    },
+    "mempoolExpiry": {
+      "label": "Expiração da mempool (horas)",
+      "help": "Quanto tempo uma tx não confirmada pode ficar no pool antes de expirar (-mempoolexpiry). Predefinição 24 horas se deixar vazio."
+    },
+    "maxOrphanTx": {
+      "label": "Máx. txs órfãs",
+      "help": "Máximo de transações órfãs mantidas à espera dos pais (-maxorphantx)."
+    },
+    "blockMaxWeight": {
+      "label": "Peso máx. do bloco",
+      "help": "Peso máximo de bloco que este nó aceita e retransmite (-blockmaxweight)."
+    },
+    "minRelay": {
+      "label": "Taxa mín. de relay (koinu/kB)",
+      "help": "Taxa mínima configurada para aceitar e retransmitir txs (-minrelaytxfee). 100000 koinu/kB ≈ 0,001 DOGE/kB."
+    },
+    "incrementalRelay": {
+      "label": "Relay incremental (koinu/kB)",
+      "help": "Adicionada à taxa mínima móvel após expulsão da mempool (-incrementalrelayfee)."
+    },
+    "hardDust": {
+      "label": "Limite rígido de dust (koinu)",
+      "help": "Outputs abaixo deste valor são tratados como dust para relay (-harddustlimit)."
+    },
+    "softDust": {
+      "label": "Limite suave de dust (koinu)",
+      "help": "Cada output abaixo deste valor adiciona este montante à taxa mínima de relay (-dustlimit). Predefinição 1000000 = 0,01 DOGE."
+    },
+    "discardThreshold": {
+      "label": "Limiar de descarte da carteira (koinu)",
+      "help": "A carteira recusa enviar montantes abaixo deste valor e junta trocos menores à taxa (-discardthreshold). Nunca inferior ao limite suave de dust."
+    },
+    "limitAnc": {
+      "label": "Contagem de ancestrais",
+      "help": "Número máx. de txs ancestrais não confirmadas num pacote (-limitancestorcount). Predefinição 25 se vazio."
+    },
+    "limitDesc": {
+      "label": "Contagem de descendentes",
+      "help": "Máx. de txs descendentes encadeadas a partir de um pai na mempool (-limitdescendantcount). Predefinição 25 se vazio."
+    },
+    "limitAncKb": {
+      "label": "Tamanho de ancestrais (kB)",
+      "help": "Tamanho virtual combinado máx. de uma tx mais todos os seus ancestrais não confirmados (-limitancestorsize)."
+    },
+    "limitDescKb": {
+      "label": "Tamanho de descendentes (kB)",
+      "help": "Tamanho virtual combinado máx. de uma tx mais todos os descendentes não confirmados (-limitdescendantsize)."
+    },
+    "acceptDatacarrier": {
+      "label": "Portador de dados OP_RETURN (acceptdatacarrier)",
+      "help": "Quando ligado, retransmite outputs de dados OP_RETURN standard. Desligue para rejeitar txs OP_RETURN."
+    },
+    "permitBareMs": {
+      "label": "Retransmitir multisig bare (permitbaremultisig)",
+      "help": "Ligado: retransmite saídas antigas que pagam várias chaves diretamente, sem um endereço Dogecoin à volta. Desligado: esses pagamentos deixam de ser retransmitidos. Blocos que já os incluem continuam válidos.",
+      "hint": "Ligado: este nó retransmite pagamentos cuja saída é um script multisig em bruto (várias chaves, sem um endereço Dogecoin à volta). É um tipo de saída antigo. Desligado: esses pagamentos ficam fora da mempool e não são reencaminhados. Blocos que já os incluem continuam válidos. Deixe ligado para seguir o Dogecoin Core."
+    },
+    "datacarrierSize": {
+      "label": "Tamanho máx. OP_RETURN (bytes)",
+      "help": "Tamanho máximo do payload OP_RETURN a retransmitir (-datacarriersize)."
+    },
+    "unverifiedMempool": {
+      "label": "Permitir mempool não verificada (apenas testes)",
+      "help": "Aceita txs sem validação completa - perigoso; apenas para desenvolvimento."
+    },
+    "fullRbf": {
+      "label": "RBF completo (mempoolfullrbf)",
+      "help": "Quando ligado, qualquer tx na mempool pode ser substituída por uma versão com taxa mais alta, não apenas txs RBF com opt-in BIP125."
+    },
+    "maxTxFee": {
+      "label": "Taxa máx. de tx (koinu)",
+      "help": "Rejeita txs cuja taxa exceda este valor (-maxtxfee)."
+    },
+    "rpcCookie": {
+      "label": "Ficheiro cookie RPC (rpc_cookie)",
+      "help": "Usa um ficheiro cookie para autenticação RPC em vez de utilizador/palavra-passe."
+    },
+    "webuiTlsLocal": {
+      "label": "Dashboard HTTPS (webui_tls_local)",
+      "help": "Gera automaticamente HTTPS para a interface web em datadir/tls/. Use https:// no browser após o reinício. Combine com Confiar na CA local para evitar avisos do browser. Para DogeBox / anfitriões sem TLS use antes dogego node -notls ou DOGEGO_NO_TLS=1."
+    },
+    "rpcTlsLocal": {
+      "label": "JSON-RPC HTTPS (rpc_tls_local)",
+      "help": "Gera automaticamente HTTPS para o JSON-RPC em datadir/tls/. Os clientes têm de usar https:// e confiar na CA local."
+    },
+    "localTlsTrustCa": {
+      "label": "Confiar na CA local no arranque (local_tls_trust_ca)",
+      "help": "No arranque do nó, instala a CA local gerada pelo DogeGo no armazenamento de confiança do utilizador do SO (certutil no Windows, security no macOS, NSS no Linux). Melhor esforço; pode ser preciso dogego tls trust-ca manualmente. Ignorado quando -notls / DOGEGO_NO_TLS está definido."
+    },
+    "rpcUser": {
+      "label": "Utilizador RPC",
+      "help": "Nome de utilizador HTTP RPC quando a autenticação por cookie está desativada."
+    },
+    "rpcPass": {
+      "label": "Palavra-passe RPC",
+      "help": "Palavra-passe HTTP RPC - mantenha apenas em loopback."
+    },
+    "coreRpcAddr": {
+      "label": "Endereço JSON-RPC Core (opcional)",
+      "help": "Opcional host:port para Dogecoin Core em loopback. Apenas para comparação opcional de paridade de protocolo - não necessário para sync, carteira ou P2P."
+    },
+    "coreRpcUser": {
+      "label": "Utilizador RPC Core",
+      "help": "Nome de utilizador JSON-RPC Core. Vazio = rpc_user DogeGo ou env DOGEGO_CORE_RPC_USER."
+    },
+    "coreRpcPass": {
+      "label": "Palavra-passe RPC Core",
+      "help": "Palavra-passe JSON-RPC Core associada ao utilizador Core."
+    },
+    "signerCmd": {
+      "label": "Comando de signatário externo",
+      "help": "Processo compatível com HWI (JSON stdin/stdout), ex. python hwi.py --chain dogecoin --stdin."
+    },
+    "zmqHashblock": {
+      "label": "zmqpubhashblock",
+      "help": "Endpoint ZMQ PUB para hashes de novos blocos. Vazio = desativado."
+    },
+    "zmqHashtx": {
+      "label": "zmqpubhashtx",
+      "help": "Endpoint ZMQ PUB para hashes de novas txs. Vazio = desativado."
+    },
+    "zmqRawblock": {
+      "label": "zmqpubrawblock",
+      "help": "Endpoint ZMQ PUB para dados brutos de blocos. Vazio = desativado."
+    },
+    "zmqRawtx": {
+      "label": "zmqpubrawtx",
+      "help": "Endpoint ZMQ PUB para dados brutos de txs. Vazio = desativado."
+    },
+    "relayPolicy": {
+      "help": "Política de relay opcional estilo Core guardada em dogecoinconf.json. Deixe números vazios para usar os valores predefinidos do Dogecoin. Clique em ? em cada campo abaixo para detalhes."
+    },
+    "settingsIntro": {
+      "help": "Os serviços podem ser alternados em execução; caminho, rede e limites P2P exigem reinício."
+    },
+    "interfaceDisplay": {
+      "help": "O modo simples oculta Explorador, Consola, Documentação e outros separadores de operador. Pode reativar qualquer separador abaixo."
+    },
+    "externalip": {
+      "help": "Endereço IP público que este nó anuncia aos pares (Core -externalip). Deixe vazio para o DogeGo o descobrir via UPnP e pares.",
+      "hint": "Igual ao Dogecoin Core -externalip. Defina-o quando já reencaminhou a porta TCP P2P no router, para que os outros nós saibam que se podem ligar a si.",
+      "label": "IP público (externalip)"
+    },
+    "port": {
+      "help": "Porta TCP das ligações P2P (Core -port). Vazio usa a predefinição da rede: 22556 na mainnet, 44556 na testnet.",
+      "hint": "Igual ao Dogecoin Core -port. Vazio = predefinição da rede. É a porta TCP em que o DogeGo escuta e que anuncia aos pares. Reencaminhe-a no router para ligações de entrada. As ligações de saída continuam a usar a porta anunciada por cada par.",
+      "label": "Porta P2P (port)"
+    },
+    "rpcAllow": {
+      "help": "Outros computadores autorizados a chamar o JSON-RPC (Core -rpcallowip). Um IP ou rede por linha, por exemplo 192.168.1.0/24.",
+      "hint": "Igual ao Dogecoin Core -rpcallowip. Um IP ou rede por linha. 127.0.0.1 é sempre permitido. Sem nenhuma linha aqui, todos os outros computadores são recusados.",
+      "label": "Clientes RPC permitidos (rpcallowip)"
+    },
+    "rpcAuth": {
+      "help": "Como os clientes JSON-RPC iniciam sessão: desligado, nome de utilizador e palavra-passe, ou o ficheiro cookie no datadir que as ferramentas compatíveis com o Core leem.",
+      "label": "Autenticação RPC"
+    }
+  },
+  "choices": {
+    "network": {
+      "mainnet": {
+        "title": "Mainnet",
+        "sub": "Cadeia Dogecoin de produção"
+      },
+      "testnet": {
+        "title": "Testnet",
+        "sub": "Testnet reboot neste repositório"
+      },
+      "both": {
+        "title": "Mainnet + testnet",
+        "sub": "Correr os dois nós"
+      }
+    },
+    "networkWizard": {
+      "mainnet": {
+        "title": "Mainnet",
+        "sub": "Cadeia Dogecoin real"
+      },
+      "testnet": {
+        "title": "Testnet",
+        "sub": "Ambiente seguro - recomendado para começar"
+      }
+    },
+    "mode": {
+      "full": {
+        "title": "Nó completo",
+        "sub": "Cabeçalhos + corpos de blocos"
+      },
+      "spv": {
+        "title": "SPV",
+        "sub": "Apenas cabeçalhos, menos disco"
+      }
+    },
+    "modeWizard": {
+      "full": {
+        "title": "Nó completo",
+        "sub": "Cabeçalhos + corpos de blocos + explorador"
+      },
+      "spv": {
+        "title": "SPV (leve)",
+        "sub": "Apenas cabeçalhos - pouco disco"
+      }
+    },
+    "p2p": {
+      "both": {
+        "title": "Ambos",
+        "sub": "Relay de entrada + saída"
+      },
+      "cgnat": {
+        "title": "CGNAT",
+        "sub": "Apenas saída (Starlink / NAT)"
+      },
+      "classic": {
+        "title": "Clássico",
+        "sub": "Escuta de entrada + saída"
+      }
+    },
+    "p2pWizard": {
+      "both": {
+        "title": "Ambos",
+        "sub": "Entrada + saída · relay DGR configurado automaticamente"
+      },
+      "cgnat": {
+        "title": "CGNAT",
+        "sub": "Apenas saída (Starlink / sem reencaminhamento de porta)"
+      },
+      "classic": {
+        "title": "Clássico",
+        "sub": "Escuta de entrada + saída"
+      }
+    },
+    "firewall": {
+      "auto": {
+        "title": "Auto",
+        "sub": "Adicionar regras quando necessário"
+      },
+      "always": {
+        "title": "Sempre",
+        "sub": "Gerir sempre as regras"
+      },
+      "never": {
+        "title": "Nunca",
+        "sub": "Ignorar firewall do SO"
+      }
+    },
+    "firewallWizard": {
+      "auto": {
+        "title": "Auto",
+        "sub": "Adicionar regras quando necessário"
+      },
+      "always": {
+        "title": "Sempre",
+        "sub": "Gerir sempre"
+      },
+      "never": {
+        "title": "Nunca",
+        "sub": "Ignorar"
+      }
+    },
+    "upnp": {
+      "auto": {
+        "title": "Auto",
+        "sub": "Tentar ao escutar"
+      },
+      "enable": {
+        "title": "Ativar",
+        "sub": "Tentar sempre o mapeamento"
+      },
+      "disable": {
+        "title": "Desativar",
+        "sub": "Desligado"
+      }
+    },
+    "upnpWizard": {
+      "auto": {
+        "title": "Auto",
+        "sub": "Ao escutar"
+      },
+      "enable": {
+        "title": "Ativar",
+        "sub": "Tentar sempre"
+      },
+      "disable": {
+        "title": "Desativar",
+        "sub": "Desligado"
+      }
+    },
+    "blockLayout": {
+      "perfile": {
+        "title": "Por ficheiro",
+        "sub": "Um .bin por bloco"
+      },
+      "bundled": {
+        "title": "Agrupado",
+        "sub": "Esquema blk*.dat"
+      }
+    },
+    "blockLayoutWizard": {
+      "bundled": {
+        "title": "Agrupado",
+        "sub": "blk*.dat recomendado"
+      },
+      "perfile": {
+        "title": "Por ficheiro",
+        "sub": "Um .bin por bloco"
+      }
+    },
+    "debuglevel": {
+      "info": {
+        "title": "Info",
+        "sub": "Só linhas de operador"
+      },
+      "debug": {
+        "title": "Debug",
+        "sub": "Detalhe por categoria"
+      },
+      "trace": {
+        "title": "Trace",
+        "sub": "Máximo (wire / IBD)"
+      }
+    }
+  },
+  "pages": {
+    "overview": {
+      "title": "Painel",
+      "subtitle": "Métricas do nó em tempo real nesta máquina.",
+      "chainWarn": "Aviso da cadeia",
+      "walletLockedTitle": "Carteira bloqueada",
+      "walletLockedText": "O ficheiro da carteira está encriptado. Desbloqueie as chaves de gasto para enviar ou usar extensões que precisem de wallet_rpc.",
+      "walletUnlockBtn": "Desbloquear carteira",
+      "storage": "Armazenamento",
+      "diskWarn": "Pouco espaco em disco",
+      "diskContinue": "Continuar transferencia",
+      "diskMessage": "Pouco espaco livre no volume datadir (2 GiB ou menos). Transferencia de blocos completos em pausa.",
+      "diskAdvice": "Liberte espaco, aumente o volume (VM/disco virtual) ou use um disco maior. Retoma automaticamente acima de 2 GiB livres.",
+      "firewallWarn": "Firewall - ação necessária",
+      "firewallCopy": "Copiar para uma linha de comandos ou PowerShell elevada (Administrador):",
+      "firewallDismiss": "Dispensar",
+      "searchPlaceholder": "Altura, hash, txid ou endereço…",
+      "search": "Pesquisar",
+      "clear": "Limpar",
+      "kpiTitle": "Estado do nó",
+      "activityTitle": "Atividade",
+      "syncChart": "Progresso da sincronização",
+      "peersChart": "Peers",
+      "peersCaption": "Saída e entrada (em tempo real)",
+      "mempoolChart": "Mempool",
+      "mempoolCaption": "Número e tamanho das transações",
+      "mempoolDist": "Tamanhos das tx na mempool",
+      "mempoolDistCaption": "Tamanho virtual das transações em espera",
+      "syncLearn": "O que estou a sincronizar?",
+      "syncDoing": "O que está o nó a fazer?",
+      "blockchainSync": "Sincronização da blockchain",
+      "chainSyncRow": "Sync da cadeia (ligado vs cabeçalhos)",
+      "debugJson": "JSON de depuração",
+      "p2pTitle": "Conectividade P2P",
+      "p2pHint": "Como este nó comunica com a rede Dogecoin. Altere o modo e os limites em Definições → P2P (reinício necessário).",
+      "openP2pSettings": "Abrir definições P2P",
+      "openFeatures": "Abrir separador Funcionalidades",
+      "viewCertMatrix": "Ver matriz de cert.",
+      "ibdPhaseTitle": "Download inicial de blocos",
+      "ibdAuxPowOk": "Paridade AuxPoW Core",
+      "ibdPhaseConnect": "Fase 2/2: validar blocos armazenados em chainActive (UTXO). Download em paralelo.",
+      "ibdPhaseDownload": "Fase 1/2: a transferir corpos de bloco. Cabeçalhos já em {tip}.",
+      "ibdPhaseDefault": "Download inicial - mantenha esta janela aberta; o progresso é guardado.",
+      "ibdConnected": "Ligado",
+      "ibdStored": "Corpos armazenados",
+      "ibdHeaders": "Cabeçalhos",
+      "ibdDownloadRate": "Taxa de download",
+      "ibdConnectRate": "Taxa de ligação",
+      "ibdConnectLag": "Atraso de ligação",
+      "ibdConnectBoost": "Impulso de ligação",
+      "ibdCheckpoint": "Checkpoint de sync",
+      "ibdUtxoReplay": "Replay corpos UTXO",
+      "ibdPhaseUtxoReplay": "A reproduzir corpos armazenados para alinhar UTXO com blocos brutos contíguos - progresso com checkpoint sobrevive ao reinício.",
+      "ibdResumeWarn": "Retoma após reinício",
+      "syncCheckpoint": "Checkpoint",
+      "syncAssistPool": "Pool assist",
+      "syncBodyLag": "Atraso de corpos",
+      "ovConnectLag": "Atraso de ligação",
+      "ovConnectBoost": "Impulso de ligação",
+      "ovResumeTitle": "Retoma após reinício (live)",
+      "operatorCertTitle": "Certificação do operador (live)",
+      "operatorCertGates": "portas web live",
+      "operatorCertSolo": "solo",
+      "operatorCertMempoolCorpus": "Corpus mempool (offline)",
+      "operatorCertMempoolParity": "Paridade mempool (live)",
+      "runCoreProbes": "Executar todas as sondas",
+      "coreStatusCached": "Cache de sondas {sec}s",
+      "coreStatusCoreRpc": "RPC Core",
+      "coreComparePending": "Sonda live pendente - atualiza durante IBD ou Funcionalidades → Executar sondas",
+      "jsonRpc": "JSON-RPC",
+      "jsonRpcHint": "Para scripts e carteiras - ative o endereço de escuta em Definições.",
+      "dataDir": "Pasta de dados",
+      "dataDirHint": "Os dados da cadeia da rede ativa ficam nesta pasta.",
+      "hashrate": "Hashrate (estimativa)",
+      "hashrateHint": "Derivado da dificuldade da ponta - não são dados de pool em tempo real.",
+      "blockInterval": "Intervalo de blocos",
+      "blockIntervalHint": "Segundos médios entre cabeçalhos recentes.",
+      "bestHash": "Hash do melhor bloco",
+      "openMempool": "Abrir separador Mempool",
+      "miningPayouts": "Pagamentos de mineração (24 h, análise local)",
+      "syncWaitDismiss": "Dispensar",
+      "syncWaitFull": "Nó completo: deixe o DogeGo a correr até terminar a transferência inicial de blocos. O envio da carteira e algumas funções ficam disponíveis quando a cadeia está a menos de 2016 blocos da ponta. O progresso é guardado; pode fechar o navegador e voltar mais tarde.",
+      "syncWaitHeaders": "Os cabeçalhos ainda estão a recuperar. Deixe o DogeGo a correr; a transferência de blocos continua assim que os cabeçalhos chegarem à ponta da rede.",
+      "syncWaitSpv": "Modo SPV: aguarde até a sincronização de cabeçalhos terminar. O envio da carteira fica disponível quando os cabeçalhos chegarem à ponta da rede.",
+      "syncWaitTitle": "Aguarde. O nó ainda está a sincronizar"
+    },
+    "send": {
+      "title": "Enviar DOGE",
+      "coinSearchPlaceholder": "Pesquisar endereço, etiqueta ou transação",
+      "coinSearchAria": "Pesquisar moedas",
+      "coinRangeAria": "Intervalo de montante",
+      "coinMinPlaceholder": "Mín. DOGE",
+      "coinMinAria": "Montante mínimo em DOGE",
+      "coinMaxPlaceholder": "Máx. DOGE",
+      "coinMaxAria": "Montante máximo em DOGE",
+      "coinSortAria": "Ordenar moedas",
+      "coinSortLargest": "Maiores primeiro",
+      "coinSortSmallest": "Menores primeiro",
+      "coinSortNewest": "Mais recentes primeiro",
+      "coinSortOldest": "Mais antigas primeiro",
+      "coinSortCount": "Mais moedas",
+      "coinSortAddress": "Endereço A-Z",
+      "coinViewAria": "Vista",
+      "coinViewGroups": "Por endereço",
+      "coinViewCoins": "Todas as moedas",
+      "coinSpendableOnly": "Só gastáveis",
+      "coinClear": "Limpar",
+      "coinSelectMatching": "Selecionar todas",
+      "coinNeedWallet": "Ative a carteira para usar o controlo de moedas.",
+      "coinLoadError": "Não foi possível carregar as moedas.",
+      "coinLoading": "A carregar moedas…",
+      "coinShowMore": "Mostrar mais ({shown} de {total})",
+      "coinMatchSummary": "{coins} · {amount} DOGE",
+      "coinAddressCount": "{n} endereços",
+      "coinOfWallet": "de {n} na carteira",
+      "coinSelectedSummary": "{n} selecionadas · {amount} DOGE",
+      "coinRetry": "Tentar novamente",
+      "coinNoMatch": "Nenhuma moeda corresponde a estes filtros.",
+      "coinSelectCapped": "Foram selecionadas as primeiras {shown} de {total} moedas. Uma transação não pode gastar mais.",
+      "coinImported": "Carteira importada",
+      "subtitle": "Envie DOGE a partir da carteira integrada quando o nó completo e a cache UTXO estiverem prontos.",
+      "spvHint": "Modo SPV - a difusão não está disponível nesta execução.",
+      "newPayment": "Nova transação",
+      "payTo": "Endereço do destinatário",
+      "amount": "Montante (DOGE)",
+      "sendBtn": "Enviar DOGE",
+      "payToPlaceholder": "Carteira a sincronizar…",
+      "amountPlaceholder": "0,00",
+      "pqBannerTitle": "Carteira pronta para o quântico.",
+      "pqBannerDetail": "Compromissos OP_RETURN pós-quânticos são anexados automaticamente em cada envio (portador FLC1).",
+      "advancedPq": "Override PQ avançado",
+      "advancedPqHint": "Override manual opcional do compromisso. Por predefinição, o DogeGo gera provas OP_RETURN prontas para o quântico em cada envio.",
+      "tag": "Tag",
+      "commitment": "Compromisso (hex)",
+      "commitPlaceholder": "64 caracteres hex",
+      "helpTab": "Ajuda: separador Enviar",
+      "tabPayment": "Transação",
+      "tabAdvanced": "Avançado",
+      "pqDisabledHint": "Compromissos pós-quânticos desligados. Ative-os em Definições → Carteira para anexar provas FLC1 em cada envio.",
+      "pqModeLabel": "Modo de envio PQ",
+      "pqModeOpReturn": "OP_RETURN",
+      "pqModeCarrier": "PQ Send e PQ Reveal",
+      "pqToggle": "Envio pós-quântico",
+      "pqPaymentName": "PQ Send",
+      "pqRevealName": "PQ Reveal",
+      "pqPaymentHint": "Envia os DOGE e bloqueia moedas que transportam a prova.",
+      "pqRevealHint": "Publica a prova e devolve essas moedas, menos uma pequena taxa.",
+      "pqToggleOnHint": "Ligado: o destinatário recebe o valor inteiro. O envio da prova bloqueia moedas e a revelação devolve-as menos uma pequena taxa.",
+      "pqToggleOffHint": "Desligado: transação Dogecoin normal, sem prova pós-quântica.",
+      "recvToastTitle": "Transação recebida",
+      "recvToastPending": "Pendente, à espera de um bloco",
+      "recvToastConfirmed": "{n} confirmação(ões)",
+      "recvToastTo": "Para",
+      "recvToastStatus": "Estado",
+      "recvToastDetails": "Detalhes",
+      "recvToastMore": "Mais {n} transação(ões) recebida(s). Veja Transações.",
+      "pqCarrierHint": "O modo carrier precisa de pq_carrier ativado em Definições → Carteira.",
+      "available": "Saldo disponível",
+      "max": "Máx.",
+      "networkFee": "Taxa de rede",
+      "feeHint": "Lenta é 0,001 DOGE, Normal é 0,01 DOGE e Rápida é 0,1 DOGE. São taxas fixas de mineração. Uma transação muito grande não pode ficar abaixo de 0,001 DOGE por kB, por isso a Lenta pode ser um pouco mais alta.",
+      "feeFixed": "Taxa fixa",
+      "feeTitle": "Taxa de transação",
+      "feeRate": "Taxa (DOGE/kB)",
+      "feeRateHint": "Escolha a velocidade da taxa no separador Transação. Personalizada aplica-se só a esta transação; a predefinição da carteira (settxfee) não muda.",
+      "subtractFee": "Subtrair taxa do montante (destinatário recebe menos)",
+      "coinControl": "Escolher inputs (opcional)",
+      "coinControlHint": "Deixe vazio para selecionar UTXOs automaticamente. Escolha moedas específicas quando quiser controlo explícito.",
+      "mainnetEncryptTitle": "Mainnet: encripte a carteira antes de enviar",
+      "mainnetEncryptBody": "Gastos e exportações estão bloqueados na mainnet até o wallet.json estar encriptado. Definições → Carteira → Encriptar ficheiro da carteira, ou Consola → encryptwallet.",
+      "addressBookAria": "Livro de endereços",
+      "addressBookPlaceholder": "Livro de endereços",
+      "addressHint": "Verificado antes de confirmar: endereços normais, endereços de script, multisig e bloqueio temporal (P2SH).",
+      "addressInvalid": "Não é um endereço Dogecoin válido para esta rede.",
+      "addressValidP2PKH": "Endereço normal válido (P2PKH).",
+      "addressValidP2SH": "Endereço de script válido (P2SH: multisig ou bloqueio temporal).",
+      "contactNamePlaceholder": "Nome para este endereço",
+      "contactNeedName": "Introduza primeiro um nome para este endereço.",
+      "contactSaved": "Guardado no livro de endereços.",
+      "saveContact": "Guardar no livro de endereços",
+      "feeSlow": "Lenta",
+      "feeNormal": "Normal",
+      "feeFast": "Rápida",
+      "feeCustom": "Personalizada",
+      "feeCustomHint": "Escolha a sua própria taxa",
+      "feeEta": "~{n} min",
+      "feeSpeedAria": "Velocidade da taxa de rede",
+      "pqSkipPill": "Pós-quântico desligado",
+      "pqSkipLowBalance": "O pós-quântico está desligado. Este saldo está abaixo de cerca de {hold} DOGE, por isso a prova não pode ser reservada.",
+      "pqSkipAmount": "O pós-quântico está desligado para este montante. A prova precisa de cerca de {hold} DOGE reservados além do pagamento.",
+      "pqFeePill": "Pós-quântico",
+      "pqFeeNote": "Inclui uma taxa de prova pós-quântica de {fee} DOGE, paga a partir do saldo.",
+      "amountOverBalance": "O montante é superior ao saldo disponível ({available} DOGE).",
+      "amountOverSelected": "O montante é superior às moedas selecionadas ({available} DOGE).",
+      "amountFeeOverBalance": "Este montante mais a taxa de rede é superior ao saldo disponível ({available} DOGE). Baixe o montante ou use Máx.",
+      "amountFeeOverSelected": "Este montante mais a taxa de rede é superior às moedas selecionadas ({available} DOGE). Baixe o montante ou use Máx.",
+      "amountProofOverBalance": "Este montante mais a prova e a taxa de rede é superior ao saldo disponível ({available} DOGE). Baixe o montante ou use Máx.",
+      "amountProofOverSelected": "Este montante mais a prova e a taxa de rede é superior às moedas selecionadas ({available} DOGE). Baixe o montante ou use Máx."
+    },
+    "receive": {
+      "title": "Receber DOGE",
+      "subtitle": "Partilhe este endereço. Quando um pagamento é detetado, o QR passa para o endereço derivado seguinte, para que as próximas moedas fiquem numa chave que um futuro computador quântico ainda não viu.",
+      "mainnetEncryptTitle": "Mainnet: encripte antes de depositar",
+      "mainnetEncryptBody": "O ficheiro da sua carteira ainda está em texto simples. Encripte-o em Definições → Carteira antes de receber fundos na mainnet. As chaves PQ carrier continuam específicas do DogeGo em qualquer caso.",
+      "tabAddress": "Endereço",
+      "tabImport": "Importar chaves",
+      "tabMessages": "Assinar e verificar",
+      "tabBook": "Livro de endereços",
+      "yourAddress": "O seu endereço",
+      "recvKeypoolSize": "keypool {n}",
+      "recvCorePoolIndices": "Índices Core pool {n}",
+      "keypoolRefill": "Repor keypool",
+      "keypoolRefilling": "A repor keypool HD…",
+      "keypoolRefillOk": "Keypool reposto",
+      "copy": "Copiar",
+      "copied": "Copiado para a área de transferência",
+      "backupTitle": "Fazer cópia de segurança da carteira",
+      "backupBody": "Descarregue uma cópia de wallet.json e guarde-a offline num local seguro. Sem cópia de segurança, não pode recuperar fundos se este dispositivo falhar.",
+      "backupEncryptWarning": "wallet.json em texto simples contém a seed HD e chaves privadas. O PIN do dashboard bloqueia apenas a web UI. Execute Consola → encryptwallet para encriptar o ficheiro da carteira no disco.",
+      "backupPortableHint": "Dois caminhos de cópia de segurança: Transferir cópia (wallet.json) restaura esta carteira DogeGo incluindo as definições PQ. Para o Dogecoin Core ou outras carteiras, use Consola → dumpwallet (apenas chaves DOGE padrão; as chaves PQ carrier não são portáveis).",
+      "backupRotateHint": "Se não rodou as chaves há algum tempo, considere mover fundos para uma nova carteira HD.",
+      "downloadBackup": "Descarregar cópia de segurança",
+      "rotateKeys": "Rodar chaves",
+      "dismiss30": "Ignorar 30 dias",
+      "importWif": "Importar WIF",
+      "importWifHint": "Importar uma chave privada mainnet ou testnet (WIF) para esta carteira.",
+      "privateKey": "Chave privada (WIF)",
+      "privateKeyPlaceholder": "Começa por Q ou 6…",
+      "labelOptional": "Etiqueta (opcional)",
+      "import": "Importar",
+      "mnemonicTitle": "Mnemónica / BIP38",
+      "mnemonicHint": "Restaure uma carteira HD a partir de uma frase BIP39 ou importe uma carteira em papel BIP38.",
+      "seedPhrase": "Frase seed",
+      "seedPlaceholder": "12 ou 24 palavras…",
+      "passphraseOptional": "Passphrase (opcional)",
+      "importMnemonic": "Importar mnemónica",
+      "comingSoon": "Em breve",
+      "bip38Key": "Chave BIP38",
+      "bip38Passphrase": "Passphrase BIP38",
+      "importBip38": "Desencriptar e importar",
+      "walletDatTitle": "Core wallet.dat",
+      "walletDatHint": "Migrar chaves de wallet.dat do Dogecoin Core nesta máquina. Ficheiros não encriptados importam nativamente; ficheiros encriptados desencriptam nativamente com a passphrase da carteira, ou use fallback RPC Core (Definições → Avançado).",
+      "walletDatDatadirHint": "Por segurança, o DogeGo só lê wallet.dat dentro do datadir do seu nó. Copie primeiro o ficheiro para lá e depois use Procurar para o selecionar dentro dessa pasta (mostrada em Definições → Geral).",
+      "walletDatKeypoolHint": "Quando a sonda mostra linhas só de pool (pool_keys_unmatched), a importação continua a funcionar - o DogeGo repõe chaves HD de receção novas. Pubkeys de receção correspondentes são recriadas em wallet.json com tags de índice Core pool.",
+      "walletDatPath": "Caminho absoluto para wallet.dat",
+      "walletDatPassphrase": "Passphrase da carteira (wallet.dat encriptado)",
+      "walletDatPassphrasePlaceholder": "Deixe em branco se não encriptado",
+      "walletDatViaCore": "Usar Core dumpwallet (via_core_rpc)",
+      "walletDatProbe": "Analisar",
+      "walletDatImport": "Importar wallet.dat",
+      "walletDatProbing": "A analisar wallet.dat…",
+      "walletDatImporting": "A importar wallet.dat…",
+      "walletDatProbeNeedsPassphrase": "Carteira encriptada - introduza a passphrase abaixo e depois Importar (desencriptação CCrypter nativa).",
+      "addressBook": "Livro de endereços",
+      "addressBookHint": "Todos os endereços HD, importados, watch-only e cosignatários em wallet.json neste nó.",
+      "abFilterPlaceholder": "Filtrar endereço, caminho ou etiqueta…",
+      "abTypeLabel": "Tipo de endereço",
+      "abTypeAll": "Todos os tipos",
+      "abTypeReceive": "Receção",
+      "abTypeChange": "Troco",
+      "abTypeWatch": "Apenas observação",
+      "abTypeCosigner": "Cosignatário",
+      "abTypeKeypool": "Keypool",
+      "abGenerate": "Gerar endereço",
+      "abCopy": "Copiar",
+      "abCopied": "Copiado",
+      "abEditLabel": "Editar etiqueta",
+      "abSaveLabel": "Guardar",
+      "abCancelLabel": "Cancelar",
+      "abNoMatch": "Nenhum endereço corresponde ao filtro.",
+      "abGenerateFailed": "Não foi possível gerar o endereço.",
+      "abNewTitle": "Novo endereço de receção",
+      "abNewHint": "Copie este endereço para o partilhar. Adicione uma etiqueta opcional para o encontrar depois no livro de endereços.",
+      "abNewGenerating": "A gerar endereço…",
+      "abNewDone": "Concluído",
+      "abLabelPlaceholder": "ex. Loja, gorjetas, exchange…",
+      "signMessage": "Assinar mensagem",
+      "signHint": "Assinatura compacta compatível com Core para o endereço da sua carteira.",
+      "message": "Mensagem",
+      "messagePlaceholder": "Mensagem a assinar…",
+      "sign": "Assinar",
+      "signature": "Assinatura (base64)",
+      "sigCopied": "Assinatura copiada para a área de transferência",
+      "verifyMessage": "Verificar mensagem",
+      "address": "Endereço",
+      "addressPlaceholder": "Endereço D…",
+      "verify": "Verificar",
+      "rotateTitle": "Rotação automática de chaves",
+      "rotateHint": "A rotação automática de chaves gera uma nova carteira HD, transfere todo o saldo para ela, verifica que a carteira antiga está vazia e muda o DogeGo para as novas chaves. Descarregue uma cópia de segurança primeiro.",
+      "rotateStep1": "Descarregar backup da carteira (obrigatório)",
+      "rotateStep2": "Preparar → transferir todas as moedas → aguardar confirmação",
+      "rotateStep3": "Verificar saldo vazio → finalizar → opcionalmente eliminar arquivo antigo",
+      "rotatePrepare": "1. Preparar nova carteira",
+      "rotateSweep": "2. Transferir saldo",
+      "rotateVerify": "3. Verificar",
+      "rotateFinalize": "4. Finalizar",
+      "rotateCancel": "Cancelar",
+      "rotateDeleteArchive": "Eliminar arquivo da carteira antiga",
+      "sectionsAria": "Secções de receção",
+      "qrAria": "Código QR do endereço",
+      "abColAddress": "Endereço",
+      "abColPath": "Caminho / tipo",
+      "abColLabel": "Etiqueta",
+      "abEmpty": "Ainda não há endereços registados.",
+      "walletDisabled": "Carteira desativada na config (nowallet). Guarde a config e reinicie o nó para reativar.",
+      "verifyRunning": "A verificar assinatura…",
+      "verifyValid": "Assinatura válida.",
+      "verifyInvalid": "Assinatura inválida.",
+      "importWifOk": "Importado. O rescan pode demorar um momento.",
+      "importAddrOk": "Importado. Endereço: {address} - rescan pode demorar.",
+      "importAddrOkShort": "Importado. Endereço: {address}",
+      "abCount": "{total} endereços",
+      "abRemove": "Remover",
+      "abShowMore": "Mostrar mais",
+      "abShowing": "A mostrar {shown} de {total}",
+      "abTypeFamily": "Família",
+      "backupLastNone": "Ainda não foi transferida nenhuma cópia de segurança neste navegador.",
+      "backupOpen": "Abrir cópia de segurança",
+      "backupPanelHint": "Transfira uma cópia do wallet.json deste nó. O ficheiro vai apenas do nó local para este navegador. O DogeGo não mostra o ficheiro no ecrã. Guarde-o offline. Não o envie por e-mail nem o cole num chat.",
+      "backupRemindBody": "Não foi transferida nenhuma cópia de segurança neste navegador nos últimos 30 dias. Abra o separador Cópia de segurança para guardar o wallet.json offline.",
+      "restoreBackup": "Restaurar cópia de segurança",
+      "tabBackup": "Cópia de segurança",
+      "walletJsonHint": "Adicione chaves de outro wallet.json do DogeGo neste computador. Funcionam ficheiros cifrados e não cifrados. As carteiras já existentes neste nó mantêm-se. Isto não substitui a carteira que este nó está a usar.",
+      "walletJsonImport": "Importar wallet.json",
+      "walletJsonPassphrase": "Frase-passe desse ficheiro",
+      "walletJsonPassphrasePlaceholder": "Obrigatória se esse ficheiro estiver cifrado",
+      "walletJsonPath": "Caminho absoluto para o wallet.json",
+      "walletJsonTitle": "wallet.json do DogeGo",
+      "rescanTitle": "A reanalisar a carteira",
+      "rescanDetail": "A ler blocos guardados desde a altura {from}. {indexed} de {target} indexados.",
+      "rescanNone": "nenhum"
+    },
+    "history": {
+      "title": "Histórico",
+      "subtitle": "Transações da carteira indexadas neste nó.",
+      "filterPlaceholder": "Pesquisar endereço, etiqueta ou txid…",
+      "transactionsLabel": "transações",
+      "exportCsv": "Exportar CSV",
+      "exportCsvTitle": "Exportar histórico da carteira como CSV",
+      "typeFiltersAria": "Filtrar por tipo de transação",
+      "typeAll": "Todas",
+      "typeReceived": "Recebidas",
+      "typeSent": "Enviadas",
+      "typeMining": "Mineração",
+      "typeQuantum": "Quânticas",
+      "loadingMsg": "A obter histórico da carteira…",
+      "loadAllRemaining": "Carregar restantes",
+      "clearSearch": "Limpar pesquisa",
+      "pausedIbd": "Histórico da carteira em pausa durante a transferência inicial de blocos.",
+      "pausedConnectLag": "Histórico em pausa enquanto o nó liga blocos ({lag} em atraso).",
+      "pausedScanBuilding": "A reanálise está a construir o índice de histórico - abra Histórico após progresso ou veja Definições → Carteira."
+    },
+    "mempool": {
+      "title": "Mempool",
+      "subtitle": "Transações não confirmadas mantidas apenas neste nó, não em toda a rede.",
+      "summary": "Resumo",
+      "transactions": "Transações",
+      "policy": "Política",
+      "broadcast": "Difundir",
+      "parityTitle": "Sonda de paridade de política Core",
+      "parityHint": "Marco D: linhas testmempoolaccept sem estado neste nó. Corpus completo: go test ./consensus -run TestCoreMempool.",
+      "parityRun": "Executar sonda de paridade",
+      "parityOk": "Todas as linhas passaram",
+      "parityOkCore": "DogeGo + Core alinhados",
+      "parityCoreDrift": "DogeGo OK - Core difere",
+      "parityFail": "Algumas linhas falharam",
+      "paritySkipped": "Ignorado",
+      "statefulTitle": "Mempool stateful (Marco D)",
+      "statefulHint": "Corpus stateful offline corre no processo; cenários live 24/24 na reboot testnet via scripts.",
+      "statefulOfflineOk": "Corpus offline passou",
+      "statefulOfflineFail": "Corpus offline falhou",
+      "statefulLivePending": "Gate live pendente",
+      "statefulLiveReady": "Pronto para probe live 24/24",
+      "statefulNotReboot": "Apenas offline nesta rede"
+    },
+    "docs": {
+      "title": "Documentação",
+      "subtitle": "Documentação do operador incorporada incluída neste binário.",
+      "menu": "Menu de docs",
+      "menuOpen": "Abrir menu de docs",
+      "menuClose": "Fechar menu de docs",
+      "search": "Pesquisar docs…",
+      "back": "Voltar",
+      "index": "Índice"
+    },
+    "features": {
+      "title": "Funcionalidades e paridade Core",
+      "subtitle": "O que esta compilação DogeGo pode fazer hoje vs. Dogecoin Core.",
+      "parityTitle": "Paridade Core num relance",
+      "parityStandalone": "Certificação autónoma",
+      "parityStandalonePartial": "Em progresso",
+      "parityStandaloneReady": "Porta de saída cumprida",
+      "parityFeaturesLive": "Capacidades live",
+      "parityFeaturesPartial": "Capacidades parciais",
+      "parityGapsOpen": "Lacunas abertas",
+      "parityGapsPartial": "Lacunas parciais",
+      "parityGapsDeclined": "Recusadas intencionalmente",
+      "parityRoadmap": "Roadmap concluída",
+      "parityRpcLive": "RPC live",
+      "parityRpcPartial": "RPC parcial",
+      "parityRpcStub": "RPC stub",
+      "parityProtocolLock": "Protocol lock (este nó)",
+      "parityProtocolLockOk": "OK",
+      "parityProtocolLockFail": "Divergente",
+      "parityOfflineCorpus": "Corpus mempool (offline)",
+      "guidanceTitle": "Quando usar Dogecoin Core vs DogeGo",
+      "guidanceCore": "Notas",
+      "guidanceDogeGo": "Experimente o DogeGo quando quiser",
+      "guidanceIntentional": "Diferenças intencionais (não são bugs)",
+      "legendTitle": "Legenda de estados",
+      "legendLive": "Funciona para fluxos operacionais típicos.",
+      "legendPartial": "MVP existe; casos limite ou lacunas Core permanecem.",
+      "legendPlanned": "Backlog - não iniciado ou grande esforço.",
+      "legendDeclined": "Fora do âmbito por design.",
+      "liveTitle": "Este nó agora",
+      "roadmapTitle": "Destaques da roadmap",
+      "gapsTitle": "Autocertificação (armazenamento nativo)",
+      "gapsHint": "Core-compatible consensus, RPC, wallet migration, and mining ship in this build. DogeGo uses its own Go storage layout (headers/, rawblocks/, utxo.cache, Pebble wallet.db) instead of Core LevelDB. Optional long-haul soak (dogego cert live-soak, weekly-live, workflow 10) is self-certification of that layout's resilience, not a missing Core feature. Probes above remain available when you want to run them.",
+      "rpcTitle": "Comandos JSON-RPC",
+      "rpcHint": "Registados nesta compilação - classe do texto de ajuda (live / partial / stub).",
+      "rpcFilter": "Filtrar métodos…",
+      "rpcColMethod": "Método",
+      "rpcColClass": "Classe",
+      "rpcColHelp": "Ajuda",
+      "openTab": "Abrir",
+      "corePrefix": "Core:",
+      "docsLink": "Documentação relacionada",
+      "certTitle": "Marcos de certificação (A/B/D/E)",
+      "certCorpusMempool": "Vetores mempool",
+      "certCorpusScript": "Testes de script legacy",
+      "certCorpusHeaders": "Harness de cabeçalhos",
+      "certCorpusBlocks": "Ligação de blocos",
+      "certCorpusProbe": "Linhas de sonda de paridade live",
+      "certHarnessHint": "Harness offline: go test ./consensus/... -run TestCore e scripts PowerShell em scripts/.",
+      "certLiveTitle": "Certificação operador live",
+      "certLiveHint": "Treze verificações loopback neste nó DogeGo. A comparação com Dogecoin Core é opcional (Definições → Avançado → core_rpc_addr). Solo N/13 conta portas Core opcionais como aprovadas quando Core não está configurado.",
+      "certLivePass": "Sonda web OK",
+      "certLiveFail": "Sonda web falhou",
+      "certLiveAllOk": "Todos os gates web OK",
+      "certLiveSomeFail": "Alguns gates web falharam",
+      "certLiveSoloOk": "Portas solo OK (cert. Core opcional)",
+      "certLiveSoloPass": "Opcional para nó solo",
+      "certLivePending": "Execute sondas para estado em tempo real",
+      "certCached": "em cache há {{sec}}s",
+      "certScriptTitle": "Portas script / soak (PowerShell)",
+      "certScriptHint": "Execute a partir da raiz do repo com flags DOGEGO_* env. Portas disruptivas são apenas testnet/dev.",
+      "certScriptOnly": "Apenas script / offline",
+      "certOffline": "Testes offline",
+      "certScripts": "Scripts de operador",
+      "coreCompareTitle": "Opcional: comparar com Dogecoin Core",
+      "coreCompareHint": "Verificação de referência opcional contra o protocolo original do Dogecoin Core. O DogeGo é totalmente autónomo sem Core. Defina core_rpc_addr apenas para paridade lado a lado.",
+      "coreCompareRefresh": "Atualizar comparação opcional",
+      "coreCompareUnavailable": "Core inacessível (opcional)",
+      "coreCompareOptional": "Não configurado - nó solo OK",
+      "coreCompareSoloLockOk": "Protocol lock OK (solo)",
+      "coreCompareProtocolLockFail": "Protocol lock divergente",
+      "coreCompareOk": "Campos da chain dentro da tolerância",
+      "coreCompareVerifyWarn": "verifychain divergente - ver separador Funcionalidades",
+      "coreCompareMismatch": "Divergência na chain - ver campos abaixo",
+      "coreMaintTitle": "Sonda de manutenção Core",
+      "coreMaintHint": "Marco E: verifychain, getindexinfo, getchaintxstats, getblockfilter - como scripts/core_maintenance_workflow.ps1.",
+      "coreMaintRefresh": "Executar sonda de manutenção",
+      "coreMaintOk": "Verificações de manutenção passaram",
+      "coreMaintWarn": "Avisos de manutenção",
+      "coreMaintFail": "Problemas de manutenção encontrados",
+      "coreMaintSyncing": "A sincronizar (verificações OK)",
+      "coreResumeTitle": "Sonda de retoma após reinício",
+      "coreResumeHint": "Marco E: checkpoint rawblocks_sync vs. corpos contíguos e pool assist IBD - como scripts/core_restart_resume_check.ps1.",
+      "coreResumeRefresh": "Executar sonda de retoma",
+      "coreResumeOk": "Verificações de retoma passaram",
+      "coreResumeWarn": "Avisos de retoma",
+      "coreResumeFail": "Problemas de retoma encontrados",
+      "coreIbdConvergeTitle": "Instantâneo de convergência IBD",
+      "coreIbdConvergeHint": "Marco E: cabeçalhos, corpos contíguos, boost de ligação, cobertura de corpos. Janela temporizada: dogego cert ibd-convergence ou scripts/ibd_convergence_check.ps1.",
+      "coreIbdConvergeRefresh": "Executar sonda de convergência IBD",
+      "coreIbdConvergeOk": "Instantâneo IBD OK",
+      "coreIbdConvergeWarn": "Aviso no instantâneo IBD",
+      "coreIbdConvergeFail": "Instantâneo IBD falhou",
+      "coreIbdConvergeSkipped": "Ignorado (RPC não pronto)",
+      "coreAddrmanTitle": "Instantâneo addrman",
+      "coreAddrmanHint": "Addrman Core parcial: estatísticas de buckets do getaddrmaninfo cruzadas com os campos dogego_addrbook_* do getblockchaininfo.",
+      "coreAddrmanRefresh": "Executar sonda addrman",
+      "coreAddrmanOk": "Addrman OK",
+      "coreAddrmanWarn": "Aviso addrman",
+      "coreAddrmanFail": "Addrman falhou",
+      "coreAddrmanSkipped": "Ignorado (P2P desativado)",
+      "coreAutostartTitle": "Sonda de arranque automático do SO",
+      "coreAutostartHint": "Verifique se o arranque no início de sessão do SO corresponde a autostart=login em dogecoinconf.json - espelha dogego cert autostart.",
+      "coreAutostartRefresh": "Executar sonda de autostart",
+      "coreAutostartOk": "Autostart OK",
+      "coreAutostartWarn": "Avisos de autostart",
+      "coreAutostartFail": "Autostart em falta",
+      "coreAutostartOff": "Autostart desligado",
+      "coreAutostartOffHint": "autostart=disable - ative autostart no login em Definições → Interface ou no assistente de configuração.",
+      "coreRunnerTitle": "Prontidão do runner CI (dogego-live)",
+      "coreRunnerHint": "Checklist de provisionamento + preflight RPC reboottestnet para runners dogego-live - espelha dogego cert weekly; bundle completo: dogego cert weekly-live; soak Marco B: dogego cert live-soak.",
+      "coreRunnerRefresh": "Executar sondas do runner",
+      "coreRunnerOk": "Runner pronto",
+      "coreRunnerWarn": "Runner parcial",
+      "coreRunnerFail": "Problemas no runner",
+      "coreProbesTitle": "Sondas de operador em direto",
+      "coreProbesHint": "Verificações loopback num clique neste nó DogeGo. Comparação lado a lado com Dogecoin Core é opcional - deixe core_rpc_addr vazio para operação autónoma.",
+      "coreProbesRefresh": "Executar todas as sondas",
+      "coreProbeJumpHint": "Ir para cartão de sonda",
+      "coreProbeCompare": "Comparar",
+      "coreProbeMaint": "Manutenção",
+      "coreProbeResume": "Retoma",
+      "coreProbeIbd": "Instantâneo IBD",
+      "coreProbeConnect": "Atraso de ligação",
+      "coreProbeConnectOk": "Atraso de ligação dentro do limiar",
+      "coreProbeConnectFail": "Atraso de ligação acima do limiar",
+      "coreProbeConnectIbd": "Atraso elevado esperado durante IBD",
+      "certViewProbe": "Ver sonda",
+      "coreProbeMempool": "Mempool",
+      "coreProbeWallet": "Carteira",
+      "coreWalletOk": "Carteira OK",
+      "coreWalletWarn": "Avisos da carteira",
+      "coreWalletFail": "Problemas na carteira",
+      "coreWalletSkipped": "Carteira desligada",
+      "coreWalletTitle": "Sonda carteira Core",
+      "coreWalletHint": "Marco E: getwalletinfo, getbalance, getnewaddress, validateaddress - como scripts/core_wallet_workflow.ps1.",
+      "coreWalletRefresh": "Executar sonda carteira",
+      "coreWalletHardwarePsbt": "assinatura PSBT em hardware",
+      "coreProbeApisTitle": "Catálogo de sondas API",
+      "coreProbeApisHint": "Endpoints JSON loopback para scripts e bundle Features.",
+      "coreProbeBundled": "incluído em /api/core-probes",
+      "coreProbeReindex": "Reindex",
+      "coreProbeBip152": "BIP152",
+      "coreProbeMining": "Mineração",
+      "coreProbePq": "PQ",
+      "coreProbeEndToEnd": "Ponta a ponta",
+      "coreEndToEndOk": "ok",
+      "coreEndToEndFail": "falha",
+      "coreE2eTitle": "Sonda de workflow ponta a ponta",
+      "coreE2eHint": "Marco E: saúde do nó, retoma após reinício, manutenção, reindex, BIP152 HB, carteira - como scripts/core_end_to_end_workflow.ps1.",
+      "coreE2eRefresh": "Executar sonda ponta a ponta",
+      "coreFieldEvidenceTitle": "Evidência de campo (Milestone A)",
+      "coreFieldEvidenceHint": "Corpus offline de blocos/cabeçalhos mainnet comprometidos mais prontidão live dogedata/mainnet para TestCoreMainnetFieldHeaderPoW e field_disk_connect_cert.ps1.",
+      "coreFieldEvidenceRefresh": "Executar sonda de evidência de campo",
+      "coreFieldEvidenceOk": "Campo live pronto",
+      "coreFieldEvidenceOffline": "Apenas corpus offline",
+      "coreFieldEvidenceWarn": "Live parcial",
+      "coreFieldEvidenceMainnetOnly": "sondas live apenas mainnet",
+      "coreE2eOk": "Workflow aprovado",
+      "coreE2eFail": "Workflow falhou",
+      "coreE2eSkipped": "ignorado",
+      "coreReindexTitle": "Sonda reindex / índice",
+      "coreReindexHint": "Marco E: métodos RPC obrigatórios + sync getindexinfo - como scripts/core_reindex_prune_workflow.ps1 (só verificação).",
+      "coreReindexRefresh": "Executar sonda reindex",
+      "coreReindexOk": "Reindex OK",
+      "coreReindexWarn": "Avisos reindex",
+      "coreReindexFail": "Problemas reindex",
+      "coreBip152Title": "Sonda de blocos compactos BIP152",
+      "coreBip152Hint": "Marco E: getpeerinfo bip152_hb_to/from e negociação HB quando sincronizado - como scripts/core_bip152_probe.ps1.",
+      "coreBip152Refresh": "Executar sonda BIP152",
+      "coreBip152Ok": "Verificações BIP152 OK",
+      "coreBip152Warn": "Avisos BIP152",
+      "coreBip152Fail": "Problemas BIP152",
+      "coreBip152Skipped": "RPC indisponível",
+      "coreMiningTitle": "Minerador pronto (paridade Core)",
+      "coreMiningHint": "RPCs de mineração ao estilo Core: getmininginfo + getblocktemplate (bits Digishield, longpoll BIP22) + createauxblock na era aux. Execute a sonda para verificar; comparação GBT com o Core opcional quando as pontas coincidem.",
+      "coreMiningRefresh": "Executar sonda de mineração",
+      "coreMiningOk": "Minerador pronto",
+      "coreMiningWarn": "Avisos de mineração",
+      "coreMiningFail": "Problemas de mineração encontrados",
+      "coreMiningSkipped": "RPC não pronto",
+      "corePqTitle": "Sonda de formato pós-quântico",
+      "corePqHint": "Verificação offline do OP_RETURN, do envio da prova e da revelação da prova. Falcon é Falcon-512 comprimido clássico, o formato que o explorador verifica. Dilithium é Go puro. Raccoon-G é o port in-tree de Ed Tubbs (CGO -tags raccoon_g; sem substituto). Apenas lado verificador; não é segurança PQ de produção.",
+      "corePqRefresh": "Executar sonda PQ",
+      "corePqOk": "Verificações de formato PQ aprovadas",
+      "corePqFail": "Problemas de formato PQ encontrados",
+      "live": {
+        "mode": "Modo",
+        "network": "Rede",
+        "p2p": "P2P",
+        "p2pHealth": "Saúde P2P",
+        "peers": "Pares",
+        "listen": "Escuta",
+        "wallet": "Carteira",
+        "txIndex": "Índice tx",
+        "rawBlocks": "Blocos brutos",
+        "analytics": "Sidecar analítico",
+        "relayMin": "Mín. relay",
+        "pkgAnc": "Anc. pacote",
+        "coreRpc": "RPC Core",
+        "coreRpcDefault": "predefinido",
+        "operatorCert": "Cert. operador",
+        "mempoolCorpus": "Corpus mempool",
+        "utxoReplay": "Replay UTXO"
+      }
+    },
+    "blockstep": {
+      "title": "BlockStep",
+      "subtitle": "Percorrer blocos um de cada vez."
+    },
+    "explorer": {
+      "title": "Explorador",
+      "subtitle": "Pesquisar blocos, transações e endereços neste nó."
+    },
+    "analytics": {
+      "title": "Análises",
+      "subtitle": "Análises locais da cadeia a partir do sidecar incorporado.",
+      "ibdFocusTitle": "Download inicial de blocos em curso",
+      "ibdFocusBody": "A indexação pesada de análises está em pausa para o nó chegar mais depressa à ponta. Gráficos e métricas do catálogo desbloqueiam depois de o IBD terminar.",
+      "diskShowMore": "Mostrar mais",
+      "diskShowLess": "Mostrar menos",
+      "peersTitle": "Peers ligados",
+      "peersHint": "Sessões P2P em tempo real (getpeerinfo). Mostra ligações de entrada e saída, função de sync e se o peer anuncia o relé QUIC DogeGo (NODE_DOGEGO_RELAY_CGNAT).",
+      "peersEmpty": "Ainda não há peers ligados. Verifique Definições → Modo P2P e regras de firewall.",
+      "peersLoadFailed": "Não foi possível carregar a lista de peers.",
+      "ibdRecoveryTitle": "Recuperação de blocos",
+      "ibdRecoveryHint": "Alturas presas, em falta, paradas ou corrompidas em tempo real e o que o DogeGo está a fazer para as recuperar (peer, idade, última ação).",
+      "ibdRecoveryEmpty": "Ainda sem incidentes de recuperação.",
+      "peerDirTitle": "Peers da rede",
+      "peerDirHint": "Diretório de peers em tempo real (ao estilo NodesTracker). Nós completos saudáveis na ponta são preferidos para download de blocos e cabeçalhos.",
+      "peerDirEmpty": "Ainda sem peers catalogados.",
+      "peersDgrUsing": "Este nó está a tunelar P2P via relé DGR",
+      "peersDgrActive": "Relé ativo",
+      "peersDgrMode": "Modo P2P",
+      "addedTitle": "Peers manuais (addnode)",
+      "addedHint": "Peers persistentes guardados na configuração. Remover desliga as sessões correspondentes quando possível (o peer de sincronização principal mantém-se).",
+      "addedPlaceholder": "host:22556 ou IP LAN:porta",
+      "addedAdd": "Adicionar",
+      "addedOnetry": "Ligar uma vez",
+      "addedEmpty": "Ainda sem peers manuais.",
+      "addedConnected": "ligado",
+      "addedNotConnected": "não ligado",
+      "addedRemove": "Remover",
+      "peerDisconnect": "Desligar",
+      "colDirection": "Direção",
+      "colAddress": "Endereço",
+      "colRole": "Função",
+      "colType": "Tipo",
+      "colHeight": "Altura inicial",
+      "colSynced": "Blocos sincronizados",
+      "colPing": "Ping",
+      "colTraffic": "Tráfego",
+      "colUserAgent": "User agent",
+      "colFlags": "Flags",
+      "reorgTitle": "Chain reorgs",
+      "reorgHint": "Recorded when this node elects a heavier fork and truncates the header tip. Includes displaced miners, AuxPoW, and UTC hour for correlation.",
+      "forkHistoryChange": "Alteração",
+      "forkHistoryHeight": "Altura",
+      "forkHistoryHint": "Cada linha é uma alteração de consenso que este nó aplica, por ordem de altura de bloco. Os soft forks tornam mais estritas regras que os nós antigos ainda aceitam. Os hard forks alteram a dificuldade ou o formato do bloco, pelo que o software antigo não consegue seguir a cadeia.",
+      "forkHistoryKind": "Tipo",
+      "forkHistoryStatus": "Nesta cadeia",
+      "forkHistoryTitle": "Alterações ao protocolo Dogecoin",
+      "forkHistoryWhat": "O que mudou",
+      "forksHint": "Alterações ao protocolo Dogecoin (AuxPoW e os outros forks), divergência em direto das pontas dos pares, ativações de soft forks e reorganizações recentes neste nó."
+    },
+    "extensions": {
+      "title": "Extensions",
+      "subtitle": "Install optional packages, enable or disable. Extensions never access wallet keys.",
+      "backCatalog": "Voltar ao catálogo",
+      "devManual": "Developer manual",
+      "devManualHint": "Como criar e empacotar extensões para o DogeGo.",
+      "showMore": "Show more",
+      "showLess": "Show less"
+    },
+    "console": {
+      "title": "Consola",
+      "subtitle": "JSON-RPC para este nó (apenas loopback) e registo de atividade em memória.",
+      "coreProbesTitle": "Sondas de operador (este nó)",
+      "coreProbesHint": "Sondas GET loopback neste nó DogeGo. Comparação opcional com Dogecoin Core apenas quando core_rpc_addr está definido em Definições → Avançado.",
+      "tutorialTitle": "Tutorial RPC",
+      "tutorialHint": "Use o formulário RPC para chamadas in-process (sem auth HTTP). O cookbook lista cada método com exemplos curl e CLI.",
+      "tutorialOpenDoc": "Abrir tutorial",
+      "tutorialReference": "Referência HTML",
+      "cookbookTitle": "Cookbook de métodos",
+      "cookbookHint": "Todos os métodos JSON-RPC suportados nesta build. Clique Usar na Consola para preencher o formulário; copie curl ou CLI para scripts.",
+      "cookbookSearch": "Pesquisar métodos",
+      "rpc": "RPC",
+      "method": "Método",
+      "params": "Parâmetros (array JSON)",
+      "activityLog": "Registo de atividade",
+      "autoScroll": "Deslocação automática",
+      "activityLogHint": "As linhas em direto só são capturadas enquanto este separador está aberto. Sair da Consola (ou ocultar o separador) pára a captura para a sincronização ficar rápida."
+    },
+    "checks": {
+      "amount": "Montante (DOGE)",
+      "copied": "Copiado.",
+      "copyAddr": "Copiar endereço",
+      "copyKey": "Copiar chave de levantamento",
+      "copyRedeem": "Copiar script de resgate",
+      "create": "Criar cheque",
+      "createFund": "Criar e financiar",
+      "empty": "Ainda não há cheques.",
+      "expire": "Data de expiração (opcional)",
+      "fund": "Financiar este cheque",
+      "funded": "Financiado",
+      "hint": "Criar um cheque não move moedas. Financie-o quando estiver pronto. A chave de levantamento é o que o beneficiário importa após a data de desbloqueio, juntamente com o script de resgate.",
+      "listTitle": "Os seus cheques",
+      "lockedKey": "Desbloqueie a carteira para mostrar a chave de levantamento.",
+      "memo": "Nota",
+      "newTitle": "Novo cheque",
+      "open": "Ainda não financiado",
+      "payTo": "Destinatário",
+      "remove": "Remover da lista",
+      "subtitle": "Um endereço Dogecoin com bloqueio temporal. O beneficiário pode levantá-lo na data de desbloqueio. Uma expiração opcional permite a esta carteira recuperar as moedas.",
+      "title": "Passar um cheque",
+      "unlock": "Data de desbloqueio"
+    },
+    "family": {
+      "add": "Adicionar membro",
+      "addFunds": "Adicionar fundos",
+      "addrQr": "Leia para enviar DOGE para esta carteira familiar.",
+      "empty": "Ainda não há membros da família.",
+      "hideQr": "Ocultar QR",
+      "hint": "O QR é uma chave privada desse membro. Mostre-o apenas a essa pessoa, e só enquanto esta carteira estiver desbloqueada. Não é guardado como imagem.",
+      "listTitle": "Membros da família",
+      "lockUtxos": "Bloquear UTXOs",
+      "locked": "A carteira está bloqueada. Desbloqueie-a para mostrar os membros da família.",
+      "name": "Nome",
+      "newTitle": "Adicionar um membro",
+      "qrHelp": "Leia isto no DogecoinWallet.org para ativar este membro da família.",
+      "remove": "Remover",
+      "showQr": "Mostrar QR de ativação",
+      "spendLocked": "Os gastos estão bloqueados. Esta carteira não pode gastar estas moedas até desbloquear os UTXOs.",
+      "spendUnlocked": "Os gastos estão desbloqueados. Esta carteira pode gastar estas moedas.",
+      "subtitle": "Adicione aqui um membro da família. Essa pessoa lê o QR na carteira DogecoinWallet.org para ativar esse membro. A lista fica guardada no DogeGo.",
+      "title": "Modo família",
+      "unlockUtxos": "Desbloquear UTXOs"
+    },
+    "multisig": {
+      "addKey": "Adicionar outra chave",
+      "copyAddr": "Copiar endereço",
+      "copyRedeem": "Copiar script de resgate",
+      "create": "Criar multisig",
+      "empty": "Ainda não há endereços multisig.",
+      "hint": "Adicione a chave desta carteira e depois cole as outras chaves públicas comprimidas. Criar um multisig exige uma cópia de segurança da carteira para poder recuperar o endereço, o script de resgate e todas as chaves aqui guardadas.",
+      "keys": "Chaves públicas",
+      "label": "Nome",
+      "listTitle": "Os seus endereços multisig",
+      "myKey": "Adicionar a minha chave",
+      "newTitle": "Novo multisig",
+      "remove": "Remover da lista",
+      "required": "Assinaturas necessárias (m)",
+      "send": "Enviar para este endereço",
+      "subtitle": "Crie um endereço que precisa de mais do que uma chave. Partilhe o endereço. Guarde o script de resgate com todos os que vão assinar.",
+      "title": "Carteira multisig"
+    },
+    "reports": {
+      "colAddress": "Endereço",
+      "colAmount": "Montante",
+      "colDate": "Data",
+      "colFee": "Taxa de mineração",
+      "colKind": "Tipo",
+      "colTx": "Transação",
+      "count": "{n} transações",
+      "csv": "Exportar CSV",
+      "empty": "Sem atividade da carteira nesse intervalo.",
+      "feeHint": "Enviado é o montante enviado para outros endereços. As taxas de mineração são um custo à parte de cada envio e são subtraídas ao Líquido.",
+      "fees": "Taxas de mineração",
+      "from": "De",
+      "generate": "Gerar relatório",
+      "json": "Exportar JSON",
+      "net": "Líquido",
+      "print": "Versão para impressão",
+      "received": "Recebido",
+      "sent": "Enviado",
+      "subtitle": "Totais do histórico desta carteira. Exporte um ficheiro para impostos ou contabilidade.",
+      "title": "Relatórios contabilísticos",
+      "to": "Até",
+      "colWhen": "Quando",
+      "docTitle": "Relatório da carteira",
+      "generated": "Gerado {when} · {zone}"
+    },
+    "flight": {
+      "showDetails": "Mostrar detalhes",
+      "hideDetails": "Ocultar detalhes",
+      "status": "Estado",
+      "amount": "Montante",
+      "to": "Para",
+      "transaction": "Transação",
+      "started": "Iniciado",
+      "confirmations": "Confirmações",
+      "notBroadcast": "Ainda não difundida",
+      "storyConfirmed": "Este pagamento está num bloco.",
+      "storyMempool": "Este nó aceitou-a. À espera que um minerador a inclua num bloco.",
+      "storyBroadcast": "Assinada. A anunciar aos pares.",
+      "storySigning": "A criar e a assinar o pagamento.",
+      "storyQueued": "À espera de o nó poder difundir.",
+      "storyFailed": "O envio não foi concluído.",
+      "pqPairNote": "Um envio pós-quântico são duas transações. PQ Send move os DOGE e bloqueia moedas. PQ Reveal publica a prova e devolve essas moedas, menos uma taxa pequena."
+    }
+  },
+  "syncDock": {
+    "remainingBlocks": "Blocos restantes {n}",
+    "remainingTip": "Blocos restantes a transferir (ponta dos cabeçalhos menos corpos guardados)",
+    "remainingHeadersTip": "Cabeçalhos restantes a transferir",
+    "etaTip": "Tempo estimado para terminar a transferência dos blocos restantes",
+    "rateTip": "Ritmo de transferência de blocos",
+    "pctTip": "Blocos guardados (dourado, em cima) em percentagem da altura da rede; o dourado claro por baixo são os cabeçalhos",
+    "layersTip": "Dourado claro: cabeçalhos vs rede. Dourado (em cima): blocos guardados vs rede.",
+    "headers": "A transferir cabeçalhos",
+    "headersAndBodies": "A transferir cabeçalhos e blocos",
+    "bodies": "A transferir blocos",
+    "syncing": "A sincronizar…",
+    "synced": "Sincronizado",
+    "loading": "A carregar…",
+    "connected": "Ligado",
+    "storedBodies": "Corpos armazenados",
+    "behindHeaders": "Atraso nos cabeçalhos",
+    "bodyLag": "Atraso de corpos",
+    "checkpoint": "Checkpoint",
+    "assistPool": "Pool assist",
+    "downloadRate": "Taxa de download",
+    "chainDisk": "Disco da cadeia",
+    "connectBoost": "Impulso de ligação",
+    "eta": "ETA",
+    "etaEstimating": "A estimar ETA…",
+    "remaining": "restantes",
+    "peersOutIn": "Pares saída/entrada",
+    "mempool": "Mempool",
+    "txProcessed": "Tx processadas",
+    "operatorCert": "Cert. operador",
+    "operatorCertOk": "ok",
+    "operatorCertFail": "verificar",
+    "mempoolCorpusShort": "corpus",
+    "utxoReplay": "Replay UTXO",
+    "recoverHeaders": "Recuperar cabeçalhos",
+    "collapse": "Recolher",
+    "loadingLocal": "A carregar dados locais",
+    "updating": "Updating…",
+    "staleSub": "A mostrar os últimos dados conhecidos · a atualizar",
+    "warn": {
+      "checkpoint_ahead_of_contiguous": "checkpoint à frente dos corpos contíguos",
+      "assist_peer_pool_empty_during_ibd": "pool assist vazio durante IBD",
+      "connect_lag_above_threshold": "atraso de ligação acima do limite"
+    },
+    "recoveringShort": "A recuperar o chainstate",
+    "loadingFiles": "A carregar ficheiros da cadeia",
+    "etaUnknownTip": "Em curso. Ainda não é possível estimar o tempo restante."
+  },
+  "modals": {
+    "transaction": "Transação",
+    "unlockWallet": "Desbloquear carteira",
+    "unlockLead": "O ficheiro da carteira está encriptado. Introduza a passphrase para carregar as chaves de gasto (Core walletpassphrase).",
+    "walletPassphrase": "Passphrase da carteira",
+    "unlockTimeout": "Desbloquear por (segundos, 0 = até bloquear)",
+    "unlockHint": "Separado do PIN do dashboard. CLI: dogego-cli walletpassphrase \"…\" 600",
+    "unlockBtn": "Desbloquear",
+    "confirmSend": "Confirmar envio",
+    "close": "Fechar",
+    "walletOtp": "Código 2FA (aplicação de autenticação ou código de recuperação)",
+    "walletOtpNeeded": "Introduza o código de 6 dígitos da sua aplicação de autenticação.",
+    "walletOtpTitle": "Código 2FA",
+    "walletOtpSendLead": "Esta transação está acima do seu limite 2FA. Introduza o código da sua aplicação de autenticação.",
+    "walletOtpGo": "Confirmar",
+    "walletOtpSendCancelled": "Envio cancelado: é necessário um código 2FA para este montante."
+  },
+  "overview": {
+    "blockTip": {
+      "label": "Ponta do bloco",
+      "help": "Maior corpo de bloco contíguo armazenado em disco. Durante a sincronização fica atrás da ponta de cabeçalhos até o descarregamento terminar.",
+      "foot": "Altura de bloco armazenada"
+    },
+    "headerTip": {
+      "label": "Ponta de cabeçalho",
+      "help": "Melhor altura de bloco na cadeia de cabeçalhos validada pelo seu nó. Pode estar à frente dos corpos de blocos descarregados durante a sincronização.",
+      "foot": "Melhor altura da cadeia"
+    },
+    "chainTip": {
+      "label": "Ponta da cadeia",
+      "help": "Corpo de bloco contíguo mais alto guardado neste nó (ponta de blocos).",
+      "foot": "Corpos de blocos guardados",
+      "blocks": "Blocos"
+    },
+    "sync": {
+      "label": "Sincronização",
+      "help": "Percentagem da cadeia de cabeçalhos que já tem um corpo de bloco armazenado. Isto é progresso de descarregamento, não ligação UTXO.",
+      "foot": "Blocos vs cabeçalhos"
+    },
+    "coverage": {
+      "label": "Cobertura",
+      "help": "Blocos vs cabeçalhos são corpos armazenados sobre a ponta de cabeçalhos local. Cabeçalhos vs rede é a sua ponta de cabeçalhos sobre a melhor altura de peer. Índice vs cadeia é a altura do índice tx ou de filtros sobre a ponta de cabeçalhos.",
+      "foot": "Cabeçalhos vs rede · índice vs cadeia"
+    },
+    "hashrate": {
+      "label": "Hashrate",
+      "help": "Hashrate da rede estimado a partir da dificuldade da ponta de cabeçalhos e do intervalo alvo de 60 s do Dogecoin.",
+      "foot": "Estimativa da rede"
+    },
+    "mining": {
+      "label": "Mineração",
+      "help": "Hashrate do minerador solo local e blocos encontrados por este nó enquanto a mineração está ativa.",
+      "foot": "Blocos encontrados"
+    },
+    "mempool": {
+      "label": "Mempool",
+      "help": "Transações em espera no pool de memória do seu nó antes de serem incluídas num bloco.",
+      "foot": "N.º de tx em memória"
+    },
+    "txProcessed": {
+      "label": "Tx processadas",
+      "help": "Transações cumulativas indexadas na cadeia ligada (do índice tx quando ativado).",
+      "foot": "Indexadas na cadeia ligada"
+    },
+    "peers": {
+      "label": "Peers",
+      "help": "Ligações de saída abertas pelo seu nó e ligações de entrada de outros nós (quando em escuta).",
+      "foot": "Saída / entrada"
+    },
+    "network": {
+      "label": "Rede",
+      "help": "mainnet é o Dogecoin de produção. testnet é a cadeia de teste reboot neste repositório."
+    },
+    "chainDisk": {
+      "label": "Disco da cadeia",
+      "help": "Tamanho total sob o datadir da sua rede (headers, rawblocks, indexes)."
+    }
+  },
+  "msg": {
+    "preflightOk": "Todas as verificações críticas passaram. Os avisos são informativos - pode iniciar na mesma.",
+    "preflightWarn": "Algumas verificações reportaram avisos. Reveja abaixo antes de iniciar.",
+    "saveOk": "Configuração guardada.",
+    "saveErr": "Não foi possível guardar a configuração.",
+    "pinMismatch": "Os campos de PIN devem coincidir e ter exatamente 6 dígitos.",
+    "starting": "A iniciar o nó…"
+  },
+  "sectionHelp": {
+    "pages": {
+      "overview": {
+        "title": "Início deste nó. Altura da cadeia, sincronização, pares, mempool e se a carteira pode gastar.",
+        "kpiTitle": "Quatro indicadores ao vivo: ponta dos cabeçalhos, quanto da cadeia está guardada, mineração local e tamanho da mempool.",
+        "activityTitle": "Gráficos ao vivo da sincronização, dos pares e da mempool neste computador.",
+        "syncChart": "Três barras: cabeçalhos descarregados, corpos de blocos guardados e ligação UTXO (verificações de gasto repetidas desde o génesis).",
+        "peersChart": "Pares de saída que este nó ligou e pares de entrada que se ligaram a ele.",
+        "mempoolChart": "Quantas transações estão na mempool e quantos bytes ocupam.",
+        "mempoolDist": "Transações da mempool agrupadas por tamanho, para ver se o conjunto está cheio de txs pequenas ou grandes.",
+        "ibdPhaseTitle": "Qual etapa da primeira sincronização está a correr: cabeçalhos, corpos de blocos ou ligação do chainstate.",
+        "p2pTitle": "Como este nó chega à rede Dogecoin: porta, pares e o reencaminhamento opcional.",
+        "operatorCertTitle": "Aprovado ou reprovado nas verificações de operador desta versão: carteira, blocos compactos, modelo de mineração e o resto.",
+        "ovResumeTitle": "Se os blocos guardados e o ponto de controlo do chainstate ainda coincidem após o último reinício."
+      },
+      "features": {
+        "coreCompareTitle": "Comparação lado a lado com o Dogecoin Core. Corre quando um endereço RPC do Core está definido em Definições, Avançado.",
+        "title": "O que esta versão implementa e as verificações ao vivo que pode executar neste nó.",
+        "coreProbesTitle": "Verificações de saúde num clique neste nó em execução. A comparação com o Core entra quando um endereço RPC do Core está definido.",
+        "legendTitle": "O que significam as etiquetas de estado: ao vivo, parcial e planeado.",
+        "coreProbeApisTitle": "Caminhos HTTP das mesmas verificações, para um script nesta máquina as poder chamar.",
+        "coreMaintTitle": "Executa verifychain e as verificações de índice e de filtros de blocos. Pesado enquanto o chainstate ainda está a ser repetido.",
+        "coreResumeTitle": "Verifica se os blocos guardados e o ponto de controlo do chainstate coincidem após um reinício.",
+        "coreIbdConvergeTitle": "Instantâneo do descarregamento de cabeçalhos, do descarregamento de blocos e da ligação do chainstate.",
+        "coreAddrmanTitle": "Instantâneo do livro de endereços que este nó usa para encontrar novos pares.",
+        "coreAutostartTitle": "Se este nó está definido para arrancar quando inicia sessão no computador.",
+        "coreRunnerTitle": "Se esta máquina tem o que o executor de certificação dogego-live espera.",
+        "coreWalletTitle": "Verifica a carteira integrada: estado de bloqueio, endereços e as chamadas que os ecrãs da carteira usam.",
+        "corePqTitle": "Verifica o formato do compromisso pós-quântico. É uma função da carteira. As regras de consenso mantêm-se.",
+        "coreReindexTitle": "Indica se o índice de transações ou o índice de filtros de blocos precisa de ser reconstruído. Não inicia a reconstrução.",
+        "coreBip152Title": "Retransmissão de blocos compactos (BIP152): que pares estão a enviar blocos compactos de alta largura de banda.",
+        "coreMiningTitle": "Se getblocktemplate e os modelos AuxPoW estão prontos para um minerador.",
+        "coreE2eTitle": "Um conjunto das verificações de operador, da ponta da cadeia até à carteira e aos modelos de mineração.",
+        "certTitle": "Grupos de certificação A, B, D e E: portas offline e o que este nó em execução pode verificar.",
+        "certLiveTitle": "Verificações que este nó pode executar sozinho, sem um script de teste separado.",
+        "certScriptTitle": "Testes longos opcionais em PowerShell. O nó funciona sem eles.",
+        "roadmapTitle": "Itens marcados para uma versão posterior.",
+        "coreFieldEvidenceTitle": "Se esta pasta de dados tem os ficheiros que uma verificação de campo na mainnet espera.",
+        "gapsTitle": "Autoverificações do armazenamento de blocos deste nó.",
+        "rpcTitle": "Métodos JSON-RPC que esta versão aceita, cada um com um propósito curto."
+      },
+      "send": {
+        "title": "Criar uma transação Dogecoin a partir desta carteira. Nada é difundido até confirmar.",
+        "newPayment": "Destinatário, montante, velocidade da taxa de rede e uma etiqueta opcional. Reveja a caixa de confirmação antes de assinar.",
+        "feeTitle": "Taxa acrescentada a esta transação. Uma taxa mais alta tem mais hipótese de ser minerada nos blocos seguintes.",
+        "coinControl": "Escolha que moedas gastar. Deixe fechado e a carteira escolhe-as.",
+        "advancedPq": "Compromisso pós-quântico opcional nesta transação. As regras de consenso do Dogecoin mantêm-se."
+      },
+      "checks": {
+        "title": "Escrever um cheque Dogecoin que o destinatário levanta com os dados que lhe der.",
+        "newTitle": "Montante, destinatário e o segredo necessário para levantar este cheque.",
+        "listTitle": "Cheques que esta carteira escreveu e quais ainda estão em aberto."
+      },
+      "family": {
+        "title": "As pessoas que adicionar podem gastar a partir desta carteira, cada uma com um limite que definir.",
+        "newTitle": "Adicionar um membro da família, o endereço e quanto pode gastar.",
+        "listTitle": "Membros que já estão nesta carteira e os limites que lhes deu."
+      },
+      "reports": {
+        "title": "Receitas e despesas do histórico desta carteira, para os seus próprios registos."
+      },
+      "multisig": {
+        "title": "Endereços que precisam de mais do que uma assinatura antes de as moedas poderem mover-se.",
+        "newTitle": "Criar um endereço multifirma e escolher quantas assinaturas são necessárias.",
+        "listTitle": "Endereços multifirma para os quais esta carteira pode assinar."
+      },
+      "receive": {
+        "title": "Endereços e ferramentas de importação para receber DOGE nesta carteira.",
+        "yourAddress": "Partilhe este endereço para receber DOGE. Quando um pagamento é detetado, incluindo um que ainda espera por um bloco, o QR passa para o endereço derivado seguinte. Um endereço Dogecoin esconde a chave pública até essas moedas serem gastas, por isso o pagamento seguinte cai numa chave que ainda não está na cadeia. Isso reduz o que um futuro computador quântico poderia atacar. As moedas já enviadas para aqui ficam nesta carteira.",
+        "importWif": "Adicionar uma chave privada em formato WIF para as moedas aparecerem nesta carteira.",
+        "mnemonicTitle": "Restaurar a partir de uma frase de recuperação, ou importar uma chave cifrada BIP38.",
+        "walletDatTitle": "Ler um wallet.dat do Dogecoin Core e trazer as chaves para esta carteira.",
+        "walletJsonTitle": "Abrir um wallet.json do DogeGo de outra pasta de dados e usá-lo aqui.",
+        "signMessage": "Assinar uma mensagem de texto para alguém poder provar que esta carteira controla o endereço.",
+        "verifyMessage": "Verificar se uma mensagem foi assinada pelo dono de um endereço.",
+        "addressBook": "Nomes que guardou para endereços, para Enviar e Receber poderem mostrar uma etiqueta.",
+        "tabBackup": "Guardar uma cópia desta carteira para a poder restaurar noutro computador.",
+        "abNewTitle": "Um novo endereço de receção. Copie-o e, se quiser, guarde uma etiqueta no livro de endereços."
+      },
+      "history": {
+        "title": "Transações que esta carteira enviou e recebeu, as mais recentes primeiro."
+      },
+      "mempool": {
+        "title": "Transações à espera de serem mineradas, mais ferramentas para testar e difundir uma.",
+        "parityTitle": "Transações de exemplo verificadas segundo a política de mempool deste nó.",
+        "statefulTitle": "Regras da mempool que dependem de transações anteriores ainda em memória."
+      },
+      "docs": {
+        "title": "Guias para operar o nó, a carteira e o JSON-RPC."
+      },
+      "blockstep": {
+        "title": "Percorrer blocos já guardados aqui, da linha temporal até uma transação."
+      },
+      "explorer": {
+        "title": "Procurar um bloco, uma transação ou um endereço nos dados que este nó guardou."
+      },
+      "analytics": {
+        "title": "Gráficos dos dados de cadeia deste nó: pares, forks, reorgs e uso de disco.",
+        "peersTitle": "Pares ligados neste momento, com altura, endereço e tráfego.",
+        "addedTitle": "Pares que adicionou com addnode. Ficam na configuração até os remover.",
+        "ibdRecoveryTitle": "Blocos obtidos de novo após uma paragem, um tempo esgotado ou um par mau.",
+        "peerDirTitle": "Endereços aprendidos da rede, incluindo pares a que este nó ainda não está ligado.",
+        "forkHistoryTitle": "Cada mudança de consenso que este nó impõe, por ordem de altura, e se a cadeia já passou dessa altura.",
+        "reorgTitle": "Reorgs guardadas para esta rede: profundidade, mineradores e a hora em que aconteceram."
+      },
+      "console": {
+        "title": "Executar JSON-RPC neste nó e ler o registo ao vivo. As chamadas ficam nesta máquina.",
+        "activityLog": "Linhas de registo recentes mantidas em memória. A deslocação automática segue as linhas novas.",
+        "coreProbesTitle": "Verificações de saúde só de leitura neste nó. Cada botão escreve JSON na caixa RPC. Todas as sondas e a Manutenção também executam verifychain e getindexinfo, o que é pesado enquanto o chainstate ainda está a ser repetido.",
+        "tutorialTitle": "Como usar o formulário RPC, mais o tutorial completo e a lista HTML de métodos.",
+        "cookbookTitle": "Cada método JSON-RPC desta versão. Usar na Consola preenche o formulário. Copie curl ou a CLI para um script.",
+        "rpc": "Chamar um método JSON-RPC neste nó. O formulário fala diretamente com o processo, por isso o início de sessão RPC HTTP não é necessário aqui."
+      },
+      "extensions": {
+        "title": "Pacotes opcionais. Instale, ative e abra um no seu próprio ecrã. O uso da carteira limita-se às chamadas RPC permitidas.",
+        "devManual": "Como construir e empacotar uma extensão para o DogeGo."
+      }
+    },
+    "overview": {
+      "chainTip": {
+        "label": "Altura de bloco mais alta na cadeia de cabeçalhos que este nó validou."
+      },
+      "sync": {
+        "label": "Parte da cadeia de cabeçalhos que já tem um bloco guardado. Com a carteira ligada, o progresso da leitura do histórico também aparece aqui."
+      },
+      "mining": {
+        "label": "Velocidade do minerador solo local e blocos que este nó encontrou, quando a mineração está ligada."
+      },
+      "mempool": {
+        "label": "Transações em memória, à espera que um minerador as inclua."
+      }
+    },
+    "titles": {
+      "networkPulse": "Atividade recente da cadeia: transações por dia e que mineradores encontraram os blocos.",
+      "transactionsPerDay": "Transações confirmadas por dia na janela que escolher (30 ou 90 dias).",
+      "whoFoundTheBlocks": "Parte dos blocos recentes pelo endereço coinbase que os minerou, a partir dos blocos guardados neste nó.",
+      "whatAmISyncing": "Explicação simples de cabeçalhos, blocos e UTXO, e porque essas barras avançam a velocidades diferentes.",
+      "whatIsTheNodeDoing": "O trabalho em curso agora: cabeçalhos, blocos ou ligar a cadeia.",
+      "blockchainSync": "Altura dos cabeçalhos, blocos guardados e chainstate ligado, com uma estimativa de tempo a partir do ritmo recente.",
+      "debugJson": "Números de estado em bruto por trás dos gráficos, quando um valor parece errado.",
+      "sessionPeer": "Um par que este ecrã usa como referência da sessão, quando um está fixado.",
+      "jsonRpc": "Se a porta JSON-RPC está aberta e que métodos esta versão aceita.",
+      "dataDirectory": "Pasta no disco para esta rede: blocos, chainstate, registos e a carteira.",
+      "hashrateEstimate": "Taxa de hash da rede estimada a partir da dificuldade mais recente e do alvo de um bloco por minuto do Dogecoin.",
+      "blockInterval": "Tempo típico entre blocos recentes. O Dogecoin aponta para cerca de um minuto.",
+      "bestBlockHash": "Hash da ponta atual dos cabeçalhos. Um par com outro hash na mesma altura está noutro ramo.",
+      "mempool": "Transações que este nó aceitou e que ainda não viu confirmadas num bloco.",
+      "miningPayouts24hLocalScan": "Pagamentos coinbase em blocos que este nó guardou no último dia.",
+      "mempoolSynchronizing": "Esta vista espera até o nó ter dados de cadeia suficientes para listar transações pendentes.",
+      "transactionSizeDistribution": "Transações pendentes agrupadas por tamanho.",
+      "pendingTransactions": "Cada transação atualmente na mempool, com a taxa e o tamanho.",
+      "configMinRelay": "A taxa de comissão mais baixa que este nó aceita, a partir da configuração.",
+      "incremental": "Taxa de comissão extra necessária para substituir uma transação que já está na mempool.",
+      "packageStandardness": "Limites de tamanho e de forma aplicadas antes de este nó retransmitir uma transação.",
+      "blockTemplate": "Pré-visualização do bloco que este nó mineraria a seguir a partir da mempool atual.",
+      "broadcastTest": "Verificar uma transação em bruto, ou enviá-la aos pares a partir deste nó.",
+      "rebootTestnetFounderProbe": "Verifica a configuração de fundador da reboot-testnet. Aplica-se a essa rede de teste.",
+      "workflow10PreflightDogegoLive": "Pré-verificação do fluxo longo dogego-live. Não inicia a mineração.",
+      "blockExplorerIndexing": "O explorador está a construir o índice local. A pesquisa enche-se à medida que esse índice alcança.",
+      "postQuantumCommitments": "Encontrar saídas de compromisso pós-quântico que este nó indexou.",
+      "header": "Obter um cabeçalho de bloco por altura ou hash a partir deste nó.",
+      "block": "Obter um bloco completo que este nó guardou.",
+      "transaction": "Obter uma transação pelo id, quando o índice de transações a tiver.",
+      "decodeHex": "Descodificar hex em bruto de uma transação ou de um bloco neste nó. Não é difundido.",
+      "blockTip": "Altura do melhor cabeçalho. Durante o descarregamento pode ficar à frente dos blocos guardados.",
+      "blockSync": "Corpos de blocos guardados em comparação com a ponta dos cabeçalhos, em percentagem.",
+      "storedBlocks": "Quantos blocos completos estão no disco nesta pasta de dados.",
+      "network": "Em que rede Dogecoin este processo está e quantos pares estão ligados.",
+      "chainDisk": "Disco usado por cabeçalhos, blocos e índices desta rede.",
+      "hashrate": "Taxa de hash estimada da rede Dogecoin, a partir da dificuldade recente.",
+      "24hMintedScan": "Moedas cunhadas em blocos que este nó guardou no último dia.",
+      "chainMetrics": "Gráficos mais longos: taxas, tempo de bloco, taxa de hash, tamanho, volume e mineradores.",
+      "transactions": "Transações confirmadas por dia na cadeia que este nó guardou.",
+      "feesPerDay": "Total das taxas de transação confirmadas por dia.",
+      "timeBetweenBlocks": "Quanto tempo demoraram os blocos recentes, ao lado do alvo de um minuto.",
+      "networkHashrate": "Taxa de hash de toda a rede, estimada a partir da dificuldade.",
+      "averageBlockSize": "Tamanho médio dos blocos recentes guardados neste nó.",
+      "volumeMovedPerDay": "Soma das saídas de transação confirmadas por dia.",
+      "transfersBySize": "Transferências confirmadas agrupadas por montante.",
+      "latestBlocks": "Blocos mais recentes guardados aqui, com idade e minerador.",
+      "nodeTimeline": "Amostras deste computador ao longo do tempo: disco, mempool e sincronização. É histórico local.",
+      "chainDataOnDisk": "Como o tamanho da pasta de dados mudou neste computador.",
+      "mempoolSize": "Tamanho em bytes da mempool amostrado neste nó.",
+      "recentBlockSize": "Tamanho dos blocos que este nó guardou recentemente.",
+      "minerDistribution": "Que mineradores encontraram os blocos na janela do gráfico.",
+      "headerTiming": "Tempo entre cabeçalhos que este nó aceitou.",
+      "topAddressesByUnspentDoge": "Maiores saldos não gastos no conjunto UTXO carregado neste nó.",
+      "indexerLocalCatalog": "Base de dados auxiliar para gráficos. É separada do chainstate de consenso.",
+      "forksDeployments": "Mudanças de protocolo do Dogecoin, se os pares concordam na ponta e as reorgs que este nó registou.",
+      "localTip": "Altura dos cabeçalhos e hash da ponta deste nó, a referência para a comparação de pares.",
+      "peersAligned": "Pares ligados cujo hash de ponta coincide com este nó.",
+      "tipDiverged": "Pares na mesma altura com um hash de ponta diferente: um ramo concorrente ou uma vista desatualizada.",
+      "peersAhead": "Pares cuja altura de cabeçalhos é maior do que a deste nó.",
+      "peerTipDivergence": "A ponta de cada par comparada com este nó. Divergido significa a mesma altura e um hash diferente.",
+      "softForkDeployments": "Soft forks enterrados e BIP9 nesta ponta, a partir de getdeploymentinfo.",
+      "recentReorgEvents": "Eleições de fork registadas enquanto a análise estava ligada. O detalhe lista os blocos que foram substituídos.",
+      "totalReorgs": "Quantas reorgs estão guardadas na base de dados de análise desta rede.",
+      "maxDepth": "A reorg registada mais profunda, em blocos.",
+      "auxpowInvolved": "Quantas reorgs registadas incluíram um bloco de mineração conjunta (AuxPoW).",
+      "lastReorg": "Quando aconteceu a reorg registada mais recente.",
+      "depthByEvent": "Quantos blocos cada reorg registada removeu.",
+      "byHourUtc": "Em que horas do dia caíram as reorgs registadas.",
+      "minersOnDisplacedTips": "Endereços coinbase que perderam blocos em reorgs registadas. Uma pista de correlação a partir da saída coinbase.",
+      "pairWithAnotherPcOnYourLan": "Ligar a outro DogeGo na rede local pelo endereço dele.",
+      "p2pIdentityUserAgent": "O nome que este nó envia aos pares na mensagem de versão.",
+      "ciRunnerDogegoLive": "Caminhos e opções para o executor de certificação dogego-live nesta máquina.",
+      "confirm": "Confirmar ou cancelar a ação nesta caixa de diálogo.",
+      "saving": "O nó está a gravar a alteração. Espere até isto fechar.",
+      "dashboardPin": "Introduza o PIN de 6 dígitos para abrir o painel."
+    },
+    "dgr": {
+      "adminTitle": "Reencaminhamento QUIC opcional para um nó atrás de CGNAT aceitar pares de entrada sem uma porta pública."
+    },
+    "settings": {
+      "extensionsCatalogSources": "Onde este nó procura pacotes de extensão: uma pasta GitHub ou um URL catalog.json.",
+      "title": "Opções guardadas em dogecoinconf.json. Muitas aplicam-se na próxima vez que o nó arranca.",
+      "servicesTitle": "Iniciar ou parar partes deste processo em execução sem editar o ficheiro de configuração.",
+      "generalTitle": "Pasta de dados, rede e o par de semente fixo opcional.",
+      "seedPeerSummary": "Um par a ligar em cada arranque. Deixe vazio para a descoberta normal de pares.",
+      "walletTitle": "Ligar a carteira integrada, cifrá-la e escolher opções de envio pós-quântico.",
+      "walletBuiltInTitle": "Guardar as chaves nesta pasta de dados e usar Enviar, Receber e Histórico.",
+      "walletEncryptTitle": "Cifrar o ficheiro da carteira. Gastar passa a pedir a frase-passe.",
+      "walletBackupTitle": "Copiar o ficheiro da carteira, ou restaurar um que tenha guardado antes.",
+      "walletPqTitle": "Anexar compromissos pós-quânticos às transações que enviar. As regras de consenso mantêm-se.",
+      "walletHistoryTitle": "Voltar a ler os blocos para a carteira encontrar as moedas. O saldo atualiza-se quando essa leitura termina.",
+      "syncTitle": "Como este nó completo guarda blocos, índices e a base auxiliar de análise.",
+      "syncOptionsGroup": "Descarregamento e armazenamento de blocos, incluindo a compressão dos corpos guardados.",
+      "txIndexMaint": "Reconstruir o índice de transações a partir de blocos que já estão no disco. A procura por txid usa esse índice.",
+      "filterIndexMaint": "Reconstruir os filtros de blocos BIP158 a partir dos blocos guardados, para uma carteira poder saltar blocos sem transações para ela.",
+      "syncAnalyticsGroup": "Registar gráficos locais (reorgs, amostras de pares) em dogego_analytics.db.",
+      "miningGroup": "Mineração solo neste nó: endereço de pagamento e, no Windows, o minerador GPU OpenCL.",
+      "p2pTitle": "Porta de escuta, limites de pares e como este nó se anuncia.",
+      "dgrTitle": "Definições de reencaminhamento para um nó atrás de CGNAT que não pode aceitar uma porta de entrada direta.",
+      "interfaceTitle": "Idioma, tema, que entradas do menu aparecem e o PIN do painel.",
+      "interfaceDisplayGroup": "Tema, densidade e que entradas da barra lateral estão visíveis.",
+      "securityChecklistTitle": "Hábitos do computador e da carteira que vale a pena verificar antes de deixar este nó a correr.",
+      "securityTitle": "Um PIN de 6 dígitos para abrir o painel. É separado da frase-passe da carteira.",
+      "dashboardBindsGroup": "Endereço e porta em que o painel escuta.",
+      "localTlsTitle": "Servir o painel por HTTPS neste computador, com um certificado guardado nesta máquina.",
+      "developerGroup": "Registo extra e interruptores de depuração para quem trabalha no nó.",
+      "updatesTitle": "Procurar no GitHub uma versão mais recente do DogeGo e instalá-la a partir deste ecrã.",
+      "toolsTitle": "Ações de operador a partir do painel, como reconstruir um índice.",
+      "advancedTitle": "Política da mempool, taxas de retransmissão e o nome de utilizador e a palavra-passe de RPC.",
+      "mempoolGroup": "Até que tamanho a mempool pode crescer e a taxa mínima para aceitar uma transação.",
+      "packageLimits": "Tectos de pacotes de ancestrais e de descendentes, alinhados com as opções de limite do Core.",
+      "standardness": "Política de retransmissão para o tipo de script e a forma da transação.",
+      "rpcAuthGroup": "Ligar a porta JSON-RPC HTTP e definir o nome de utilizador e a palavra-passe que os clientes têm de enviar.",
+      "coreParityTitle": "Endereço opcional de um RPC do Dogecoin Core. Só as sondas de comparação o usam.",
+      "zmqTitle": "Sockets ZeroMQ que publicam blocos e transações novos, na mesma forma que o Core.",
+      "restartModalTitle": "Reiniciar o processo DogeGo para as alterações de configuração carregarem. A cadeia retoma a partir do último chainstate guardado."
+    },
+    "field": {
+      "signerCmd": {
+        "label": "Comando para um assinador de hardware externo. As chaves ficam no dispositivo."
+      }
+    },
+    "modals": {
+      "transaction": "Entradas, saídas e confirmações de uma transação neste nó.",
+      "unlockWallet": "Introduza a frase-passe da carteira para esta sessão poder assinar. O PIN do painel é outro segredo."
+    }
+  }
+}

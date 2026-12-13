@@ -6,10 +6,10 @@ on:
     branches: [main]
     paths:
       - "docs/**"
-      - "DogeGo/docs/**"
-      - "DogeGo/DIPs/**"
-      - "DogeGo/ROADMAP.md"
-      - "DogeGo/extensions/catalog/**/*.md"
+      - "core/docs/**"
+      - "core/DIPs/**"
+      - "core/ROADMAP.md"
+      - "core/extensions/catalog/**/*.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

@@ -48,6 +48,17 @@ Dual-run writes:
 
 Chain data: `<datadir>/mainnet/` and `<datadir>/testnet/`.
 
+### Ports (same defaults as Dogecoin Core)
+
+| | Mainnet (`"network": "mainnet"`) | Reboot testnet (`"network": "testnet"`) |
+|--|----------------------------------|----------------------------------------|
+| JSON-RPC | `127.0.0.1:22555` | `127.0.0.1:44555` |
+| Inbound P2P | TCP **22556** (override with `"port"`) | TCP **44556** (override with `"port"`) |
+| DGR relay (optional) | UDP **24433** (`dogego_relay_cgnat.relay_port`) | same |
+| Web dashboard | `localhost:2013` | `localhost:2013` (dual-run uses **:2014** for testnet) |
+
+Set these in `dogecoinconf.json` (`rpc`, `network`, optional `"port"` / DGR) or the setup wizard / Settings. Empty `rpc` disables external JSON-RPC (Console still works). Use `"rpc": "127.0.0.1:22557"` only when Core already listens on `:22555`. Custom P2P/DGR ports and port-forward notes: [OPERATOR.md](OPERATOR.md) § Custom P2P and DGR ports.
+
 ---
 
 ## Mainnet
@@ -56,7 +67,7 @@ Chain data: `<datadir>/mainnet/` and `<datadir>/testnet/`.
 
 1. Fresh datadir (no Core `blocks/` or `chainstate/`).
 2. `"network": "mainnet"`, `"node_mode": "full"`.
-3. `"webui": "localhost:2013"` and/or `"rpc": "127.0.0.1:22557"`.
+3. `"webui": "localhost:2013"` and/or `"rpc": "127.0.0.1:22555"` (same as Core; use `:22557` only if Core already owns `:22555`).
 4. Wallet on unless relay-only (`nowallet` disables Send/Receive).
 5. `dogego cert operational -conf dogecoinconf.mainnet.json`
 
@@ -71,6 +82,8 @@ Chain data: `<datadir>/mainnet/` and `<datadir>/testnet/`.
 | Operator cert (offline) | `dogego cert milestones-bde` |
 | Live cert (CI) | `dogego cert weekly-live` on `dogego-live` |
 
+**Peer discovery:** mainnet queries DNS seeds **`seed.dogego.org` and `seed.thedogego.org` first**, then `seed.multidoge.org`, `seed2.multidoge.org`, and `seed.dogecoin.org`, then Core fixed seeds. Extra `"dnsseed"` entries in config are appended after the built-in list. See [CHAIN_PARAMETERS.md](CHAIN_PARAMETERS.md).
+
 **Normal IBD:** header % can sit near ~8% while bodies lag - headers pass **510000** quickly on current builds. AuxPoW parent headers are validated **inside each block** (no separate Litecoin sync).
 
 See [CORE_OPERATOR_RUNBOOK.md](CORE_OPERATOR_RUNBOOK.md) for stall recovery (`bad nBits`, pruned peers, body replay).
@@ -81,7 +94,7 @@ See [CORE_OPERATOR_RUNBOOK.md](CORE_OPERATOR_RUNBOOK.md) for stall recovery (`ba
 
 Modern params: Digishield from height **1**, **10k DOGE** tail subsidy, genesis subsidy **88**, P2P port **44556**, real scrypt PoW (`RelaxedPoW=false`, same as Core). Digishield min-difficulty helps solo mining when hashrate is low.
 
-**Peer discovery:** DogeGo queries DNS seed **`seed.dogego.org` first** (a DogeBox running a public DogeGo reboot-testnet full node, so new installs find peers quickly), then Core fixed seeds from `chainparamsseeds.h`. Extra `"dnsseed"` entries in config are appended after that. See [CHAIN_PARAMETERS.md](CHAIN_PARAMETERS.md).
+**Peer discovery:** DogeGo queries DNS seeds **`tseed.dogego.org` and `tseed.thedogego.org` first** (public DogeGo reboot-testnet full nodes, so new installs find peers quickly), then Core fixed seeds from `chainparamsseeds.h`. Extra `"dnsseed"` entries in config are appended after that. See [CHAIN_PARAMETERS.md](CHAIN_PARAMETERS.md).
 
 ### Founder checklist
 
@@ -94,7 +107,7 @@ Modern params: Digishield from height **1**, **10k DOGE** tail subsidy, genesis 
 ### Joiner checklist
 
 1. `"network": "testnet"`, `"node_mode": "full"`.
-2. Leave peer discovery automatic (hits **`seed.dogego.org`** then fixed seeds), or set `"addnode": ["FOUNDER_HOST:44556"]` for a private founder.
+2. Leave peer discovery automatic (hits **`tseed.dogego.org`** and **`tseed.thedogego.org`** then fixed seeds), or set `"addnode": ["FOUNDER_HOST:44556"]` for a private founder.
 3. No solo `mine=true` required.
 
 ### CI / Core parity (testnet)

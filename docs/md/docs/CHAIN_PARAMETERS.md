@@ -48,12 +48,16 @@ Default when unset: **`testnet`** (`config/merge.go`, `config/validate.go`, CLI)
 | | Mainnet | Reboot testnet |
 |---|---------|----------------|
 | P2P magic | `c0 c0 c0 c0` | `fd d4 dc e1` |
-| P2P port | **22556** | **44556** |
-| DNS seeds | `seed.multidoge.org`, `seed2.multidoge.org` | none (Core also empty) |
+| P2P port (default; override with `"port"`) | **22556** | **44556** |
+| DNS seeds | **`seed.dogego.org`** and **`seed.thedogego.org`** (queried first), then `seed.multidoge.org`, `seed2.multidoge.org`, `seed.dogecoin.org` | **`tseed.dogego.org`** (default, queried first; Core ships none for this chain) |
 | Fixed seeds | `mainnet_seeds.go` (~250+) | `testnet_seeds.go` (33) |
 | Genesis block hash | `1a91e3dace36…` | `d5d619f8be02…` |
 | P2PKH prefix | `D` (0x1e) | `T` (0x41) |
 | `RelaxedPoW` | `false` | `false` (real scrypt PoW; same as Core reboot testnet) |
+
+**Mainnet DNS seeds.** `ParamsFor(MainnetDogecoin)` queries [`seed.dogego.org`](https://seed.dogego.org) and `seed.thedogego.org` first, then the Core hostnames `seed.multidoge.org`, `seed2.multidoge.org`, and `seed.dogecoin.org`. Extra `"dnsseed"` hostnames from `dogecoinconf.json` are appended after that list (deduped, `chain.WithDNSSeeds`). Test: `chain/params_dns_test.go` (`TestMainnetDNSSeedsIncludeDogecoinOrg`).
+
+**Reboot testnet DNS seeds.** `ParamsFor(RebootTestnet)` sets `DNSSeeds: ["tseed.dogego.org", "tseed.thedogego.org"]` by default. The hostnames point at public DogeGo reboot-testnet full nodes, so a fresh install finds a peer within seconds instead of walking the 33 fixed seeds. Order at startup: `tseed.dogego.org`, `tseed.thedogego.org`, then any extra `"dnsseed"` hostnames from `dogecoinconf.json` (deduped, `chain.WithDNSSeeds`), then `testnet_seeds.go`. Set `"dnsseed_lookup": false` to skip DNS entirely (Core `-dnsseed=0`). Test: `chain/params_dns_test.go` (`TestRebootTestnetDNSSeedsFirst`).
 
 ### Height-dependent consensus - `consensus/`
 
@@ -74,7 +78,9 @@ These **select** or **tune** a hardcoded network; they do **not** redefine magic
 | Field | Effect |
 |-------|--------|
 | `"network"` | `mainnet` / `testnet` / `reboottestnet` → `ParamsFor` |
-| `"dnsseed"` | Extra DNS hostnames merged into `Params.DNSSeeds` |
+| `"port"` | Core `-port`: TCP listen + advertise (0 = network default above) |
+| `"dogego_relay_cgnat.relay_port"` / `listen` | DGR QUIC UDP (default **24433**) |
+| `"dnsseed"` | Extra DNS hostnames merged into `Params.DNSSeeds` (appended after `seed.dogego.org` and `seed.thedogego.org` on mainnet and `tseed.dogego.org` and `tseed.thedogego.org` on reboot testnet) |
 | `"dnsseed_lookup": false` | Skip built-in DNS discovery |
 | `"assumevalid"` | Override default assume-valid hash (`"0"` = verify all) |
 | `"checkpoints": false` | Disable checkpoint enforcement |
@@ -87,10 +93,12 @@ Schema: `config/conf.go`. Merge: `config/merge.go`. Wired in `node/run.go`.
 
 | | Mainnet | Testnet | Reboot testnet |
 |---|---------|---------|----------------|
-| JSON-RPC default | `127.0.0.1:22557` | `127.0.0.1:44555` | `127.0.0.1:44556` |
+| JSON-RPC default | `127.0.0.1:22555` | `127.0.0.1:44555` | `127.0.0.1:44555` |
+| Inbound P2P (default) | **22556** | **44556** | **44556** |
+| DGR QUIC UDP (default) | **24433** | same | same |
 | Web UI default | `127.0.0.1:2013` | same | same |
 
-`config/rpc_defaults.go` - chosen so DogeGo can run beside Core on `:22555` / `:22556`.
+Defaults match Dogecoin Core P2P/RPC (`config/rpc_defaults.go`). Override P2P with `"port"` and DGR with `dogego_relay_cgnat.relay_port` / `listen` (wizard / Settings / conf). If Core already owns `:22555`, set `"rpc": "127.0.0.1:22557"` so both can run side by side. See [OPERATOR.md](OPERATOR.md) § Custom P2P and DGR ports.
 
 ### Discovery & dial - `p2p/` + `node/`
 

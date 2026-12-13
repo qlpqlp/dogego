@@ -1,5 +1,4 @@
 ﻿# Copyright (c) 2026 Paulo Vidal (https://x.com/inevitable360, https://github.com/qlpqlp)
-# Copyright (c) 2026 Dogecoin Foundation
 # SPDX-License-Identifier: MIT
 #
 # Live-only DogeGo CI\n# ci_offline_gate.sh (self-hosted `dogego-live`).
@@ -43,7 +42,7 @@ on:
 
 defaults:
   run:
-    working-directory: DogeGo
+    working-directory: core
 
 jobs:
   live-weekly:

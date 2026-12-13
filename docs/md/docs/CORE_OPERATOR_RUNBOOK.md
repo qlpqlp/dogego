@@ -33,7 +33,7 @@ Please use DogeGo as your day-to-day node while it is beta. Report bugs and roug
 | `mainnet` | Legacy Dogecoin mainnet | Scrypt PoW + auxpow era; hardest sync |
 | `testnet` | Reboot testnet in this repo | `mine=true` solo founder; real scrypt PoW (`RelaxedPoW=false`); Digishield min-diff |
 
-Datadir layout: `<datadir>/mainnet/` or `<datadir>/testnet/` with `headers/` (segment files), optional legacy `headers.bin.legacy` after migrate, `headers_sync.json`, `headers_aux.bin`, `rawblocks/`, `indexes/tx/`, `wallet.json`.
+Datadir layout: `<datadir>/mainnet/` or `<datadir>/testnet/` with `headers/` (segment files), optional legacy `headers.bin.legacy` after migrate, `headers_sync.json`, `headers_aux.bin`, `rawblocks/`, shared Pebble `indexes/db/`, `wallet.json`.
 
 **One node per network datadir:** DogeGo holds an exclusive lock on `<datadir>/<network>/.dogego-process.lock` (Core `.lock` analogue). Starting a second `dogego node` against the same chain folder fails fast - stop the other process first (Task Manager / `Get-Process dogego` on Windows; `pgrep -a dogego` or your service manager on Linux/macOS).
 
@@ -46,7 +46,7 @@ On first start after upgrade, DogeGo **migrates** monolithic `headers.bin` into 
 DogeGo includes offline certification commands (no P2P, no Core required). Same on Windows, Linux, and macOS:
 
 ```bash
-cd DogeGo
+cd core
 go run ./cmd/dogego cert offline          # CI push/PR gate (~4 min)
 go run ./cmd/dogego cert wallet-import     # BIP39/BIP38 + signer + wallet.dat
 go run ./cmd/dogego cert operator          # Milestone E deep cert (~5-20 min)
@@ -263,6 +263,41 @@ Stop the old process, run the new binary. Header sync should pass **510k+** with
 
 **Speed up bodies (optional):** in `dogecoinconf.json` raise **`maxoutbound`** (up to 32) and **`block_sync_workers`** (up to 24, or 0 = auto from `maxoutbound`). Use **`p2p_connectivity=both`** and **`upnp=auto`** when you can accept inbound peers. See [OPERATOR.md](OPERATOR.md) § Performance tuning.
 
+### Sync progress: Headers vs Blocks vs UTXO
+
+Overview **Sync progress** plots three heights. Core’s UI only shows **`blocks`** (chainActive):
+
+| Bar | Meaning | Core analogue |
+|-----|---------|----------------|
+| **Headers** | Header journal tip | Best header chain |
+| **Blocks** | Contiguous stored bodies (`rawblocks/`) | `BLOCK_HAVE_DATA` on the active chain |
+| **UTXO** | Connected / spendable tip (`blocks`) | **`getblockcount` / chainActive** |
+
+DogeGo **downloads bodies first**, then **ConnectBlock** on a catch-up worker with an I/O budget so getdata is not starved. Headers also keep following the live tip. So **Headers can pull ahead of Blocks**, and **Blocks can sit ahead of UTXO**, while the node is healthy.
+
+**Read these fields together:**
+
+- `remaining_download_blocks` / `dogego_body_lag_headers` - bodies still to fetch
+- `dogego_connect_lag` - stored bodies waiting to connect
+- `dogego_connect_blocks_per_minute` - connect is moving
+- `blocks_per_minute` - download/store rate (can be 0 once bodies are on disk)
+
+A large **Behind headers** number after bodies catch the tip is usually **connect lag**, not a missing download. A **frontier hole** (`frontier_hole_height`) with orphan files ahead of the gap is normal until that height fills.
+
+### Mempool vs Core
+
+Core removes confirmed txs in **ConnectTip** (`removeForBlock`) and keeps a live pool once the tip is fresh. DogeGo does the same on **ConnectBlock** and on **Put**, and additionally sweeps stored bodies still ahead of chainActive (`pruneMempoolAgainstUnconnectedBodies`) when the pool opens and about every 30s while connect lag remains. Without that sweep, BIP35 can refill txs that explorers already show as confirmed (bodies on disk, UTXO not yet connected), so `getmempoolinfo.size` looked high vs Core.
+
+During deep IBD DogeGo still **suppresses inv/tx fetch** until chainActive is within **2016** of the header tip. Compare mempool counts to explorers only when `dogego_connect_lag` is near 0. AuxPoW is skipped when walking block txs for prune - merge-mined blocks are not the cause of a high count.
+
+If the tab is empty at the live tip, check `dogego_mempool_tip_reached`, `ibd_active`, and `mempool_txs` on `/api/summary`. A hole at the frontier can keep IBD focus on and hold the pool at 0 until the gap closes.
+
+### Analytics empty (24h minted, charts)
+
+**24h minted (scan)** is a live coinbase scan of stored raw blocks near the tip. It does **not** need txindex or a full analytics index. During body download (or deep connect) the API serves a **light** response and omits minted so getdata is not starved - the KPI shows **Waiting for sync**.
+
+Disk / mempool / block-size **charts** come from the embedded sidecar (`dogego_analytics.db`, ~25s samples). With default `ibd_optimize`, the sidecar is **deferred until bodies catch headers**. After that it starts (`embedded analytics sidecar started after IBD` in logs). SPV has no raw bodies, so minted never fills.
+
 ### Stored bodies ahead of chainActive (connect lag after restart)
 
 **Symptom:** `dogego_contiguous_raw_height` or `rawblocks_sync.json` probe is thousands ahead of RPC **`blocks`** (chainActive). `node_health.ps1` warns `connect_lag_behind_stored_bodies`. Dashboard Sync tab may show **Connecting stored blocks**.
@@ -273,7 +308,7 @@ Stop the old process, run the new binary. Header sync should pass **510k+** with
 
 **Expected:** A background connect catch-up worker runs during body IBD (100ms poll when lag is high). Logs show `connect catch-up: chainActive … (+N, lag …)` when replay advances in batches. **`dogego_connect_blocks_per_minute` > 0** and **`blocks`** climbing - leave the node running; avoid frequent restarts (each restart reloads `utxo.cache`).
 
-**Performance notes (current builds):** Connect replay is serialized via `utxoConnectMu`. While the **primary P2P session is paused** (header recovery), block-assist keeps body IBD alive (`maybeEnsureBlockAssistDuringNoPrimary`). During deep body IBD with **`ibd_optimize`**, post-batch **inline connect** only runs when connect lag is extreme (routine connect stays on the catch-up worker so getdata is not starved). Auto **`dbcache`** sizes the UTXO flush budget from free RAM (`dogego_dbcache_mb`). Poll `dogego_raw_sync.assist_peer_pool` and `assist_active_sessions` on `getblockchaininfo`. BIP158 filter catch-up resumes after restart (`dogego_filter_index_through` / `dogego_filter_index_lag`).
+**Performance notes (current builds):** Connect replay is serialized via `utxoConnectMu`. While the **primary P2P session is paused** (header recovery), block-assist keeps body IBD alive (`maybeEnsureBlockAssistDuringNoPrimary`). During deep body IBD with **`ibd_optimize`**, post-batch **inline connect** only runs when connect lag is extreme (routine connect stays on the catch-up worker so getdata is not starved). Auto **`dbcache`** sizes the UTXO flush budget from free RAM (`dogego_dbcache_mb`). When **`dogego_connect_lag` > 512**, put-path and connect-path **txindex** / fee-history file writes and **background wallet catch-up** yield so connect stays productive; indexes resume once lag drains (see [OPERATOR.md](OPERATOR.md) § Sync speed & validation). Poll `dogego_raw_sync.assist_peer_pool` and `assist_active_sessions` on `getblockchaininfo`. BIP158 filter catch-up resumes after restart (`dogego_filter_index_through` / `dogego_filter_index_lag`). Overview **Sync progress** shows Headers / Blocks / Wallet from the same summary fields.
 
 **Not a stall:** Body download can pause while connect catches up; use `ibd_convergence_check.ps1` and confirm **`blocks`** (not just `contiguous_raw`) advances.
 
@@ -287,7 +322,7 @@ Stop the old process, run the new binary. Header sync should pass **510k+** with
 
 **Common cause (fixed in current sources):** txindex missing a parent tx while the UTXO set still has the coin - ConnectBlock failed with `missing funding height` and chainActive froze (e.g. height **6856→6857**). Current builds use **UTXO confirmation height** when txindex lookup fails (`consensus/prevout_height.go`). Rebuild and restart if you still see only `connect stalled at height N` with no `connect height N+1:` line.
 
-**Check:** Web UI → Activity (or `GET http://localhost:2013/api/logs?limit=200`) for `connect height N+1:` (consensus/UTXO error). Bodies through **N+1** should exist (`HasStoredBody`); if missing, see raw-body gap above.
+**Check:** Web UI → Activity (or `GET http://localhost:2013/api/logs?limit=200`) for `connect height N+1:` (consensus/UTXO error). Bodies through **N+1** should exist (`HasStoredBody`); if missing, see raw-body gap above. For multi-day download collapse or peer churn, enable **`debug.log`** (`-debug=all -debuglevel=trace`) and read `<datadir>/<network>/debug.log` (see [OPERATOR.md](OPERATOR.md) § Debug logging; `GET /api/debuglog`).
 
 **Recovery:**
 
@@ -322,7 +357,7 @@ Leave **`dogego.exe`** running. Log progress and review weekly:
 
 **Body IBD pump (current builds):** proactive `getdata` every **~1.5s** on primary, relay, and block-assist lanes (not only P2P read idle). Stall recovery runs whenever bodies lag headers; body-only phase uses a **90s** refresh window when connect has caught up. Watch logs for `progressive getdata heights …` every 1-2s and `Body IBD pump:` lines from `ibd_monitor.ps1`.
 
-**Header sync resume:** while assumevalid is configured (mainnet default height **5,050,000**), getheaders keeps running until that height is on the local tip so script-skip can unlock. Only after that (and when bodies still lag headers by **>50k**) may getheaders pause (`dogego_body_ibd_header_paused=true`) in favor of body download. With `"assumevalid": "0"` the older 500k pause threshold still applies. When contiguous bodies catch up enough, DogeGo logs `body IBD pause lifted … resuming header catch-up` toward the network tip.
+**Header sync:** current builds **do not pause getheaders** for body download (`ShouldPauseHeaderCatchUpForBodyIBD` is always false). Headers keep following the live network tip in parallel with body fill and UTXO connect. `dogego_body_ibd_header_paused` stays false. That is why Overview **Sync progress** can show **Headers ahead of Blocks** during IBD even while download is healthy - Core only exposes `blocks` (chainActive), so it looks “caught up” sooner.
 
 Certification bundle (offline tests + live probes):
 
@@ -359,10 +394,11 @@ Then stop the node and run the new `dogego.exe`. Height 2 should store without `
 
 ### Block body IBD slow
 
-**Biggest difference vs Core:** DogeGo’s default **tx index** writes **one file per transaction** under `indexes/tx/`. During deep body IBD, that used to run on every downloaded block and could dominate disk I/O (Core uses LevelDB and indexes on connect). Current builds **defer tx/addr/filter indexing on the download path** while bodies lag headers by more than ~512, and index on **ConnectBlock** / catch-up instead. Bundled `blk*.dat` layout also no longer **fsyncs every block**.
+**Biggest difference vs Core (historical):** older DogeGo builds wrote **one file per transaction** under `indexes/tx/` and that starved IBD. Current builds use a shared Pebble DB at **`indexes/db`** and **defer** tx/addr/filter catch-up while bodies lag headers or **connect lag > 512**. Bundled `blk*.dat` layout also no longer **fsyncs every block**.
 
 Still slow? Operator levers:
 
+- **Mining during IBD.** With `mine=true`, the solo miner stays off until the chain is downloaded and at the network tip (see § Mining). Confirm with **Settings → Services** (mining row: *waiting*).
 - Keep **`ibd_optimize`** on (default) and leave **`dbcache`** at **0** (auto) or raise it explicitly if you have spare RAM (see [OPERATOR.md](OPERATOR.md) § Sync speed).
 - Increase **`maxoutbound`** / block-assist workers in config (see [OPERATOR.md](OPERATOR.md)).
 - Prefer **`block_storage_layout=bundled`** (Core-style `blk*.dat`) over default per-file `rawblocks/*.bin` on mechanical disks.
@@ -406,15 +442,14 @@ Run maintenance while the node is up; mainnet rebuilds can take hours.
 
 ## Mining
 
-| Network | Method |
-|---------|--------|
-| **Mainnet** (legacy heights) | `generatetoaddress` (CPU scrypt; very slow at real difficulty) |
-| **Mainnet** (auxpow era) | `createauxblock` + pool merge-mining → `submitauxblock` |
-| **Reboot testnet** | `mine=true` in config or `generatetoaddress` |
+DogeGo hashes Dogecoin scrypt **on this computer** with no extra miner. Enable `mine` in the wizard or Settings → Mining (testnet defaults on). A valid `miningaddress` is the coinbase payout, including when the wallet is on. Leave it empty to pay the wallet receive address. Optional `gpuminer` uses Windows OpenCL when `OpenCL.dll` is present; otherwise every CPU core hashes.
 
-Web **Console** includes presets for `generatetoaddress`, `createauxblock`, `getblocktemplate`.
+| Network | How to use it |
+|---------|----------------|
+| **Reboot testnet** | Enable `mine`. Min-difficulty means a laptop finds blocks and confirms its own sends. `generatetoaddress` also works. |
+| **Mainnet** (height ≥ 371337) | Enable `mine`. DogeGo solos with AuxPoW (throwaway parent header, same scrypt, no Litecoin node). Real mainnet difficulty still applies, so a home PC is unlikely to find a block. Pools can use `createauxblock` / `submitauxblock`. |
 
-**Certification:** Features → **Mining / GBT / aux probe** (`GET /api/core-mining-probe`), `dogego cert mining`, or `scripts/core_mining_workflow.ps1` (optional Core GBT compare when tips align). Live operator-cert gate: **`mining`**.
+Mining stays off until the node has downloaded the chain and is at the network tip; if it was already hashing, it stops. **Settings → Services** shows *waiting* during catch-up. Full how-to: [OPERATOR.md](OPERATOR.md) § Mining.
 
 ## Wallet (mainnet + testnet)
 

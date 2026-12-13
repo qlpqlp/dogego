@@ -73,17 +73,14 @@
     var topSlot = document.getElementById("topbar-chrome");
     var sideSlot = document.getElementById("sidebar-chrome");
     var lang = document.getElementById("site-lang-picker");
-    var foundation = document.getElementById("site-foundation");
-    if (!topSlot || !sideSlot || !lang || !foundation) return;
+    if (!topSlot || !sideSlot || !lang) return;
 
     if (isMobile()) {
       if (lang.parentElement !== sideSlot) sideSlot.appendChild(lang);
-      if (foundation.parentElement !== sideSlot) sideSlot.appendChild(foundation);
       sideSlot.hidden = false;
       topSlot.hidden = true;
     } else {
       if (lang.parentElement !== topSlot) topSlot.appendChild(lang);
-      if (foundation.parentElement !== topSlot) topSlot.appendChild(foundation);
       sideSlot.hidden = true;
       topSlot.hidden = false;
     }
@@ -301,32 +298,62 @@
     });
   })();
 
-  (function initCodeReviewBanner() {
-    var LS_KEY = "dogego_code_review_banner_v1";
-    var banner = document.getElementById("code-review-banner");
-    var dismissBtn = document.getElementById("code-review-banner-dismiss");
-    if (!banner) return;
-    function show() {
-      banner.hidden = false;
-      document.body.classList.add("has-code-review-banner");
-    }
-    function hide() {
-      banner.hidden = true;
-      document.body.classList.remove("has-code-review-banner");
-    }
+  (function initCodeReviewModal() {
+    // Centered acknowledgement dialog: the visitor must flip the switch before continuing.
+    // v2 key so visitors who dismissed the old slim bar see the updated wallet warning once.
+    var LS_KEY = "dogego_code_review_modal_v2";
+    var modal = document.getElementById("code-review-modal");
+    if (!modal) return;
+    var ack = document.getElementById("code-review-ack");
+    var ackLabel = ack ? ack.closest("label") : null;
+    var btn = document.getElementById("code-review-continue");
     try {
       if (localStorage.getItem(LS_KEY) === "1") {
-        hide();
+        modal.hidden = true;
         return;
       }
     } catch (_) { /* */ }
-    show();
-    if (!dismissBtn) return;
-    dismissBtn.addEventListener("click", function () {
+    var prevFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    function sync() {
+      var on = !!(ack && ack.checked);
+      if (btn) btn.disabled = !on;
+      if (ackLabel) ackLabel.classList.toggle("is-on", on);
+    }
+    function close() {
       try {
         localStorage.setItem(LS_KEY, "1");
       } catch (_) { /* */ }
-      hide();
+      modal.hidden = true;
+      document.body.classList.remove("modal-open");
+      if (prevFocus && typeof prevFocus.focus === "function") {
+        try { prevFocus.focus(); } catch (_) { /* */ }
+      }
+    }
+    if (ack) {
+      ack.addEventListener("change", sync);
+      window.setTimeout(function () { ack.focus(); }, 60);
+    }
+    sync();
+    if (btn) {
+      btn.addEventListener("click", function () {
+        if (!btn.disabled) close();
+      });
+    }
+    modal.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var focusables = modal.querySelectorAll("input:not([disabled]), button:not([disabled])");
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     });
   })();
 })();

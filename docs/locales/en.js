@@ -1,7 +1,7 @@
 (function(g){g.DogeGoSiteLocaleBundles=g.DogeGoSiteLocaleBundles||{};g.DogeGoSiteLocaleBundles["en"]={
   "meta": {
     "title": "DogeGo | Much Faster Full Dogecoin Node",
-    "description": "DogeGo is an open-source Dogecoin full node in Go with a built-in web dashboard, auto-updates from GitHub, wallet backup reminders, BlockStep explorer, JSON-RPC, and binaries for every major platform."
+    "description": "DogeGo is an open-source Dogecoin full node in Go with a built-in web dashboard, a miner that hashes scrypt on any normal computer, auto-updates from GitHub, wallet backup reminders, BlockStep explorer, JSON-RPC, and binaries for every major platform."
   },
   "lang": {
     "aria": "Choose language",
@@ -10,9 +10,10 @@
   "skip": "Skip to content",
   "beta": "Beta",
   "reviewBanner": {
-    "title": "Code under review",
-    "body": "DogeGo is beta; this codebase is being reviewed. Behavior may still change.",
-    "dismissAria": "Dismiss"
+    "title": "Code not yet audited",
+    "body": "DogeGo is in beta and this code has not yet been formally audited. If using the wallet functionality, please use caution and only use small amounts of funds. Behavior may still change as the codebase is reviewed and improved.",
+    "ackLabel": "I have read and understand this notice",
+    "continue": "Continue to DogeGo"
   },
   "nav": {
     "home": "DogeGo home",
@@ -28,7 +29,6 @@
     "why": "Why DogeGo",
     "download": "Download",
     "developers": "Developers",
-    "foundation": "Dogecoin Foundation",
     "github": "GitHub",
     "menu": "Menu",
     "siteBadge": "website",
@@ -41,7 +41,7 @@
   "hero": {
     "eyebrow": "Open source on GitHub",
     "title": "Much Faster Full Dogecoin Node",
-    "lead": "The first Dogecoin full node with post-quantum commitments, zstd compression, CGNAT-friendly relay, faster multi-peer IBD with auto dbcache, and a browser dashboard that checks for updates, nags you to back up your wallet, and ships operator docs inside the app.",
+    "lead": "The first Dogecoin full node with post-quantum commitments, zstd compression, CGNAT-friendly relay, faster multi-peer IBD with auto dbcache, a built-in miner that hashes scrypt on any normal computer, and a browser dashboard that checks for updates, nags you to back up your wallet, and ships operator docs inside the app.",
     "download": "Download",
     "viewGithub": "View on GitHub",
     "note": "Beta: ready to try. Help us test and tune.",
@@ -63,7 +63,7 @@
     },
     "autoupdate": {
       "value": "Auto-update",
-      "label": "GitHub Releases check"
+      "label": "GitHub notify · you click Install"
     },
     "walletcare": {
       "value": "Wallet care",
@@ -72,14 +72,13 @@
   },
   "demo": {
     "aria": "Interactive DogeGo dashboard preview",
-    "updateBanner": "Update available - DogeGo <strong>0.2.0</strong> on GitHub Releases",
+    "updateBanner": "Update available - DogeGo <strong>0.1.1</strong> on GitHub Releases",
     "full": "full",
     "mainnet": "mainnet",
     "english": "English",
     "peersOutIn": "{out} out · {in} in",
     "mempoolTx": "{n} tx",
     "blockHeight": "Block #{n}",
-    "txProcessedM": "{n}M",
     "blockstepMonths": [
       "Jan",
       "Mar",
@@ -91,6 +90,45 @@
     "navSend": "Send",
     "navReceive": "Receive",
     "navHistory": "History",
+    "navChecks": "Write a Check",
+    "navFamily": "Family Mode",
+    "navReports": "Reports",
+    "navMultisig": "Multisig",
+    "walletTitle": "Wallet tools",
+    "walletSub": "Each of these has its own menu. Show or hide them in Settings.",
+    "toolCheck": "Write a Check",
+    "toolCheckBody": "Time-locked address. Fund it from Send when you are ready.",
+    "toolFamily": "Family Mode",
+    "toolFamilyBody": "QR for DogecoinWallet.org. You keep the member list here.",
+    "toolReports": "Reports",
+    "toolReportsBody": "Received, sent, and net. Export CSV, JSON, or print.",
+    "toolMultisig": "Multisig",
+    "toolMultisigBody": "n-of-m address from public keys, watched by this wallet.",
+    "familyTitle": "Family Mode",
+    "familySub": "QR for DogecoinWallet.org. You keep the member list here.",
+    "familyName": "Name",
+    "familyAdd": "Add member",
+    "familyQr": "Show activation QR",
+    "checkTitle": "Write a Check",
+    "checkSub": "Time-locked address. Fund it from Send when you are ready.",
+    "checkPayTo": "Payable to",
+    "checkAmount": "Amount (DOGE)",
+    "checkUnlock": "Unlock date",
+    "checkCreate": "Create check",
+    "multisigTitle": "Multisig",
+    "multisigSub": "n-of-m address from public keys, watched by this wallet.",
+    "multisigName": "Name",
+    "multisigSample": "Family savings",
+    "multisigRequired": "Signatures required",
+    "multisigCreate": "Create multisig",
+    "reportsTitle": "Reports",
+    "reportsSub": "Received, sent, and net. Export CSV, JSON, or print.",
+    "reportsFrom": "From",
+    "reportsTo": "To",
+    "reportsGenerate": "Generate report",
+    "reportsReceived": "Received",
+    "reportsSent": "Sent",
+    "reportsNet": "Net",
     "navNode": "Node",
     "navOverview": "Overview",
     "navBlockStep": "BlockStep",
@@ -100,24 +138,27 @@
     "navExtensions": "Extensions",
     "navSettings": "Settings",
     "navAnalytics": "Analytics",
-    "navFeatures": "Features",
     "navConsole": "Console",
+    "navConfig": "Configurations",
     "overviewTitle": "Dashboard",
     "overviewSub": "Live node metrics from this machine.",
     "searchPlaceholder": "Height, hash, txid, or address…",
     "searchBtn": "Search",
     "kpiNodeHealth": "Node health",
-    "kpiHeaderTip": "Header tip",
+    "kpiChainTip": "Chain tip",
+    "kpiChainTipFoot": "Stored block bodies",
     "kpiSync": "Sync",
+    "kpiSyncFoot": "Blocks vs headers",
+    "kpiMining": "Mining",
+    "kpiMiningFoot": "Local hashrate · blocks found",
     "kpiMempool": "Mempool",
-    "kpiPeers": "Peers",
-    "kpiTxProcessed": "Tx processed",
-    "kpiChainDisk": "Chain disk",
-    "chipBundled": "bundled",
-    "chipZstd": "zstd",
-    "chipTxIndex": "tx index",
-    "chipIbdOptimize": "IBD optimize",
-    "chipP2pBoth": "P2P both",
+    "kpiMempoolFoot": "Tx count in memory",
+    "kpiNetworkPulse": "Network pulse",
+    "kpiTxDay": "Transactions / day",
+    "kpiFeesDay": "Fees / day",
+    "kpiHashrate": "Hashrate",
+    "kpiBlockInterval": "Block interval",
+    "kpiVsPrev": "vs prev 24 h",
     "blockstepTitle": "BlockStep",
     "blockstepSub": "Walk the Dogecoin chain from 2013 to today.",
     "blockstepYear2013": "2013",
@@ -128,26 +169,32 @@
     "mempoolTitle": "Mempool",
     "mempoolSub": "Admission policy, feefilter, package limits, RBF.",
     "mempoolMeta": "124 txs · 0.42 MB · min relay 0.001 DOGE/kB · Full RBF off",
-    "featuresTitle": "Features & parity",
-    "featuresSub": "Live RPC capability manifest and operator cert probes.",
-    "featuresPillAuxpow": "AuxPoW Core parity",
-    "featuresPillRpc": "180+ JSON-RPC methods",
-    "featuresPillMempool": "Mempool corpus (58/58)",
-    "featuresPillPsbt": "PSBT · BIP32 · HWI",
-    "featuresPillExtensions": "Modular extensions",
-    "featuresNote": "Settings -> Test Core connection · cached cert matrix · OpenRPC at <code>/api/openrpc.json</code>",
+    "docsTitle": "Documentation",
+    "docsSub": "Pick a guide for your role, open files in the viewer.",
+    "docsSearch": "Search docs…",
+    "docsRailStart": "Start here",
+    "docsLinkQuickstart": "Standalone node quickstart",
+    "docsLinkWebUi": "Web UI",
+    "docsRailOperate": "Run a node",
+    "docsLinkOperator": "Core operator runbook",
+    "docsRailIntegrate": "Integrate & RPC",
+    "docsLinkRpc": "RPC reference",
+    "docsBack": "Back",
+    "docsIndex": "Index",
+    "docsDocTitle": "Standalone node quickstart",
+    "docsDocBody": "Download one binary, run it, and open the dashboard. Headers first, then block bodies in parallel, then the wallet index. No Core install needed.",
     "syncDockMain": "Body IBD · mainnet · {pct}%",
     "syncDockMeta": "Connected <strong>{connected}</strong> · Stored <strong>{stored}</strong> · Behind <strong>{behind}</strong> · <strong>{rate}</strong> blk/min",
     "explainerHead": "Live dashboard highlights",
-    "caption": "Loopback dashboard at <code>localhost:2013</code> - i18n, update banner, sync dock, embedded Docs, and operator Features tab match the running node.",
+    "caption": "Loopback dashboard at <code>localhost:2013</code>. The preview includes Write a Check, Family Mode, Reports, and Multisig, plus the sync dock and embedded Docs.",
     "explainer": {
       "overview": {
-        "title": "Overview: operator metrics + search",
-        "body": "Node health KPIs with Chart.js sparklines, chain disk breakdown, and a top search bar for height, hash, txid, or address. GitHub auto-update banner when a release is newer than your build. The fixed sync dock shows connected vs stored bodies, assist pool, and IBD ETA.",
+        "title": "Overview: node health + network pulse",
+        "body": "Node health cards (chain tip, sync, mining, mempool) sit above Network pulse: transactions, fees, hashrate, and block interval per day, derived from the blocks stored on this node, with 30-day charts and the pools that found them. Search by height, hash, txid, or address from the top bar.",
         "tags": [
-          "Auto-update",
+          "Node health",
+          "Network pulse",
           "Sparkline KPIs",
-          "Sync dock",
           "Explorer search"
         ]
       },
@@ -169,13 +216,49 @@
           "Core parity probe"
         ]
       },
-      "features": {
-        "title": "Features tab: capabilities & cert matrix",
-        "body": "Live RPC capability manifest, OpenRPC at /api/openrpc.json, and operator cert probes (AuxPoW parity, mempool corpus, restart-resume, founder checks). Settings can test a side-by-side Core connection and cache results for 90 seconds.",
+      "family": {
+        "title": "Family Mode: a QR for each member",
+        "body": "Add a family member on this node. While the wallet is unlocked, DogeGo shows a QR the DogecoinWallet.org app scans to turn that member on. You keep the member list here.",
         "tags": [
-          "OpenRPC",
-          "Core compare",
-          "Operator certs"
+          "Activation QR",
+          "DogecoinWallet.org",
+          "Member list"
+        ]
+      },
+      "checks": {
+        "title": "Write a Check: a time-locked address",
+        "body": "Name the recipient, the amount, and the unlock date. Creating the check does not move coins. Fund it from Send when you are ready. An optional expiry lets this wallet reclaim it.",
+        "tags": [
+          "Time lock",
+          "Fund from Send",
+          "Optional expiry"
+        ]
+      },
+      "multisig": {
+        "title": "Multisig: an n-of-m address",
+        "body": "Paste compressed public keys, or add a key from this wallet while it is unlocked. DogeGo builds the address and watches it. Send to that address from the Send page.",
+        "tags": [
+          "n-of-m",
+          "Add my key",
+          "Watch address"
+        ]
+      },
+      "reports": {
+        "title": "Reports: received, sent, and net",
+        "body": "Pick a date range over this wallet's history. Totals update for received, sent, and net. Download CSV or JSON, or open a printable view.",
+        "tags": [
+          "Date range",
+          "CSV and JSON",
+          "Printable view"
+        ]
+      },
+      "docs": {
+        "title": "Docs tab: the full guide inside the node",
+        "body": "The same documentation rail as dogego.org, embedded in the dashboard: quickstart, operator runbook, RPC reference, extensions, and DIPs, searchable and rendered in-tab. Core capability flags, parity counts, and operator cert probes live in the Features section.",
+        "tags": [
+          "Embedded docs",
+          "Guide rail",
+          "Core parity"
         ]
       }
     }
@@ -184,32 +267,32 @@
     "title": "Run from the terminal",
     "lead": "DogeGo is a single Go binary. Download from GitHub Releases or build from source, then start the node. The dashboard and JSON-RPC come up automatically.",
     "step1Title": "Download or build",
-    "step1Body": "<code>cd DogeGo && go build -o dogego ./cmd/dogego</code>",
+    "step1Body": "<code>cd core && go build -o dogego ./cmd/dogego</code>",
     "step2Title": "Start the node",
     "step2Body": "<code>./dogego</code> or <code>./dogego node -network mainnet</code>",
     "step3Title": "Open the dashboard",
     "step3Body": "Browser at <code>localhost:2013</code>. First run opens the setup wizard.",
-    "note": "P2P user-agent announces <code>/DogeGo:0.1.0-beta/</code> on the network. Not Shibetoshi, not Core.",
+    "note": "P2P user-agent announces <code>/DogeGo:0.1.1-beta/</code> on the network. Not Shibetoshi, and not Dogecoin Core.",
     "windowTitle": "dogego node",
     "running": "Running",
     "logAria": "Node startup log",
     "lines": [
-      "DogeGo 0.1.0-beta (1.14.9) · Much Faster Full Dogecoin Node",
-      "$ cd DogeGo && ./dogego",
+      "DogeGo 0.1.1-beta (1.14.9) · Much Faster Full Dogecoin Node",
+      "$ cd core && ./dogego",
       "Web UI  http://localhost:2013/  ·  setup wizard on first run",
-      "JSON-RPC  http://127.0.0.1:22557/  (cookie auth when enabled)",
+      "JSON-RPC  http://127.0.0.1:22555/  (cookie auth when enabled)",
       "P2P both · max 12 outbound · DGR relay auto-configured",
       "Storage: bundled blk*.dat + zstd · compact tx index",
-      "Update check: github.com/qlpqlp/dogego/releases (daily)",
+      "Update check: github.com/dogego-org/dogego",
       "Wallet enabled · BIP44 HD · dashboard PIN optional",
       "IBD 68.4% · headers 5,412,884 · bodies catching up …",
       "Sync dock: connected 3,701,204 · stored 3,842,880 · assist pool 4",
-      "Embedded Docs tab · Features cert matrix · Console JSON-RPC presets"
+      "Embedded Docs tab · operator cert matrix in Docs · Console JSON-RPC presets"
     ]
   },
   "features": {
-    "title": "Built beyond Dogecoin Core",
-    "lead": "DogeGo ships operator tooling, indexing, and modern network modes that Core never bundled, in one Go binary with a browser dashboard.",
+    "title": "DogeGo Core and Dogecoin Core",
+    "lead": "Both follow the same mainnet rules. DogeGo Core adds operator tooling, indexing, and modern network modes the original code never bundled, in one Go binary with a browser dashboard.",
     "items": {
       "pq": {
         "title": "Post-Quantum commitments",
@@ -229,7 +312,7 @@
       },
       "testnet": {
         "title": "Reboot testnet",
-        "body": "Fresh testnet with addresses starting with <strong>T</strong> (for test). Real scrypt PoW like Core (RelaxedPoW off). Digishield min-difficulty helps solo mining when hashrate is low. Port <code>44556</code>."
+        "body": "Fresh testnet with addresses starting with <strong>T</strong> (for test). Real scrypt PoW like Core (RelaxedPoW off). Digishield min-difficulty helps solo mining when hashrate is low. Port <code>44556</code>. Peers are found through the built-in DNS seeds <code>tseed.dogego.org</code> and <code>tseed.thedogego.org</code>."
       },
       "search": {
         "title": "Search everything",
@@ -237,19 +320,39 @@
       },
       "dashboard": {
         "title": "Web dashboard",
-        "body": "Loopback UI at <code>:2013</code>: KPI cards, auto-update banner, sync dock, mempool, analytics, embedded Docs, Features cert matrix, and the five-step setup wizard. No Qt install required."
+        "body": "Loopback UI at <code>:2013</code>: Overview Chain tip = stored blocks, Sync progress chart (Headers / Blocks / Wallet), integer hashrate with exact H/s tooltip, collapsible sidebar groups, sync dock, mempool, analytics, embedded Docs, operator cert matrix in Docs, and the five-step setup wizard. No Qt install required."
       },
       "rpc": {
         "title": "180+ JSON-RPC methods",
-        "body": "Core-compatible HTTP JSON-RPC with cookie auth, ZMQ notifications, OpenRPC at <code>/api/openrpc.json</code>, and live capability flags in the Features tab."
+        "body": "Core-compatible HTTP JSON-RPC with cookie auth, ZMQ notifications, OpenRPC at <code>/api/openrpc.json</code>, and live capability flags in the Docs tab (Features section)."
       },
       "wallet": {
         "title": "Built-in HD wallet",
-        "body": "Send, receive, and history with BIP44 HD wallet, PIN unlock, optional WebAuthn biometrics, coin control, fee hints, PSBT with BIP32 deriv paths, optional HWI external signer, and Core wallet.dat migration (probe + native BDB import, encrypted via passphrase)."
+        "body": "BIP44 send, receive, and history. Unlock with a PIN or WebAuthn, pick coins and a Slow, Normal, Fast, or Custom fee, sign with a hardware wallet, or import a Core wallet.dat."
+      },
+      "freshAddress": {
+        "title": "New address after each payment",
+        "body": "A payment to the current Receive address switches the QR to the next derived key. The next coins sit on an address whose public key is not yet on the chain, which narrows what a future quantum computer could attack."
+      },
+      "family": {
+        "title": "Family Mode",
+        "body": "Create a family member on this node and show a QR code the DogecoinWallet.org app scans to turn that member on. You keep the member list in DogeGo."
+      },
+      "check": {
+        "title": "Write a Check",
+        "body": "Make a time-locked Dogecoin address, then fund it from Send when you are ready. The recipient can cash it after the unlock time. An optional expiry lets you reclaim it."
+      },
+      "multisig": {
+        "title": "Multisig",
+        "body": "Build an n-of-m Dogecoin address from public keys. This wallet watches it, and you can add your own key while the wallet is unlocked."
+      },
+      "reports": {
+        "title": "Reports",
+        "body": "Total received, sent, and net over the dates you pick. Download CSV or JSON, or open a printable view."
       },
       "autoupdate": {
         "title": "Built-in auto-update",
-        "body": "The node checks GitHub Releases on <code>qlpqlp/dogego</code>, <code>dogeorg/dogego</code>, and <code>dogecoinfoundation/dogego</code> (newest semver wins) daily. Overview, Settings, and system tray offer SHA256-verified download and install restart."
+        "body": "Open source: GitHub Releases on <code>dogego-org/dogego</code> only, no license. Banner, Settings, tray, and an OS notification when a newer release exists. You click Download / Install. Windows Setup installs run the new Setup; portable installs replace the binary. Step-by-step: <a href=\"guide/?doc=docs/UPGRADES.md\">UPGRADES.md</a>."
       },
       "backup": {
         "title": "Wallet backup reminders",
@@ -261,23 +364,23 @@
       },
       "dual": {
         "title": "Dual mainnet + testnet",
-        "body": "Run both networks from one data folder with the <strong>Mainnet + testnet</strong> wizard profile. Separate <code>mainnet/</code> and <code>testnet/</code> chain dirs, dual dashboards (<code>:2013</code> / <code>:2014</code>), solo mining on testnet only."
+        "body": "Run both networks from one data folder with the <strong>Mainnet + testnet</strong> wizard profile. Separate <code>mainnet/</code> and <code>testnet/</code> chain dirs, dual dashboards (<code>:2013</code> / <code>:2014</code>). Solo mining defaults on for testnet; mainnet mining is opt-in."
       },
       "bip152": {
         "title": "BIP152 compact blocks",
         "body": "sendcmpct HB negotiation with up to three peers, cmpctblock announce/reconstruct, and getblocktxn fallback. Live probe at <code>GET /api/core-bip152-probe</code>."
       },
       "mining": {
-        "title": "Miner ready (Core parity)",
-        "body": "<code>getblocktemplate</code> with Digishield <code>NextBlockBits</code> + BIP22 longpoll, <code>createauxblock</code>/<code>submitauxblock</code> for merge-mining, and reboot-testnet solo mining with mempool txs. Certified live via <code>GET /api/core-mining-probe</code> and <code>dogego cert mining</code>."
+        "title": "Mine on any computer",
+        "body": "Enable <code>mine</code> and DogeGo hashes scrypt on this PC (CPU, or GPU on Windows). No extra miner. Testnet finds blocks; mainnet solo uses AuxPoW."
       },
       "mempoolPolicy": {
         "title": "Mempool relay policy",
-        "body": "Wizard and Settings expose Core-shaped flags: <code>maxmempool</code>, <code>minrelaytxfee</code>, <code>incrementalrelayfee</code>, package limits, Full RBF, datacarrier, and bare multisig - plus a 58-template offline admission corpus, PaysForRBF descendant fees, and submitpackage CPFP."
+        "body": "Wizard and Settings expose Core-shaped flags: <code>maxmempool</code>, <code>minrelaytxfee</code>, <code>incrementalrelayfee</code>, <code>harddustlimit</code>, <code>dustlimit</code>, <code>discardthreshold</code>, package limits, Full RBF, datacarrier, and bare multisig - plus a 58-template offline admission corpus, PaysForRBF descendant fees, and submitpackage CPFP."
       },
       "ibd": {
         "title": "Parallel block download",
-        "body": "Faster, more stable multi-peer IBD: adaptive per-peer in-flight (16 to 256), hole-first getdata, auto UTXO dbcache, and Core-style IBD focus. Low disk space (1 GiB or less free) pauses body download with an Overview banner and optional tray notification; download resumes automatically once more than 1 GiB is free."
+        "body": "Faster, more stable multi-peer IBD: adaptive per-peer in-flight (16 to 256), hole-first getdata, auto UTXO dbcache, and Core-style IBD focus. Connect lag above 512 defers txindex/fee writes and wallet catch-up so UTXO connect stays ahead. Low disk space (1 GiB or less free) pauses body download with an Overview banner and optional tray notification; download resumes automatically once more than 1 GiB is free."
       },
       "tray": {
         "title": "System tray & notifications",
@@ -289,14 +392,14 @@
       },
       "segwit": {
         "title": "SegWit ready",
-        "body": "BIP141 interpreter, witness serialization, and weight/vsize helpers ship today, Core-aligned with Dogecoin Core. CLTV is already active. Softfork follows Core's schedule; see <a href=\"https://github.com/qlpqlp/dogego/blob/main/DogeGo/docs/SEGWIT_STATUS.md\">SEGWIT_STATUS.md</a> for upgrade effects on nodes and miners."
+        "body": "BIP141 interpreter, witness serialization, and weight/vsize helpers ship today, Core-aligned with Dogecoin Core. CLTV is already active. Softfork follows Core's schedule; see <a href=\"https://github.com/dogego-org/dogego/blob/main/core/docs/SEGWIT_STATUS.md\">SEGWIT_STATUS.md</a> for upgrade effects on nodes and miners."
       }
     }
   },
   "extensions": {
     "title": "Official extensions",
     "lead": "Optional catalog packages you install beside the node. They do not fork mainnet consensus. Install from <strong>Settings → Extensions</strong> or the GitHub catalog, then enable.",
-    "footnote": "Author your own packages too. Docs: <a href=\"guide/?path=docs%2FEXTENSIONS.md\">EXTENSIONS.md</a> · <a href=\"https://github.com/qlpqlp/dogego/tree/main/DogeGo/extensions/catalog\">catalog on GitHub</a>.",
+    "footnote": "Author your own packages too. Docs: <a href=\"guide/?path=docs%2FEXTENSIONS.md\">EXTENSIONS.md</a> · <a href=\"https://github.com/dogego-org/dogego/tree/main/core/extensions/catalog\">catalog on GitHub</a>.",
     "items": {
       "zkl2": {
         "id": "dogego.zkl2",
@@ -327,12 +430,12 @@
   },
   "fullnode": {
     "title": "Full Dogecoin node - what DogeGo runs today",
-    "lead": "Headers-first IBD with parallel body download, auto dbcache, IBD optimize (default on), Go-native storage, Core-compatible JSON-RPC, and operator tooling in one binary. Mainnet consensus follows Dogecoin Core (no protocol forks).",
+    "lead": "Headers-first IBD with parallel body download, auto dbcache, IBD optimize (default on), Go-native storage, JSON-RPC shaped like Dogecoin Core, and operator tooling in one binary. Mainnet consensus follows Dogecoin Core (no protocol forks). DogeGo Core is separate code.",
     "liveHeading": "Live in the app & wizard",
     "live": {
       "sync": {
         "title": "Chain sync & IBD",
-        "body": "Headers-first sync with parallel body download, adaptive peer budgets (16 to 256 in flight), auto <code>dbcache</code>, IBD optimize (default on), low-disk pause with dashboard Continue, journal recovery, and a sync dock with recent download rate and assist pool metrics."
+        "body": "Headers-first sync with parallel body download, adaptive peer budgets (16 to 256 in flight), auto <code>dbcache</code>, IBD optimize (default on), connect-lag deferrals for txindex and wallet scan, low-disk pause with dashboard Continue, journal recovery, Overview Sync progress (Headers / Blocks / Wallet), and a sync dock with recent download rate and assist pool metrics."
       },
       "consensus": {
         "title": "Validation & mempool",
@@ -348,11 +451,11 @@
       },
       "wallet": {
         "title": "Wallet & migration",
-        "body": "BIP44 HD per network, wizard backup + optional <code>encryptwallet</code>, fill-to-target <code>keypoolrefill</code>, PSBT/HWI, Core <code>wallet.dat</code> import + pool replay, coin control, Tx Flight, and <code>wallet.db</code> scan index for fast history (auto-rescan when the index lags)."
+        "body": "BIP44 HD per network, wizard backup + optional <code>encryptwallet</code> with optional TOTP 2FA (unlock and large sends), fill-to-target <code>keypoolrefill</code>, PSBT/HWI, Core <code>wallet.dat</code> import + pool replay, coin control, Tx Flight, and <code>wallet.db</code> scan index with background catch-up (yields while connect lag is high; Overview Wallet bar tracks <code>wallet_index_height</code>). Wallet menu also has Write a Check, Family Mode, accounting reports, and multisig."
       },
       "ops": {
         "title": "Operator UX",
-        "body": "Five-step wizard with five profiles, preflight (firewall, ports, CGNAT, founder), OS autostart, GitHub auto-update, 17 live cert web probes (mining GBT/aux + PQ), embedded Docs, analytics Pebble sidecar, <code>dogego cert offline</code> / bip152-soak / operator gates."
+        "body": "Five-step wizard with five profiles, preflight (firewall, ports, CGNAT, founder), OS autostart, GitHub auto-update, collapsible sidebar groups (default closed), 17 live cert web probes (mining GBT/aux + PQ), embedded Docs, analytics Pebble sidecar, <code>dogego cert offline</code> / bip152-soak / operator gates."
       },
       "extensions": {
         "title": "Modular extensions",
@@ -362,18 +465,18 @@
   },
   "roadmap": {
     "title": "Roadmap",
-    "lead": "Dogecoin Core-compatible Go full node. <strong>Mainnet consensus follows Core</strong> (no protocol forks). Sync, wallet migration, mining, RPC, and operator tooling ship today. Full checklist: <code>DogeGo/ROADMAP.md</code>.",
+    "lead": "DogeGo Core is a Go full node. <strong>Mainnet consensus follows Dogecoin Core</strong> (no protocol forks). The two codebases stay separate. Sync, wallet migration, mining, RPC, and operator tooling ship today. Full checklist: <code>core/ROADMAP.md</code>.",
     "doneTitle": "Major milestones",
     "done": {
       "p2p": "CGNAT / classic / both, DGR relay phases 1-4, UPnP, multi-peer IBD, BIP152 v1 HB + offline soak cert, addrman buckets + slot indices + eclipse-pressure eviction",
-      "ibd": "Headers-first body IBD, adaptive peer budgets, IBD optimize + auto dbcache, low-disk pause, UTXO snapshot replay/quarantine, connect catch-up, stall recovery",
+      "ibd": "Headers-first body IBD, adaptive peer budgets, IBD optimize + auto dbcache, low-disk pause, UTXO snapshot replay/quarantine, connect catch-up with lag deferrals for txindex/wallet, stall recovery",
       "consensus": "Scrypt PoW, AuxPoW CAuxPow check, Milestone A differentials, 1059/1059 legacy script corpus, mainnet field evidence",
       "store": "Header segments, bundled+zstd raw blocks, UTXO cache crash quarantine/tmp purge, crash/corruption recovery suite",
       "mempool": "58-template offline corpus, BIP125 RBF (PaysForRBF descendant conflict fees), submitpackage CPFP package feerate, package DAG property tests, live testmempoolaccept, 24/24 stateful reboottestnet map (offline)",
-      "rpc": "180+ JSON-RPC, OpenRPC, ZMQ, 17 live Features cert gates (mining GBT/aux + PQ), <code>dogego cert</code> offline / operator / pq / wallet-import / bip152-soak",
-      "wallet": "BIP44 HD wallet, fill-to-target keypoolrefill, Core wallet.dat pool replay, encrypt/unlock, coin control, HWI signer_cmd + mocksigner e2e, OS autostart",
-      "mining": "generatetoaddress, createauxblock/submitauxblock, getblocktemplate NextBlockBits + BIP22 longpoll, reboot-testnet solo miner with mempool txs; <code>GET /api/core-mining-probe</code> + <code>dogego cert mining</code>",
-      "ui": "Wizard, BlockStep, Features matrix, GitHub auto-update, tray, low-disk banner, local HTTPS, sync dock",
+      "rpc": "180+ JSON-RPC, OpenRPC, ZMQ, 17 live operator cert gates (mining GBT/aux + PQ), <code>dogego cert</code> offline / operator / pq / wallet-import / bip152-soak",
+      "wallet": "BIP44 HD wallet, fill-to-target keypoolrefill, Core wallet.dat pool replay, encrypt/unlock with optional TOTP 2FA, coin control, background wallet.db catch-up (yields on connect lag), HWI signer_cmd + mocksigner e2e, OS autostart, Write a Check, Family Mode, accounting reports, and multisig",
+      "mining": "Built-in solo miner on any PC (CPU, optional Windows OpenCL GPU), no extra binary; reboot-testnet finds blocks; mainnet AuxPoW solo; <code>getblocktemplate</code> Digishield bits + BIP22; <code>GET /api/core-mining-probe</code>",
+      "ui": "Wizard, BlockStep, Features matrix, GitHub auto-update, tray, low-disk banner, local HTTPS, sync dock, Overview Sync progress (Headers/Blocks/Wallet), collapsible nav groups, Settings switches to show or hide menus",
       "pq": "PQ OP_RETURN + carrier (RPC/web send; needs more soak testing)",
       "extensions": "Modular extensions catalog (wasm/subprocess) plus official ZK L2, Doginals, RadioDoge, DogeOS, and BBPoW packages",
       "segwit": "SegWit ready: BIP141 machinery Core-aligned (CLTV active)"
@@ -381,11 +484,11 @@
   },
   "care": {
     "title": "Operator experience built in",
-    "lead": "DogeGo is more than sync and RPC - the loopback dashboard includes everyday tooling Core never shipped in one place.",
+    "lead": "DogeGo Core is more than sync and RPC. The loopback dashboard includes everyday tooling that Dogecoin Core never shipped in one place.",
     "items": {
       "releases": {
         "title": "Release notifications",
-        "body": "Daily update check against GitHub Releases on <code>qlpqlp/dogego</code>, <code>dogeorg/dogego</code>, and <code>dogecoinfoundation/dogego</code> (newest semver wins). CLI, tray, and web UI offer SHA256-verified download and install restart."
+        "body": "Daily update check uses GitHub Releases on <code>dogego-org/dogego</code>. CLI, tray, and web UI offer SHA256-verified download and install restart."
       },
       "backup": {
         "title": "Backup nudges every 30 days",
@@ -397,7 +500,7 @@
       },
       "autostart": {
         "title": "OS login autostart",
-        "body": "Register at sign-in on Windows (Task Scheduler), Linux (systemd user), or macOS (LaunchAgent). Wizard and Features tab run the same probes as <code>dogego cert autostart</code>."
+        "body": "Register at sign-in on Windows (Task Scheduler), Linux (systemd user), or macOS (LaunchAgent). Wizard and the Docs tab Features section run the same probes as <code>dogego cert autostart</code>."
       },
       "txflight": {
         "title": "Tx Flight send bar",
@@ -413,15 +516,15 @@
       },
       "docs": {
         "title": "Embedded Docs tab",
-        "body": "Operator runbooks, integration guides, and repo markdown rendered in-browser via <code>GET /api/docs</code> - no GitHub tab required while you tune the node."
+        "body": "Operator runbooks, integration guides, and repo markdown via <code>GET /api/docs</code>. For deep P2P/IBD traces enable Core-style <code>debug.log</code> (<code>-debug=all -debuglevel=trace</code>); see OPERATOR.md and <code>GET /api/debuglog</code>."
       },
       "cert": {
         "title": "Live cert matrix",
-        "body": "Features tab exposes Core parity counts, OpenRPC at <code>/api/openrpc.json</code>, and seventeen live operator web gates (compare, mempool, mining GBT/aux, autostart, founder, BIP152, IBD convergence snapshot, runner readiness, end-to-end, and more)."
+        "body": "The Docs tab Features section exposes Core parity counts, OpenRPC at <code>/api/openrpc.json</code>, and seventeen live operator web gates (compare, mempool, mining GBT/aux, autostart, founder, BIP152, IBD convergence snapshot, runner readiness, end-to-end, and more)."
       },
       "syncdock": {
         "title": "Fixed sync dock",
-        "body": "Core-style footer during IBD: connected vs stored bodies, assist pool, recent download rate, connect lag, ETA, and expandable live logs - always visible while you browse tabs."
+        "body": "Core-style footer during IBD: connected vs stored bodies, assist pool, recent download rate, connect lag, ETA, and expandable live logs - always visible while you browse tabs. Overview Sync progress chart adds Headers / Blocks / Wallet beside the dock metrics."
       },
       "disk": {
         "title": "Low disk space guard",
@@ -450,8 +553,8 @@
     "labelTip": "Tip",
     "listSearch": "Search by height, hash, txid, or address from Overview or Explorer",
     "listTimeline": "BlockStep timeline: scrub from genesis to tip, drill into any block",
-    "listIndex": "Flat <code>indexes/tx/</code> index, not Core's chainstate layout",
-    "listPq": "PQ explorer panel: inspect post-quantum commitment scripts"
+    "listIndex": "Shared Pebble <code>indexes/db</code>, not Core's chainstate layout",
+    "listPq": "PQ explorer panel: inspect post-quantum commitment scripts (BIP Phase-1 carrier verify)"
   },
   "wizard": {
     "title": "Five-step setup wizard",
@@ -537,10 +640,10 @@
   },
   "compare": {
     "title": "Why operators choose DogeGo",
-    "lead": "DogeGo is beta. Run it, break things, report what needs tuning. It ships capabilities Core does not (web dashboard, CGNAT relay, analytics, extensions).",
+    "lead": "The columns are two codebases. DogeGo is beta: run it, break things, and report what needs tuning.",
     "headers": {
       "cap": "Capability",
-      "doge": "DogeGo",
+      "doge": "DogeGo Core",
       "core": "Dogecoin Core"
     },
     "rows": {
@@ -553,6 +656,21 @@
         "cap": "Setup wizard",
         "doge": "5-step · profiles · preflight · wallet backup",
         "core": "Manual config"
+      },
+      "soloMining": {
+        "cap": "Mine on any computer",
+        "doge": "Built-in CPU or GPU, no extra miner",
+        "core": "External miner / pool"
+      },
+      "multiPeerIbd": {
+        "cap": "Multi-peer block download",
+        "doge": "Parallel IBD, auto dbcache, pause on low disk",
+        "core": "Default Core IBD"
+      },
+      "inAppDocs": {
+        "cap": "Operator docs in the app",
+        "doge": "Docs tab + dogego.org/guide",
+        "core": "Separate websites"
       },
       "blockstepExplorer": {
         "cap": "BlockStep explorer",
@@ -573,6 +691,21 @@
         "cap": "CGNAT / Starlink relay",
         "doge": "Outbound multi-peer modes",
         "core": "Needs inbound ports"
+      },
+      "dgrQuic": {
+        "cap": "DGR QUIC relay",
+        "doge": "Client / operator roles · TLS pin · metrics",
+        "core": "Not available"
+      },
+      "dualNetwork": {
+        "cap": "Dual network instance",
+        "doge": "Mainnet + reboot testnet from one wizard",
+        "core": "Separate datadirs manually"
+      },
+      "extensions": {
+        "cap": "Extensions",
+        "doge": "Catalog (Doginals, ZK L2, RadioDoge, DogeOS, BBPoW)",
+        "core": "Not available"
       },
       "spvMode": {
         "cap": "SPV mode",
@@ -604,6 +737,11 @@
         "doge": "Login autostart + cert probes",
         "core": "Manual service setup"
       },
+      "trayAutoUpdate": {
+        "cap": "System tray + auto-update install",
+        "doge": "SHA256 verify · native notifications",
+        "core": "Manual download"
+      },
       "dashboardI18n": {
         "cap": "Dashboard i18n",
         "doge": "6 languages in wizard + UI",
@@ -628,6 +766,7 @@
   },
   "networks": {
     "title": "Networks & ports",
+    "intro": "Set network to mainnet or testnet in dogecoinconf.json (or the setup wizard). JSON-RPC and inbound P2P match Dogecoin Core: mainnet 22555 / 22556, reboot testnet 44555 / 44556. Use 22557 only if Dogecoin Core already listens on 22555.",
     "headers": {
       "service": "Service",
       "mainnet": "Mainnet",
@@ -641,13 +780,17 @@
       },
       "jsonRpc": {
         "service": "JSON-RPC",
-        "mainnet": "127.0.0.1:22557",
-        "rebootTestnet": "127.0.0.1:18556"
+        "mainnet": "127.0.0.1:22555",
+        "rebootTestnet": "127.0.0.1:44555"
       },
       "p2p": {
         "service": "P2P",
         "mainnet": ":22556",
         "rebootTestnet": ":44556"
+      },
+      "dnsSeed": {
+        "service": "DNS seed",
+        "rebootTestnet": "<a href=\"https://tseed.dogego.org\" rel=\"noopener\"><code>tseed.dogego.org</code></a> and <a href=\"https://tseed.thedogego.org\" rel=\"noopener\"><code>tseed.thedogego.org</code></a> (built in, queried first)"
       },
       "configFile": {
         "service": "Config file",
@@ -661,11 +804,11 @@
   },
   "download": {
     "title": "Download DogeGo",
-    "lead": "Pre-built binaries are published on GitHub Releases when tagged (including pre-releases). This page checks the same repos as the running node.",
+    "lead": "Installers and binaries are published on GitHub Releases at dogego-org/dogego when a version tag is pushed: Windows Setup + exe (amd64/arm64), macOS .dmg (Apple Silicon/Intel), Linux AppImage/.deb/.rpm + binaries (amd64/arm64).",
     "checkingTitle": "Checking GitHub Releases…",
-    "checkingBody": "Querying qlpqlp/dogego, dogeorg/dogego, and dogecoinfoundation/dogego for the newest release or pre-release tag.",
+    "checkingBody": "Checking GitHub Releases on dogego-org/dogego…",
     "soonTitle": "Pre-built binaries - available soon",
-    "soonBody": "No GitHub Release has been published yet on the configured repos. Build from source below, or watch <a href=\"https://github.com/qlpqlp/dogego\" rel=\"noopener noreferrer\" target=\"_blank\">github.com/qlpqlp/dogego</a> for the first tagged release.",
+    "soonBody": "No GitHub Release has been published yet on dogego-org/dogego. Build from source below, or watch <a href=\"https://github.com/dogego-org/dogego\" rel=\"noopener noreferrer\" target=\"_blank\">github.com/dogego-org/dogego</a> for the first tagged release.",
     "soonCta": "Build from source",
     "soonLink": "Available soon",
     "soonHeroNote": "No release published yet - build from source or check back soon.",
@@ -684,7 +827,11 @@
     "platforms": {
       "windows": {
         "name": "Windows",
-        "arch": "amd64"
+        "arch": "amd64 · arm64"
+      },
+      "macos": {
+        "name": "macOS",
+        "arch": "Apple Silicon · Intel"
       },
       "macosIntel": {
         "name": "macOS (Intel)",
@@ -696,8 +843,26 @@
       },
       "linux": {
         "name": "Linux",
-        "arch": "amd64"
+        "arch": "amd64 · arm64"
       }
+    },
+    "options": {
+      "setupX64": "Setup (x64)",
+      "setupArm64": "Setup (arm64)",
+      "exeAmd64": "Portable exe (amd64)",
+      "exeArm64": "Portable exe (arm64)",
+      "dmgArm64": "Disk image (Apple Silicon)",
+      "dmgAmd64": "Disk image (Intel)",
+      "binDarwinArm64": "Binary (darwin-arm64)",
+      "binDarwinAmd64": "Binary (darwin-amd64)",
+      "appimageAmd64": "AppImage (x86_64)",
+      "appimageArm64": "AppImage (aarch64)",
+      "debAmd64": "Debian package (amd64)",
+      "debArm64": "Debian package (arm64)",
+      "rpmAmd64": "RPM (x86_64)",
+      "rpmArm64": "RPM (aarch64)",
+      "binLinuxAmd64": "Binary (linux-amd64)",
+      "binLinuxArm64": "Binary (linux-arm64)"
     },
     "downloadLink": "Download",
     "sha256Label": "SHA256",
@@ -713,8 +878,8 @@
     "soonBodyPlain": "No GitHub Release published yet. Build from source below.",
     "buildTitle": "Build from source",
     "buildEditorTitle": "bash · dogego",
-    "buildCode": "git clone https://github.com/qlpqlp/dogego.git\ncd dogego/DogeGo\ngo build -o dogego ./cmd/dogego\n./dogego",
-    "buildNote": "Requires <a href=\"https://go.dev/dl/\" rel=\"noopener noreferrer\" target=\"_blank\">Go 1.22+</a>. App source lives in the <code>DogeGo/</code> directory; the website is in <code>docs/</code> at the repo root. On Windows use <code>dogego.exe</code>.",
+    "buildCode": "git clone https://github.com/dogego-org/dogego.git\ncd dogego/core\ngo build -o dogego ./cmd/dogego\n./dogego",
+    "buildNote": "Requires <a href=\"https://go.dev/dl/\" rel=\"noopener noreferrer\" target=\"_blank\">Go 1.22+</a>. App source lives in the <code>core/</code> directory; the website is in <code>docs/</code> at the repo root. On Windows use <code>dogego.exe</code>.",
     "copyCode": "Copy",
     "copiedCode": "Copied",
     "copyCodeAria": "Copy build commands",
@@ -722,7 +887,7 @@
   },
   "developers": {
     "title": "Built for developers",
-    "lead": "Core-compatible JSON-RPC, first-class extensions you can ship yourself, and the full operator docs online and in the app.",
+    "lead": "JSON-RPC shaped like Dogecoin Core, first-class extensions you can ship yourself, and the full operator docs online and in the app.",
     "openrpc": {
       "title": "OpenRPC & cookbooks",
       "body": "Live capability manifest at <code>/api/capabilities</code>, OpenRPC at <code>/api/openrpc.json</code>."
@@ -746,12 +911,12 @@
   },
   "disclaimer": {
     "title": "Beta: try it",
-    "body": "DogeGo is a pure-Go Dogecoin full node with Core-compatible consensus, RPC, wallet migration, and mining. It is <strong>beta</strong>: please run it on testnet or mainnet, try the workflows you care about, and tell us what needs tuning. Storage uses DogeGo’s native layout (not Core LevelDB); optional long-haul self-cert is in the dashboard Features tab (<code>dogego cert live-soak</code>)."
+    "body": "DogeGo Core is pure-Go code, with consensus, RPC, wallet migration, and mining shaped like Dogecoin Core. It is <strong>beta</strong>: please run it on testnet or mainnet, try the workflows you care about, and tell us what needs tuning. Storage uses DogeGo Core's own layout. Dogecoin Core keeps LevelDB. Optional long-haul self-cert is in the dashboard Docs tab, Features section (<code>dogego cert live-soak</code>)."
   },
   "footer": {
     "tagline": "Much faster full Dogecoin node, written in Go and operated from your browser.",
     "uaLabel": "P2P user-agent",
-    "uaNote": "Announces as DogeGo on the wire. Not Shibetoshi, not Core. Optional comment: <code>/DogeGo:0.1.0-beta(your-note)/</code>",
+    "uaNote": "Announces as DogeGo on the wire. Not Shibetoshi, and not Dogecoin Core. Optional comment: <code>/DogeGo:0.1.1-beta(your-note)/</code>",
     "productHeading": "Product",
     "productFullnode": "Full node",
     "productRoadmap": "Roadmap",
@@ -759,16 +924,17 @@
     "productCare": "Operator care",
     "productBlockstep": "BlockStep",
     "productWizard": "Setup wizard",
-    "productVsCore": "vs Core",
+    "productVsCore": "DogeGo Core vs Dogecoin Core",
     "productDownload": "Download",
     "devHeading": "Developers",
     "devRpc": "JSON-RPC",
     "devGithub": "GitHub",
     "devReleases": "Releases",
     "devNetworks": "Ports & networks",
-    "copyright": "DogeGo v0.1.0-beta · Dogecoin Node · dogego.org",
-    "disclaimer": "Mainnet consensus follows Core (no protocol forks). Native Go storage; optional self-cert via Features / dogego cert live-soak.",
-    "devDocs": "Documentation"
+    "copyright": "DogeGo v0.1.1-beta · Dogecoin Node · dogego.org",
+    "disclaimer": "Mainnet rules follow Dogecoin Core (no protocol forks). DogeGo Core is separate code with native Go storage. Optional self-cert via the Docs tab (Features section) / dogego cert live-soak.",
+    "devDocs": "Documentation",
+    "devCredits": "Credits"
   },
   "guide": {
     "title": "DogeGo documentation",

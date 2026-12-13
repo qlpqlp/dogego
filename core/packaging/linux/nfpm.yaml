@@ -1,0 +1,61 @@
+# Copyright (c) 2026 Paulo Vidal (https://x.com/inevitable360, https://github.com/qlpqlp)
+# SPDX-License-Identifier: MIT
+#
+# nFPM (https://nfpm.goreleaser.com, MIT) config for the .deb and .rpm packages.
+# packaging/package.sh renders the @...@ values into dist/work and runs nfpm from the DogeGo directory.
+name: dogego
+arch: @NFPM_ARCH@
+platform: linux
+version: @VERSION@
+version_schema: semver
+release: 1
+section: net
+priority: optional
+maintainer: "@MAINTAINER@"
+vendor: Paulo Vidal
+homepage: https://dogego.org
+license: MIT
+description: |
+  DogeGo full Dogecoin node.
+  Fast full node (optional SPV) with built-in wallet, local web dashboard and
+  JSON-RPC compatible with Dogecoin Core. Run "dogego" and open the dashboard
+  to finish setup.
+
+contents:
+  - src: @BINARY@
+    dst: /usr/bin/dogego
+    file_info:
+      mode: 0755
+  - src: ./packaging/linux/dogego.desktop
+    dst: /usr/share/applications/dogego.desktop
+    file_info:
+      mode: 0644
+  - src: @ART_DIR@/icons/dogego-512.png
+    dst: /usr/share/icons/hicolor/512x512/apps/dogego.png
+    file_info: {mode: 0644}
+  - src: @ART_DIR@/icons/dogego-256.png
+    dst: /usr/share/icons/hicolor/256x256/apps/dogego.png
+    file_info: {mode: 0644}
+  - src: @ART_DIR@/icons/dogego-128.png
+    dst: /usr/share/icons/hicolor/128x128/apps/dogego.png
+    file_info: {mode: 0644}
+  - src: @ART_DIR@/icons/dogego-64.png
+    dst: /usr/share/icons/hicolor/64x64/apps/dogego.png
+    file_info: {mode: 0644}
+  - src: @ART_DIR@/icons/dogego-48.png
+    dst: /usr/share/icons/hicolor/48x48/apps/dogego.png
+    file_info: {mode: 0644}
+  - src: @ART_DIR@/icons/dogego-32.png
+    dst: /usr/share/icons/hicolor/32x32/apps/dogego.png
+    file_info: {mode: 0644}
+  - src: @ART_DIR@/icons/dogego-16.png
+    dst: /usr/share/icons/hicolor/16x16/apps/dogego.png
+    file_info: {mode: 0644}
+  - src: ./LICENSE
+    dst: /usr/share/doc/dogego/copyright
+    file_info:
+      mode: 0644
+
+scripts:
+  postinstall: ./packaging/linux/postinstall.sh
+  postremove: ./packaging/linux/postremove.sh

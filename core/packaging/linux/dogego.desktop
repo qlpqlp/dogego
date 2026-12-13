@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=DogeGo
+GenericName=Dogecoin Node
+Comment=Full Dogecoin node with wallet and web dashboard
+Exec=dogego
+Icon=dogego
+Terminal=false
+Categories=Network;Finance;
+Keywords=dogecoin;doge;node;wallet;crypto;
+StartupNotify=false

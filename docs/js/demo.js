@@ -3,13 +3,17 @@
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var tabs = ["overview", "blockstep", "mempool", "features"];
+  var tabs = ["overview", "family", "checks", "multisig", "reports", "blockstep", "mempool", "docs"];
   var WIZARD_STEP_KEYS = ["profile", "data", "network", "sync", "finish"];
   var EXPLAINER_ICONS = {
     overview: "insights",
+    family: "family_restroom",
+    checks: "receipt_long",
+    multisig: "group",
+    reports: "summarize",
     blockstep: "pets",
     mempool: "pending_actions",
-    features: "verified"
+    docs: "menu_book"
   };
   var CONSOLE_TYPES = ["info", "dim", "ok", "ok", "info", "ok", "info", "ok", "warn", "info", "dim"];
   var DEFAULT_MONTHS = ["Jan", "Mar", "Jun", "Sep", "Dec"];
@@ -24,6 +28,7 @@
   var peersInKpi = document.getElementById("demo-peers-in-kpi");
   var peersShort = document.getElementById("demo-peers-short");
   var txProcessedEl = document.getElementById("demo-tx-processed");
+  var txDayEl = document.getElementById("demo-tx-day");
   var consoleEl = document.getElementById("demo-console-log");
   var bsThumb = document.getElementById("demo-bs-thumb");
   var bsSynced = document.getElementById("demo-bs-synced");
@@ -44,6 +49,7 @@
   var bsPos = 68;
   var bsBlock = 3842016;
   var downloadRate = 1840;
+  var txDayVal = 41200;
 
   var tabIndex = 0;
   var explainerIndex = 0;
@@ -149,6 +155,13 @@
     navItems.forEach(function (item) {
       item.classList.toggle("demo-nav-active", item.getAttribute("data-demo-tab") === tab);
     });
+    var sidebar = document.querySelector(".demo-sidebar");
+    var activeNav = sidebar && sidebar.querySelector(".demo-nav-item.demo-nav-active");
+    if (sidebar && activeNav) {
+      var top = activeNav.offsetTop - (sidebar.clientHeight - activeNav.offsetHeight) / 2;
+      if (top < 0) top = 0;
+      sidebar.scrollTop = top;
+    }
     panels.forEach(function (panel) {
       panel.classList.toggle("demo-panel-active", panel.getAttribute("data-demo-panel") === tab);
     });
@@ -188,6 +201,12 @@
     }
     if (txProcessedEl) {
       txProcessedEl.textContent = t("demo.txProcessedM", { n: (connectedVal / 1e6).toFixed(1) });
+    }
+    if (txDayEl) {
+      txDayVal += Math.floor(Math.random() * 90) - 40;
+      if (txDayVal < 38000) txDayVal = 38000;
+      if (txDayVal > 46000) txDayVal = 46000;
+      txDayEl.textContent = (txDayVal / 1000).toFixed(1) + "K";
     }
     updateSyncDock(pctStr);
 
@@ -329,7 +348,7 @@
   function refreshLocaleContent() {
     explainers = loadExplainers();
     consoleLines = loadConsoleLines();
-    showExplainer(explainers[tabs[explainerIndex]] || explainers.overview);
+    showExplainer(explainers[explainerIndex] || explainers[tabs[explainerIndex]] || explainers.overview);
     updateWizardKicker();
     tickMetrics();
   }

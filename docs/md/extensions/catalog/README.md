@@ -21,6 +21,7 @@ This folder is the **remote catalog** (`catalog.json`) plus **reference packages
 | `dogego.bbpow` | **subprocess** (research, testnet) | [bbpow/](bbpow/) | Build zip locally (`build.ps1` / `build.sh`) then Install → Enable on **testnet only** |
 | `dogego.radiodoge` | **subprocess** (SoftAP / LoRa) | [radiodoge/](radiodoge/) | Build universal zip then Install → Enable; Heltec V3 SoftAP HTTP |
 | `dogego.dogeos` | **subprocess** (EVM / DogeOS) | [dogeos/](dogeos/) | Catalog / zip Install → Enable; Chikyū testnet by default |
+| `dogego.dogevm` | **subprocess** (DogecoinVM / Metalicus) | [dogevm/](dogevm/) | Catalog / zip Install → Enable; bridge + DIP-21 `dogecoinvm:` URIs |
 | `dogego.doginals` | **subprocess** | [doginals/](doginals/) | Catalog / zip Install → Enable |
 | `example.go` | **subprocess** | [example-go/](example-go/) | Catalog **Install** (source from GitHub + compile) or per-platform / universal zip see [BUILDING.md](BUILDING.md) |
 | `example.wasm` | **wasm** (portable) | [example-wasm/](example-wasm/) | Catalog **Install** (one zip for all OSes) |

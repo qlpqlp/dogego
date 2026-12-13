@@ -29,10 +29,10 @@ The Console does **not** need HTTP RPC enabled. It calls the same `rpc.Dispatch`
 - Method: `getblockchaininfo`
 - Params: `[]`
 
-**Add a LAN peer (reboot testnet P2P port 44556):**
+**Add a LAN peer** (use that peer's P2P port - default **22556** mainnet / **44556** reboot testnet, or their custom `"port"`):
 
 - Method: `addnode`
-- Params: `["192.168.1.50:44556", "add"]`
+- Params: `["192.168.1.50:22556", "add"]` (mainnet default) or `["192.168.1.50:44556", "add"]` (testnet default)
 
 Commands: `add` (persistent, saved to `dogecoinconf.json`), `onetry` (dial once), `remove`.
 
@@ -61,13 +61,20 @@ On the same **Console** tab:
 
 - **Method cookbook** - searchable list from `GET /api/rpc/cookbook` (every `SupportedMethods()` entry with curl + CLI examples). Click **Use in Console** to fill the form.
 - **HTML reference** - `GET /api/rpc/reference.html` (opens in a new tab).
-- **Features** tab - searchable RPC table with help text from `help.go`.
+- **Docs** tab, Features section - searchable RPC table with help text from `help.go`.
 
 ## HTTP JSON-RPC (curl)
 
-Default listen address is in `dogecoinconf.json` → `"rpc"` (reboot **testnet** often uses `127.0.0.1:44555`; mainnet-style default is `127.0.0.1:22555`).
+Default listen address is in `dogecoinconf.json` → `"rpc"`: **mainnet** `127.0.0.1:22555`, **reboot testnet** `127.0.0.1:44555` (same as Dogecoin Core).
 
 ```bash
+# Mainnet
+curl -sS --user RPCUSER:RPCPASS \
+  -H 'content-type: application/json' \
+  --data-binary '{"jsonrpc":"1.0","id":"1","method":"getblockchaininfo","params":[]}' \
+  http://127.0.0.1:22555/
+
+# Reboot testnet
 curl -sS --user RPCUSER:RPCPASS \
   -H 'content-type: application/json' \
   --data-binary '{"jsonrpc":"1.0","id":"1","method":"getblockchaininfo","params":[]}' \
@@ -118,19 +125,21 @@ Loopback only from the dashboard origin (same as Console).
 
 ## Common workflows
 
-### P2P / peers (testnet)
+### P2P / peers
+
+Use that peer's P2P port (default **22556** mainnet / **44556** reboot testnet, or their `"port"`). RPC is **22555** / **44555**.
 
 | Goal | Method | Params |
 |------|--------|--------|
 | Peer count | `getconnectioncount` | `[]` |
 | Peer details | `getpeerinfo` | `[]` |
 | Network summary | `getnetworkinfo` | `[]` |
-| Add persistent peer | `addnode` | `["HOST:44556", "add"]` |
-| One-shot dial | `addnode` | `["HOST:44556", "onetry"]` |
+| Add persistent peer | `addnode` | `["HOST:22556", "add"]` or `["HOST:44556", "add"]` (or custom port) |
+| One-shot dial | `addnode` | `["HOST:22556", "onetry"]` or `["HOST:44556", "onetry"]` |
 | List configured addnodes | `getaddednodeinfo` | `[true]` |
-| Disconnect | `disconnectnode` | `["HOST:44556"]` |
+| Disconnect | `disconnectnode` | `["HOST:22556"]` or `["HOST:44556"]` |
 
-Use **LAN IP** for two PCs on the same router (not the public IP). P2P port is **44556** on reboot testnet; RPC is **44555**.
+Use **LAN IP** for two PCs on the same router (not the public IP). Custom ports: [OPERATOR.md](OPERATOR.md) § Custom P2P and DGR ports.
 
 ### Sync / chain
 

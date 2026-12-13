@@ -1,0 +1,2239 @@
+{
+  "meta": {
+    "code": "zh",
+    "name": "Simplified Chinese",
+    "native": "中文"
+  },
+  "lang": {
+    "label": "语言",
+    "choose": "选择语言",
+    "aria": "选择界面语言"
+  },
+  "common": {
+    "browse": "浏览",
+    "browseTitle": "打开系统文件对话框",
+    "pickFolder": "选择文件夹",
+    "pickFile": "选择文件",
+    "back": "返回",
+    "next": "下一步",
+    "save": "保存配置",
+    "saveStart": "保存并启动节点",
+    "beta": "测试版",
+    "preRelease": "预发布软件",
+    "lockWallet": "锁定钱包",
+    "toggleSidebar": "切换侧边栏",
+    "pinSidebar": "固定侧边栏展开",
+    "collapseSidebar": "折叠为图标",
+    "refresh": "刷新",
+    "run": "运行",
+    "show": "显示 {name}",
+    "helpAlways": "点击时固定帮助文本（保持显示直到关闭）",
+    "on": "开",
+    "off": "关",
+    "yes": "是",
+    "no": "否",
+    "close": "关闭",
+    "dismiss": "关闭",
+    "cancel": "取消",
+    "unlock": "解锁"
+  },
+  "security": {
+    "pinVerifying": "正在验证 PIN…"
+  },
+  "dgr": {
+    "adminTitle": "DogeGo QUIC 中继（CGNAT）",
+    "adminHint": "适用于 Starlink 和运营商 NAT 的 UDP/QUIC 隧道。P2P 模式为 CGNAT、both 或 classic 时自动启用。",
+    "liveTitle": "实时状态（本次运行）",
+    "liveHint": "更改 DGR 设置后请重启节点。显示来自 GET /api/dgr 的运行中 QUIC 中继。",
+    "role": "角色",
+    "roleOff": "关",
+    "roleOn": "开",
+    "roleInbound": "入站 rdogego（QUIC 服务器）",
+    "roleOutbound": "出站客户端（CGNAT）",
+    "uptime": "运行时间",
+    "listenCfg": "监听（配置）",
+    "listenBound": "已绑定 UDP",
+    "advertise": "公网通告",
+    "relayPort": "中继端口",
+    "serviceBit": "服务位",
+    "usingRelay": "使用中继",
+    "activeRelay": "活动中继",
+    "clients": "客户端",
+    "discovery": "发现目标",
+    "dialOk": "拨号成功 / 失败",
+    "serverCert": "服务器证书 SHA-256",
+    "activeRelayCert": "活动中继证书",
+    "tlsPin": "TLS 固定 OK / 失败",
+    "rateLimited": "已限速",
+    "copyPin": "复制",
+    "useServerCertPin": "使用实时服务器证书固定",
+    "starting": "DGR 子系统启动中…",
+    "warnNoRelay": "出站中继未注册 - 添加中继种子或等待带有 NODE_DOGEGO_RELAY_CGNAT 的 P2P 节点。"
+  },
+  "nav": {
+    "wallet": "钱包",
+    "node": "节点",
+    "home": "首页",
+    "menu": "菜单",
+    "menuClose": "关闭菜单",
+    "send": "发送",
+    "receive": "接收",
+    "transactions": "历史",
+    "overview": "概览",
+    "blockstep": "BlockStep",
+    "explorer": "搜索",
+    "mempool": "内存池",
+    "guide": "指南",
+    "settings": "设置",
+    "analytics": "分析",
+    "docs": "文档",
+    "features": "功能",
+    "console": "控制台",
+    "lockDashboard": "锁定仪表盘",
+    "unlockDashboard": "解锁仪表盘",
+    "extensions": "扩展",
+    "extensionsGroup": "配置",
+    "reportIssue": "报告问题",
+    "checks": "开支票",
+    "family": "家庭模式",
+    "multisig": "多签",
+    "reports": "报告"
+  },
+  "dashboard": {
+    "tlsCertTitle": "本地 HTTPS",
+    "tlsCertHint": "如果浏览器显示证书警告，这对 DogeGo 本地 HTTPS 来说是正常的。流量在本机上已加密。要消除警告，请在 设置 → 界面 中信任 DogeGo 本地 CA，或运行 dogego tls trust-ca。",
+    "codeReviewTitle": "代码尚未审计",
+    "codeReviewBody": "DogeGo 处于测试阶段，此代码尚未经过正式审计。如果使用钱包功能，请务必谨慎，仅使用少量资金。随着代码库的审查和改进，行为可能仍会变化。"
+  },
+  "wizard": {
+    "title": "DogeGo - 设置",
+    "firstRun": "首次运行",
+    "stepKicker": "第 {n} 步，共 {total} 步",
+    "noticeBadge": "测试版",
+    "noticeAck": "我已阅读并理解此提示",
+    "noticeContinue": "继续设置",
+    "steps": {
+      "profile": "配置",
+      "data": "数据",
+      "network": "网络",
+      "sync": "同步",
+      "finish": "完成"
+    },
+    "stepMeta": [
+      {
+        "title": "选择设置方案",
+        "desc": "选择一个配置方案 - 可在后续页面微调细节。"
+      },
+      {
+        "title": "数据文件夹",
+        "desc": "链数据存放位置。网络与模式由所选配置决定。"
+      },
+      {
+        "title": "网络与检查",
+        "desc": "P2P 连接、防火墙及自动端口/CGNAT 检查。"
+      },
+      {
+        "title": "同步与索引",
+        "desc": "全节点下载选项（SPV 模式下跳过）。"
+      },
+      {
+        "title": "仪表盘与完成",
+        "desc": "Web 界面、可选 PIN，然后启动节点。"
+      }
+    ],
+    "profileEssential": "点击下方卡片。每个选项会为您设置网络、节点模式、钱包和 P2P 默认值。",
+    "profiles": {
+      "firstRun": {
+        "title": "试用测试网",
+        "sub": "全节点 · 启用钱包 · 适合首次运行",
+        "tags": [
+          "testnet",
+          "full",
+          "auto peers"
+        ]
+      },
+      "mainnet": {
+        "title": "主网全节点",
+        "sub": "正式 Dogecoin - 同步时间较长，完整验证",
+        "tags": [
+          "mainnet",
+          "full",
+          "relay"
+        ]
+      },
+      "mainnetWallet": {
+        "title": "主网 + 钱包",
+        "sub": "全节点含发送/接收 - 完成时设置仪表盘 PIN",
+        "tags": [
+          "mainnet",
+          "wallet",
+          "full"
+        ]
+      },
+      "spvWallet": {
+        "title": "轻量 SPV + 钱包",
+        "sub": "仅区块头 · 占用磁盘少 · 适合 CGNAT",
+        "tags": [
+          "testnet",
+          "spv",
+          "cgnat"
+        ]
+      }
+    },
+    "showAdvanced": "在后续步骤显示高级选项",
+    "loadingTitle": "正在启动 DogeGo",
+    "loadingSave": "正在保存配置并启动您的节点…",
+    "tlsCertTitle": "本地 HTTPS",
+    "tlsCertHint": "如果浏览器显示证书警告，这对 DogeGo 本地 HTTPS 来说是正常的。仪表盘使用自动生成的证书，使流量在本机上保持加密。信任 DogeGo 本地 CA（默认启用）即可消除警告，也可以稍后在 设置 → 界面 中关闭 HTTPS。",
+    "loadingHttpsHint": "正在打开加密仪表盘… 在信任 DogeGo CA 之前，浏览器出现一次证书提示属于正常情况。",
+    "loadingFounder": "正在运行创始人预检…",
+    "loadingDashboard": "正在等待仪表盘…",
+    "loadingHint": "如此耐心。Wow。",
+    "dataEssential": "选择数据文件夹和网络。除非有已知种子节点，否则保持对等节点自动发现。",
+    "dataEssentialDual": "为两个节点选择同一个数据文件夹。除非设置种子节点，否则对等节点发现保持自动。",
+    "whatSetupDoes": "此设置的作用",
+    "networkEssential": "启动前的连接与自动检查。使用 Starlink 或无法端口转发时请选择 cgnat。",
+    "syncEssential": "全节点会下载整条链。<strong>推荐的磁盘布局</strong>默认开启：打包的 <code>blk*.dat</code> 文件和紧凑交易索引（区块浏览器搜索仍然完整）。区块压缩在你打开之前保持关闭。",
+    "spvSkip": "SPV 模式 - 不使用全节点同步选项。继续配置 P2P。",
+    "finishEssential": "快完成了。默认设置是安全的：多数人只需要<strong>备份钱包</strong>并<strong>设置口令</strong>。这些以后都可以在设置里修改。",
+    "finishEssentialDual": "快完成了。将运行两个节点：主网在 <code>localhost:2013</code>，测试网在 <code>localhost:2014</code>。请备份两个钱包并设置口令。下面的 PIN 会锁定两个仪表盘。",
+    "backupTitle": "备份钱包（必需）",
+    "backupBody": "下载 wallet.json 副本并离线妥善保存。没有备份则设备故障时无法恢复资金。",
+    "backupEncryptWarning": "除非您加密钱包，否则此文件包含明文 HD 种子及所有私钥（含导入）。在上一步设置仪表盘 PIN（仅锁定此 UI），启动后在控制台执行 encryptwallet 并使用强 passphrase 加密磁盘上的 wallet.json。请像对待现金一样保管备份，尽可能离线加密存储。",
+    "pinNotWalletEncrypt": "可选：不勾选则无需仪表盘 PIN 即可启动。启用时两个字段必须恰好 6 位数字且一致。仪表盘 PIN 哈希存储于 web_security.json，仅保护此浏览器会话；不会加密 wallet.json。启动后使用 encryptwallet 进行磁盘密钥加密。",
+    "backupPending": "请下载钱包备份，并确认已安全保存。",
+    "backupConfirm": "备份已下载 - 安全保存后请勾选下方复选框。",
+    "backupReady": "已确认备份。可以启动节点。",
+    "backupAck": "我已将钱包备份保存在安全的地方",
+    "backupAckRequired": "启动前请确认已保存钱包备份。",
+    "walletEncryptTitle": "启动时加密钱包",
+    "walletEncryptEnable": "立即加密 wallet.json（Core encryptwallet）",
+    "walletEncryptHint": "建议在上文下载备份后执行。备份文件为明文，请离线保存。加密后节点以锁定状态启动；使用此 passphrase 解锁以发送（仪表盘或 dogego-cli walletpassphrase）。",
+    "walletPass": "钱包 passphrase",
+    "walletPassConfirm": "确认 passphrase",
+    "walletPassRequired": "启用加密时请填写钱包 passphrase。",
+    "walletPassMismatch": "钱包 passphrase 与确认必须一致。",
+    "downloadBackup": "下载备份",
+    "dashboardApi": "仪表盘与 API",
+    "dashboardSecurity": "仪表盘安全（推荐）",
+    "optionalFlags": "可选标志",
+    "advancedRelay": "高级 - 内存池中继策略（可选）",
+    "reviewTitle": "检查",
+    "preflightTitle": "自动检查",
+    "preflightRerun": "重新运行",
+    "preflightHint": "打开此步骤时运行 - 防火墙、端口、入站 TCP 22556 是否可达，以及带端口转发说明的 CGNAT 检测。",
+    "preflightUseCgnat": "使用 CGNAT 变通方案",
+    "footLove": "为 Dogecoin 社区倾情编写。",
+    "footSaved": "已保存至 dogecoinconf.json - 可随时在仪表盘设置中修改。",
+    "langTitle": "选择语言",
+    "langLead": "DogeGo 和设置向导将使用此语言。之后可以在顶部的语言菜单中更改。",
+    "themeLabel": "外观",
+    "langContinue": "继续"
+  },
+  "settings": {
+    "title": "设置",
+    "essentialDesc": "在此修改网络、数据文件夹和仪表盘 PIN。修改路径或 P2P 后请重启节点。",
+    "advancedDesc": "保存至 dogecoinconf.json。大多数选项在重启 dogego node 后生效。将鼠标悬停在各字段的 ? 上查看简要说明。",
+    "servicesTitle": "服务（本次运行）",
+    "servicesHint": "立即启动或停止子系统。下方各标签页中的设置除另有说明外，均在下次启动节点时生效。",
+    "tabs": {
+      "general": "常规",
+      "wallet": "钱包",
+      "tools": "工具",
+      "sync": "同步与索引",
+      "p2p": "P2P",
+      "interface": "界面",
+      "updates": "更新",
+      "extensions": "扩展",
+      "advanced": "高级"
+    },
+    "extensionsTitle": "扩展",
+    "extensionsHint": "可选 DogeGo 扩展。浏览目录源、安装 zip、启用或禁用。扩展永不访问钱包私钥。",
+    "extensionsDetails": "详情",
+    "extensionsCatalogSources": "目录源",
+    "extensionsCatalogSourcesHint": "GitHub 文件夹或 raw catalog.json URL。默认包含官方 DogeGo 扩展目录。",
+    "extensionsCatalogSourcesPlaceholder": "https://github.com/owner/repo/tree/main/path/to/extensions/",
+    "extensionsCatalogSourcesAdd": "添加源",
+    "extensionsRefresh": "刷新目录",
+    "extensionsInstallZip": "安装 zip",
+    "walletTitle": "钱包与后量子",
+    "walletHint": "内置 HD 钱包设置。在下方启用后，下次发送将附加后量子 OP_RETURN 承诺。",
+    "walletBuiltInTitle": "内置钱包",
+    "walletEnable": "启用内置钱包",
+    "walletEnableHint": "取消勾选将在配置中设置 nowallet。保存配置并重启节点。",
+    "walletEncryptTitle": "钱包文件加密",
+    "walletEncryptHint": "加密磁盘上的 wallet.json（Core encryptwallet）。与设置 → 界面中的仪表盘 PIN 无关。",
+    "walletEncryptOff": "钱包文件未加密。在下方设置 passphrase 以加密磁盘上的 wallet.json。",
+    "walletEncryptLoading": "正在检查钱包加密状态…",
+    "walletEncryptLocked": "支出密钥已锁定。解锁以发送或签名（Core walletpassphrase）。",
+    "walletEncryptUnlocked": "支出密钥已解锁至 {time}。",
+    "walletEncryptUnlockedOpen": "支出密钥已解锁（无自动锁定超时）。",
+    "walletUnlockKeys": "解锁密钥",
+    "walletLockKeys": "锁定密钥",
+    "walletPqTitle": "后量子发送",
+    "walletPqHint": "开启后，每次发送附加阶段 1 OP_RETURN 承诺（默认 FLC1）。立即保存到 wallet.json。",
+    "walletHistoryTitle": "钱包历史",
+    "walletDisabledConfig": "配置中已禁用钱包（nowallet）。保存配置并重启节点。",
+    "walletUnavailable": "本次运行未加载钱包。",
+    "walletPqOn": "后量子发送已开启 - 每次发送附加 {tag} OP_RETURN。",
+    "walletPqOff": "后量子发送已关闭。请在下方启用以附加 FLC1 承诺。",
+    "walletPqCarrierOn": "证明发送和证明公开已开启。发送可以在证明发送 中锁定币，再用证明公开 公布证明。",
+    "walletPqCarrierOff": "证明发送和证明公开已关闭。请在下方打开 pq_carrier。",
+    "generalTitle": "路径与网络",
+    "networkBothHint": "可以只跑一个网络，也可以两个一起跑。两个一起跑会在同一个数据文件夹里再启动一个节点：主网是 localhost:2013，测试网是 localhost:2014。每条链仍用自己的文件夹。重启后生效。",
+    "seedPeerSummary": "固定种子节点（可选）",
+    "syncTitle": "全节点与同步",
+    "syncHint": "控制历史区块下载与本地索引。节点模式为 SPV 时忽略。",
+    "syncOptionsGroup": "区块同步与存储",
+    "filterIndexMaint": "区块过滤器索引维护",
+    "syncAnalyticsGroup": "分析 sidecar",
+    "miningGroup": "挖矿",
+    "miningHint": "进程内独挖（测试网与主网，`mine`）。优先 GPU 在驱动提供 OpenCL 时使用；否则多核 CPU。主网独挖使用 AuxPoW。",
+    "txIndexMaint": "交易索引维护",
+    "filterMaint": "区块过滤器索引维护",
+    "analyticsTitle": "分析",
+    "miningTitle": "挖矿",
+    "toolsTitle": "节点工具与 RPC 操作",
+    "toolsHint": "通过引导表单运行常用 RPC 命令。按类别组织；无需控制台标签页。",
+    "p2pTitle": "P2P 连接",
+    "p2pHint": "维持的对等节点数量及是否接受入站连接。需要重启。",
+    "dgrTitle": "DogeGo 中继（CGNAT）",
+    "dgrHint": "通过 QUIC 在公共 DogeGo 中继上注册以绕过运营商级 NAT。指标显示在概览 → 网络及 GET /api/dgr。",
+    "dgrSetupLead": "两种角色：择一。与 Dogecoin P2P 端口 22556（TCP）无关。",
+    "dgrPathClientTitle": "使用中继（CGNAT 客户端）",
+    "dgrPathClientBody": "适用于 Starlink、移动网络或无入站的家庭网络。通过 QUIC UDP 拨出至公共 DogeGo 中继，无需路由器端口转发。",
+    "dgrPathClientPorts": "您的节点：出站 UDP 至中继:24433 · Dogecoin P2P 仍为仅出站 TCP。",
+    "dgrPathOperatorTitle": "运行中继（公共运营商）",
+    "dgrPathOperatorBody": "适用于具有公网 IP 的 VPS 或家庭服务器。托管 QUIC 中继供 CGNAT 客户端隧道通过。",
+    "dgrPathOperatorPorts": "在路由器/防火墙上将 UDP 24433 转发至此机器（TCP 22556 为正常 P2P，非中继）。",
+    "dgrRoleOff": "关",
+    "dgrRoleOffSub": "无 QUIC 中继",
+    "dgrRoleClient": "使用中继（客户端）",
+    "dgrRoleClientSub": "无需端口转发 · 拨号公共中继",
+    "dgrRoleOperator": "运行中继（运营商）",
+    "dgrRoleOperatorSub": "公网 IP · 开放 UDP 24433",
+    "dgrShowAdvanced": "显示高级 DGR 字段",
+    "dgrSuggestCgnat": "提示：上方选择使用中继（客户端），在公共中继地址下添加运营商 host:24433，然后保存并重启。",
+    "dgrSuggestBoth": "提示：若无法接受入站 P2P，请选择使用中继（客户端）。若有公网 IP 并想帮助他人，请选择运行中继（运营商）并开放 UDP 24433。",
+    "interfaceTitle": "显示与导航",
+    "interfaceIntro": "自定义仪表盘布局、PIN 安全及 Web UI 服务方式。",
+    "appearanceGroup": "外观",
+    "themeLabel": "主题",
+    "themeSystem": "系统（跟随设备）",
+    "themeSystemShort": "系统",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "themeHint": "系统选项跟随设备的浅色或深色设置并自动切换。",
+    "accentLabel": "强调色",
+    "accentHint": "默认是经典 DogeGo 金色。预设包含 Dogecoin Wallet 蓝色；色相条可自选颜色并自动派生暗色与浅色。",
+    "accentHueLabel": "色相",
+    "squareCorners": "直角边框（无圆角）",
+    "squareCornersHint": "应用于 Web UI 中的所有卡片、按钮、输入框和图表。",
+    "interfaceDisplayGroup": "显示与菜单",
+    "dashboardBindsGroup": "仪表盘绑定",
+    "developerGroup": "开发者选项",
+    "debugLogIntro": "Optional on-disk debug.log for troubleshooting. Leave off for normal sync. The web Console only needs that tab open.",
+    "printToConsoleHint": "Off by default. Not the web Console tab. Can stall sync if stderr backs up.",
+    "debugCategoriesHint": "Separate from the level above. Type all for every topic, or a short list such as net,ibd,peer.",
+    "debugLevelHint": "Pick one card only: Info, Debug, or Trace.",
+    "updatesTitle": "软件更新",
+    "updatesHint": "每日检查 github.com/dogego-org/dogego 上的 GitHub Releases。使用 DOGEGO_NO_UPDATE_CHECK=1 禁用。",
+    "mempoolGroup": "内存池与中继费用",
+    "rpcAuthGroup": "JSON-RPC 监听与认证",
+    "simpleMode": "简洁仪表盘（隐藏文档、功能、控制台）",
+    "simpleHint": "默认显示完整菜单。简洁模式隐藏仅运维人员使用的标签页。",
+    "navTogglesHint": "选择侧边栏和底部栏中显示的板块：",
+    "navReset": "重置菜单以显示全部",
+    "securityTitle": "安全（6 位 PIN）",
+    "securityChecklistTitle": "节点安全检查清单",
+    "securityChecklistHint": "此节点的实时状态。更改绑定或 TLS 后，请保存配置并重启。",
+    "securityChecklistEncryptOk": "主网钱包已在磁盘上加密",
+    "securityChecklistEncryptWarn": "主网钱包仍为明文；请在充值或发送前加密",
+    "securityChecklistRpcAuthOk": "JSON-RPC 认证已启用（cookie 或用户名/密码）",
+    "securityChecklistRpcAuthWarn": "在开放 RPC 之前，请启用 rpc_cookie 或 rpc_user/password",
+    "securityChecklistRpcLoopOk": "JSON-RPC 已绑定到环回地址或已禁用",
+    "securityChecklistRpcLoopWarn": "JSON-RPC 在环回地址之外监听；请使用 TLS 和认证",
+    "securityChecklistWebLoopOk": "仪表盘已绑定到环回地址",
+    "securityChecklistWebLoopWarn": "仪表盘在环回地址之外监听；请启用 webui_remote_auth PIN 和 TLS",
+    "securityChecklistRemoteAuthOk": "局域网仪表盘需要 PIN（webui_remote_auth）",
+    "securityChecklistRemoteAuthWarn": "非环回仪表盘未启用 webui_remote_auth；余额/历史可能在局域网内泄露",
+    "securityChecklistTlsOk": "HTTPS 已启用（仪表盘或 JSON-RPC）",
+    "securityChecklistTlsInfo": "可选：在下方“本地 HTTPS”中启用本地 HTTPS",
+    "localTlsTitle": "本地 HTTPS（可选）",
+    "localTlsIntro": "通过向导新安装时会启用 HTTPS，除非您以 -notls / DOGEGO_NO_TLS=1（DogeBox）启动。在此关闭 HTTPS 即可使用纯 HTTP。启用时，DogeGo 会在 datadir/tls/ 下生成本地 CA；保存后请重启。",
+    "localTlsTrustBtn": "为此浏览器安装 CA",
+    "localTlsTrustHint": "也可在终端运行 dogego tls trust-ca。Linux 上的 Chrome 需要 libnss3-tools（certutil）。Firefox 使用自己的证书库，请手动导入 local-ca.crt。",
+    "localTlsStatusOff": "本地 HTTPS 已关闭（纯 HTTP）。请启用上方开关，保存并重启。",
+    "localTlsStatusOn": "重启后 HTTPS 生效。CA 已在此用户账户中受信任。",
+    "localTlsStatusUntrusted": "HTTPS 证书已就绪，但 CA 尚未受信任。在安装 CA 之前浏览器会发出警告。",
+    "localTlsTrustOk": "本地 CA 已安装到操作系统的用户信任库。",
+    "localTlsTrustFail": "无法安装 CA",
+    "rpcBindsSummary": "RPC 与仪表盘绑定",
+    "walletFlagsSummary": "钱包标志（实时）",
+    "walletRescanBtn": "重新扫描钱包历史",
+    "walletRescanFullBtn": "完整扫描（创世块）",
+    "walletRescanStarted": "钱包重新扫描已在后台启动。",
+    "walletRescanBusy": "钱包重新扫描已在进行中。",
+    "walletRescanFailed": "无法启动钱包重新扫描。",
+    "walletRescanNeeds": "钱包索引至区块 {indexed}；链高度 {tip}。重新扫描可补全交易手续费与 hex 元数据。",
+    "walletRescanNeedsFastPath": "钱包已索引至区块 {indexed}；链高度 {tip}。历史查询已加速；重新扫描可补全手续费与 hex 元数据。",
+    "walletRescanScanning": "钱包重新扫描进行中…",
+    "walletRescanOk": "钱包索引已同步至区块 {tip}。",
+    "walletHistoryFastPath": "钱包历史已索引（接收行可加速 listtransactions）。",
+    "walletListtransactionsUtxoWalk": "listtransactions 遍历 {n} 个 UTXO 构建接收历史；请运行重新扫描以建立 wallet.db 索引。",
+    "advancedTitle": "内存池、中继与 RPC 认证",
+    "advancedHint": "dogecoinconf.json 中的 Core 风格策略键（除非另有说明，单位为 koinu/kB）。",
+    "packageLimits": "内存池包限制（Core -limit*）",
+    "standardness": "标准性（Core 中继策略）",
+    "standardnessHint": "标准性是本节点的转发过滤。它决定哪些未确认交易会被保留并转发出去。它不改变哪些区块有效。",
+    "zmqTitle": "ZMQ 通知（兼容 Core）",
+    "zmqHint": "供机器人/交易所使用的 PUB 端点（tcp://127.0.0.1:28332 或 127.0.0.1:28332）。需要重启。",
+    "coreParityTitle": "可选：Core 参考对比",
+    "coreParityHint": "仅当您并行运行 Dogecoin Core 以检查与原始参考协议的一致性时使用。留空即可让 DogeGo 完全自主运行。保存后立即生效，无需重启节点。",
+    "signerCmdHint": "HWI 兼容 stdin/stdout JSON（enumeratesigners、signerdisplayaddress、PSBT）。保存后需重启节点。",
+    "coreTestBtn": "测试 Core 连接（可选）",
+    "coreCertStatus": "实时运维认证",
+    "coreTestBusy": "正在测试 Core JSON-RPC…",
+    "coreTestOk": "Core 可达",
+    "coreTestFail": "Core 不可达",
+    "signerTestBtn": "测试外部签名器",
+    "signerTestBusy": "正在测试 HWI 签名器…",
+    "signerTestOk": "签名器就绪",
+    "signerTestWarn": "签名器已响应，无设备",
+    "signerTestFail": "签名器测试失败",
+    "saveConfig": "保存配置",
+    "restartModalTitle": "重启 DogeGo？",
+    "restartModalBody": "配置已成功保存。大多数设置在重启 DogeGo 后生效。",
+    "restartModalManualBody": "DogeGo 将完全重启此进程，仪表盘会在几秒内重新连接。（挖矿/内存池/分析可在“服务”中切换而无需完全重启；P2P、TLS、datadir 等已保存的配置仍需要重启进程。）",
+    "restartModalPrompt": "现在重启？",
+    "restartModalNoteAutostart": "自动启动",
+    "restartModalNoteTip": "User-Agent 提示",
+    "restartModalAutostartHint": "此说明仅针对操作系统登录时的自动启动（重启或登录后启动）。点击“现在重启”仍会在当前会话中重启 DogeGo。如果登录自动启动失败，请在重启后手动启动 DogeGo，或关闭登录自动启动。",
+    "restartLater": "稍后",
+    "restartNow": "现在重启",
+    "footDisclaimer": "",
+    "walletBackupHint": "与“接收 → 备份”中的备份相同。文件只会从此节点下载到此浏览器。DogeGo 不会在屏幕上显示钱包文件。请离线保存。",
+    "walletBackupTitle": "备份与恢复",
+    "walletRescanFromBtn": "从此区块重新扫描",
+    "walletRescanFromHint": "重新读取此节点上已存储的区块，从你输入的高度一直到已存储的链尖。钱包历史和币会根据这些区块重建。链不会回退，也不会重新下载任何内容。",
+    "walletRescanFromNeedHeight": "请输入起始区块高度（0 或以上）。",
+    "walletRescanFromStarted": "已在后台从区块 {height} 开始重新扫描钱包。",
+    "walletRescanHeightLabel": "起始区块",
+    "wallet2faTitle": "双重验证 (TOTP)",
+    "wallet2faHint": "解锁钱包时以及交易金额超过设定值时,要求输入身份验证器应用中的 6 位验证码。需要已加密的钱包。",
+    "wallet2faEnable": "设置 2FA",
+    "wallet2faScan": "用身份验证器应用 (Aegis、Google Authenticator、1Password 等) 扫描此二维码,然后输入显示的验证码。",
+    "wallet2faSecret": "或手动输入此密钥:",
+    "wallet2faCode": "应用中的验证码",
+    "wallet2faThreshold": "交易金额超过此值时要求验证码 (DOGE)",
+    "wallet2faConfirm": "开启 2FA",
+    "wallet2faRecoveryHint": "请将这些恢复码保存在安全的地方。如果丢失手机,每个恢复码可使用一次。它们不会再次显示。",
+    "wallet2faCopy": "复制恢复码",
+    "wallet2faSaved": "我已保存",
+    "wallet2faSaveThreshold": "保存金额",
+    "wallet2faDisable": "关闭 2FA",
+    "wallet2faOn": "2FA 已开启。",
+    "wallet2faOnDetail": "超过 {amount} DOGE 的交易需要验证码。剩余恢复码: {left}。",
+    "wallet2faOff": "2FA 已关闭。",
+    "wallet2faUnlockLead": "请输入钱包密码以更改 2FA 设置。",
+    "wallet2faThresholdBad": "请输入正的 DOGE 金额。",
+    "wallet2faEnabledMsg": "2FA 已开启。解锁和大额发送现在需要验证码。",
+    "wallet2faThresholdSaved": "已保存。",
+    "wallet2faDisabledMsg": "2FA 已关闭。"
+  },
+  "field": {
+    "datadir": {
+      "label": "数据目录",
+      "help": "所有链文件和 dogecoinconf.json 均存放于此。各网络使用独立子文件夹。与 Dogecoin Core 数据目录不兼容。",
+      "hint": "不存在时将自动创建。DogeGo 使用自有布局（headers.bin、rawblocks/、indexes/）- 非 Dogecoin Core 的 blocks/ 或 chainstate/。",
+      "placeholder": "例如 C:\\Dogedata 或 ./dogedata"
+    },
+    "network": {
+      "label": "网络",
+      "help": "mainnet = 正式 Dogecoin。testnet = 重启测试网。Mainnet + testnet 会在这个数据文件夹里同时跑两个节点（localhost:2013 和 localhost:2014）。重启后生效。"
+    },
+    "nodeMode": {
+      "label": "节点模式",
+      "help": "full = 下载区块体（区块浏览器及大多数 RPC 需要）。spv = 仅区块头，磁盘占用小得多。"
+    },
+    "peer": {
+      "label": "对等节点（可选）",
+      "help": "优先连接的一个 host:port。除非有可靠种子节点，否则留空。发现是自动的：重启测试网优先查询 tseed.dogego.org 和 tseed.thedogego.org，主网优先查询 seed.dogego.org 和 seed.thedogego.org，然后使用 Dogecoin DNS 种子。",
+      "placeholder": "留空 = 自动发现"
+    },
+    "p2p": {
+      "label": "P2P 连接",
+      "help": "cgnat = 仅出站（Starlink/CGNAT）。classic = 入站监听。both = 默认混合并额外出站中继。"
+    },
+    "firewall": {
+      "label": "系统防火墙",
+      "help": "auto = 缺少规则时添加 Windows/Linux/macOS P2P 规则。always = 始终管理规则。never = 跳过系统防火墙。"
+    },
+    "upnp": {
+      "label": "UPnP / NAT-PMP",
+      "help": "auto = 监听时（classic/both）在路由器上映射 P2P 端口。enable = 始终尝试。disable = 关闭（Core -upnp=0）。"
+    },
+    "maxOutbound": {
+      "label": "最大出站",
+      "help": "出站 P2P 会话总数，含主同步对等节点。更多对等节点可加快区块下载。",
+      "placeholder": "8"
+    },
+    "maxInbound": {
+      "label": "最大入站",
+      "help": "启用监听时（classic/both 模式）的入站连接数。",
+      "placeholder": "12"
+    },
+    "noTxIndex": {
+      "label": "禁用交易索引",
+      "help": "开启后跳过构建 indexes/tx。节省磁盘但限制区块浏览器交易/地址搜索。完整浏览器请保持关闭。"
+    },
+    "blockLayout": {
+      "label": "区块存储布局",
+      "help": "bundled（推荐）：Core 风格 blk*.dat 文件，文件系统开销更小。perfile：每区块一个 .bin 文件（旧版）。"
+    },
+    "blockZstd": {
+      "label": "压缩存储区块（zstd）",
+      "help": "磁盘透明压缩。P2P 仍发送正常线格式区块。全节点可节省磁盘。"
+    },
+    "txEmbed": {
+      "label": "在交易索引中嵌入完整交易字节",
+      "help": "关闭时（推荐），索引仅存储区块指针；交易从区块文件加载。开启时会在索引中重复交易字节。"
+    },
+    "analytics": {
+      "label": "嵌入式分析侧车",
+      "help": "分析标签页的可选 Pebble 目录。小磁盘可安全禁用；也可通过 CLI 运行 dogego indexer。"
+    },
+    "ibdOptimize": {
+      "label": "优化初始区块下载",
+      "help": "开启时（默认），DogeGo 在 IBD 期间优先进行区块头优先同步和并行区块下载：更多辅助节点、对深埋区块采用 Core 风格的 assumevalid 脚本跳过、UTXO 集在内存中保留更久（减少 utxo.cache 刷盘；配合 dbcache / 自动内存预算）、减轻深度区块体 IBD 期间的节点停滞切换，并将分析索引推迟到区块体追上链顶之后。",
+      "hint": "优先处理区块头/区块体、assumevalid、占用大量内存的 UTXO 连接，并在追上链顶之前暂停分析（Bitcoin Core 风格的 IBD 专注模式）。"
+    },
+    "debugEnable": {
+      "label": "写入详细 debug.log（debug）",
+      "help": "在网络 datadir 下启用 Core 风格的 debug.log。需要保存并重启节点。仅在诊断 IBD 或 P2P 问题时使用 Trace + all。"
+    },
+    "debuglevel": {
+      "label": "调试级别（debuglevel）",
+      "help": "info = 运维信息行。debug = 分类详情。trace = 最详细（握手、wire 消息、IBD）。"
+    },
+    "debug": {
+      "label": "类别（debug）",
+      "help": "Core -debug 类别：all（或 1），或 CSV net,ibd,netmsg,peer,index。",
+      "placeholder": "all  或  net,ibd,netmsg,peer,index"
+    },
+    "printToConsole": {
+      "label": "Also mirror to OS stderr (printtoconsole)",
+      "help": "Mirrors Info lines to process stderr. Off by default. Not the web Console tab."
+    },
+    "blockWorkers": {
+      "label": "区块同步工作线程",
+      "help": "初始同步期间并行下载区块体的额外对等节点。0 = 自动（通常 2-6）。",
+      "placeholder": "0 = 自动"
+    },
+    "rawBackfill": {
+      "label": "链尖原始区块回填",
+      "help": "同步后在区块头链尖获取的区块数。-1 = 仅创世块；留空 = 自动默认。"
+    },
+    "reindexClear": {
+      "label": "先清除索引",
+      "help": "重建交易索引时，在扫描 rawblocks/ 前清空 indexes/tx。索引损坏时使用。"
+    },
+    "webui": {
+      "label": "Web 仪表盘监听",
+      "help": "本 UI 的提供服务地址。除非了解如何保护远程访问，否则保持 127.0.0.1。"
+    },
+    "rpc": {
+      "label": "JSON-RPC 监听（可选）",
+      "help": "允许其他应用调用 dogego RPC。留空 = 禁用。仅在可信机器上使用 127.0.0.1。"
+    },
+    "uacomment": {
+      "label": "用户代理注释",
+      "help": "附加到 P2P 版本消息的可选字符串，供对等节点识别您的节点。",
+      "placeholder": "在 P2P 握手中向对等节点显示"
+    },
+    "pinSection": {
+      "help": "可选 6 位 PIN 保护钱包视图和发送。关闭则启动时无 PIN 提示。启用时两个字段必须均为 6 位数字。磁盘上哈希存储；错误 3 次锁定 1 小时。稍后在设置 → 界面中修改。"
+    },
+    "pinNow": {
+      "label": "立即设置 6 位 PIN（可选）",
+      "help": "保护本仪表盘中的发送和钱包余额。不勾选则启动时无 PIN 提示。"
+    },
+    "pinNew": {
+      "label": "6 位 PIN",
+      "help": "恰好六位数字。磁盘上哈希存储 - 与钱包 encryptwallet 口令不同。"
+    },
+    "pinConfirm": {
+      "label": "确认 PIN",
+      "help": "节点启动前必须与上方 PIN 一致。"
+    },
+    "webauthn": {
+      "label": "允许设备生物识别（WebAuthn）配合 PIN",
+      "help": "PIN 解锁后，可在此设备上使用指纹/面容。需要 HTTPS 或 localhost。"
+    },
+    "nowebui": {
+      "label": "启动后禁用 Web UI",
+      "help": "节点启动后停止提供本仪表盘（nowebui）。RPC 与 P2P 仍运行。"
+    },
+    "nobrowser": {
+      "label": "不自动打开浏览器",
+      "help": "关闭时，DogeGo 启动后会在默认浏览器中打开仪表盘。"
+    },
+    "nowallet": {
+      "label": "禁用内置钱包",
+      "help": "运行仅中继或仅观察节点，本 UI 无发送/接收。"
+    },
+    "mine": {
+      "label": "在重启测试网上单独挖矿（mine）",
+      "help": "mine=true 时挖低难度测试网区块。不用于主网生产挖矿。"
+    },
+    "showAdvanced": {
+      "help": "在后续向导步骤显示对等节点、RPC、内存池中继及其他运维字段。"
+    },
+    "profile": {
+      "help": "每个配置方案设置网络、节点模式、钱包和 P2P 默认值。后续步骤可修改所有项。"
+    },
+    "dgrEnabled": {
+      "label": "dogego_relay_cgnat.enabled",
+      "help": "集成 QUIC CGNAT 中继的总开关（服务位 NODE_DOGEGO_RELAY_CGNAT）。"
+    },
+    "dgrInbound": {
+      "label": "入站中继（rdogego 运维）",
+      "help": "运行注册 CGNAT 客户端的公共 QUIC 中继。用于有公网 IP 的服务器。"
+    },
+    "dgrOutbound": {
+      "label": "出站中继（CGNAT 客户端）",
+      "help": "入站 TCP 被阻断时（Starlink、运营商 NAT）连接公共中继。"
+    },
+    "dgrListen": {
+      "label": "QUIC 监听",
+      "help": "入站中继客户端的 UDP 地址，例如所有接口上的 :24433。"
+    },
+    "dgrPort": {
+      "label": "中继端口（发现）",
+      "help": "P2P 服务记录中用于中继发现的广播端口。",
+      "hint": "默认 24433。运营者：请转发此 UDP 端口。客户端：除非 seed 指定其他端口，否则在此端口连接中继。设置 dogego_relay_cgnat.relay_port（listen 仍为默认值时也一并设置）。"
+    },
+    "dgrSeeds": {
+      "label": "静态中继种子（host:port，每行一个）",
+      "help": "启用出站中继时拨号的已知公共中继。"
+    },
+    "dgrDns": {
+      "label": "中继 DNS 种子（TXT 记录）",
+      "help": "通过 TXT 记录列出中继 host:port 的 DNS 名称。"
+    },
+    "dgrMaxClients": {
+      "label": "最大入站客户端",
+      "help": "此入站中继上注册的最大 CGNAT 客户端数。"
+    },
+    "dgrMaxConns": {
+      "label": "最大出站中继会话",
+      "help": "此 CGNAT 节点到公共中继的并行 QUIC 隧道数。"
+    },
+    "dgrToken": {
+      "label": "认证令牌（可选共享密钥）",
+      "help": "中继运维与客户端之间的共享密钥。开放中继可留空。"
+    },
+    "dgrTlsPins": {
+      "label": "中继 TLS 证书固定（SHA-256 十六进制，每行一个）",
+      "help": "出站中继拨号的可选信任固定。从运营商中继 GET /api/dgr 复制 server_cert_sha256。留空则接受任何自签证书。"
+    },
+    "dgrMaxFrames": {
+      "label": "每会话最大帧数 / 秒",
+      "help": "入站运营商对每个已注册客户端的 DGR 帧速率限制（默认 60）。"
+    },
+    "dgrMaxP2PProxy": {
+      "label": "最大 P2P 代理 / 秒",
+      "help": "入站运营商对每个客户端 P2P_FRAME 代理请求的速率限制（默认 20）。"
+    },
+    "dgrMaxRegister": {
+      "label": "每 IP 最大 REGISTER / 分钟",
+      "help": "入站运营商对每个客户端 IP 每分钟 REGISTER 尝试上限（默认 10）。"
+    },
+    "dgrSection": {
+      "help": "使用服务位 NODE_DOGEGO_RELAY_CGNAT（1<<29）的集成 QUIC 可达性中继。公共 rdogego 节点运行 inbound_relay；CGNAT 客户端运行 outbound_relay，在入站 TCP 被阻断时隧道化 P2P。"
+    },
+    "simpleMode": {
+      "help": "简洁模式隐藏区块浏览器、控制台、文档及其他运维标签页。可在下方重新启用任意标签页。"
+    },
+    "helpAlways": {
+      "help": "在移动设备和窄屏上，帮助以点击弹出层显示。固定后保持显示直到关闭。"
+    },
+    "pinSecurity": {
+      "help": "保护本仪表盘中的钱包余额、历史与发送。PIN 在磁盘上哈希存储（bcrypt）。错误三次锁定解锁 1 小时。可选设备生物识别需输入 PIN - 浏览器中不存储任何内容。"
+    },
+    "pinCurrent": {
+      "label": "当前 PIN（修改时）",
+      "help": "修改或移除现有仪表盘 PIN 时必填。"
+    },
+    "pinDisable": {
+      "label": "禁用 PIN（输入当前 PIN）",
+      "help": "输入当前 PIN 并点击移除 PIN 保护，即可无需解锁查看钱包。"
+    },
+    "secBiometric": {
+      "label": "PIN 后使用设备生物识别（WebAuthn）",
+      "help": "会话中首次输入 PIN 后，可在此设备上更快解锁。"
+    },
+    "miningAddr": {
+      "label": "挖矿地址（可选）",
+      "help": "接收本节点独挖奖励的 P2PKH。填写有效地址时作为 coinbase 收款地址，即使已启用钱包。留空则付给钱包收款地址。"
+    },
+    "mineConfig": {
+      "label": "启用挖矿（mine）",
+      "help": "为 true 时运行进程内独挖（早期/测试网高度用传统 PoW；主网 tip 用 AuxPoW）。保存并重启，或对本进程使用开始。"
+    },
+    "gpuMiner": {
+      "label": "可用时优先 GPU",
+      "help": "驱动提供 OpenCL.dll 时使用进程内 OpenCL；否则多核 CPU。无需外部矿工程序。"
+    },
+    "gpuMinerPath": {
+      "label": "矿工可执行文件路径（已弃用）",
+      "help": "已弃用。外部矿工启动已移除；挖矿在进程内完成。"
+    },
+    "gpuMinerDevice": {
+      "label": "设备",
+      "help": "gpu 在可用时优先 OpenCL；cpu 强制 CPU 哈希。"
+    },
+    "gpuMinerArgs": {
+      "label": "额外矿工参数（已弃用）",
+      "help": "已弃用。忽略。"
+    },
+    "walletEnable": {
+      "label": "启用内置钱包",
+      "help": "关闭时在 dogecoinconf.json 中设置 nowallet。保存配置并重启节点。"
+    },
+    "pqCommitments": {
+      "label": "量子就绪发送（pq_commitments）",
+      "help": "在支持时于发送中添加可选量子就绪承诺字段。"
+    },
+    "pqCarrier": {
+      "label": "PQ 载体发送（pq_carrier）",
+      "help": "先发送锁定币的证明发送，再发送公布证明并退回这些币的证明公开。"
+    },
+    "avoidReuse": {
+      "label": "避免地址复用（avoid_reuse）",
+      "help": "构建交易时优先使用新的接收地址。"
+    },
+    "showSummary": {
+      "label": "在概览 → 同步显示调试 JSON",
+      "help": "为调试 IBD 的运维人员显示原始同步摘要 JSON。"
+    },
+    "persistMempool": {
+      "label": "将内存池持久化到磁盘（persistmempool）",
+      "help": "重启后保留未确认交易。在链文件夹下占用额外磁盘。"
+    },
+    "maxMempool": {
+      "label": "最大内存池（MB）",
+      "help": "内存交易池的最大 RAM（-maxmempool）。满时优先驱逐低费率交易。留空默认 300 MB。"
+    },
+    "dbcache": {
+      "label": "数据库缓存 / UTXO（MB）",
+      "help": "Core 风格的 -dbcache：UTXO 工作集在刷入磁盘 chainstate 之前的内存预算。0 = 根据空闲内存自动确定，再限制在进程内存上限之下。越大 IBD 连接越快。需要重启。"
+    },
+    "processRam": {
+      "label": "进程内存上限（MB）",
+      "help": "此 DogeGo 进程的上限（Go 堆限制）。留空 = 自动，最多 2048 MB。设置值后会被严格遵守：dbcache 会在其范围内调整，UTXO 集会溢出到磁盘 chainstate。小型笔记本可调低；想加快同步可调高。保存为 process_ram_mb。需要重启。"
+    },
+    "mempoolExpiry": {
+      "label": "内存池过期（小时）",
+      "help": "未确认交易在池中可停留的最长时间（-mempoolexpiry）。留空默认 24 小时。"
+    },
+    "maxOrphanTx": {
+      "label": "最大孤立交易数",
+      "help": "等待父交易时持有的最大孤立交易数（-maxorphantx）。"
+    },
+    "blockMaxWeight": {
+      "label": "区块最大权重",
+      "help": "本节点接受并中继的最大区块权重（-blockmaxweight）。"
+    },
+    "minRelay": {
+      "label": "最小中继费率（koinu/kB）",
+      "help": "接受并中继交易的配置最小费率（-minrelaytxfee）。100000 koinu/kB ≈ 0.001 DOGE/kB。"
+    },
+    "incrementalRelay": {
+      "label": "递增生中继（koinu/kB）",
+      "help": "内存池驱逐后加到滚动最小费率上（-incrementalrelayfee）。"
+    },
+    "hardDust": {
+      "label": "硬粉尘限制（koinu）",
+      "help": "低于此值的输出视为粉尘不予中继（-harddustlimit）。"
+    },
+    "softDust": {
+      "label": "软粉尘限制（koinu）",
+      "help": "每个低于此值的输出都会在最低中继费上加收此金额（-dustlimit）。默认 1000000 = 0.01 DOGE。"
+    },
+    "discardThreshold": {
+      "label": "钱包丢弃阈值（koinu）",
+      "help": "钱包不会发送低于此值的金额，并将更小的找零计入手续费 (-discardthreshold)。不低于软粉尘限额。"
+    },
+    "limitAnc": {
+      "label": "祖先数量",
+      "help": "包中未确认祖先交易的最大数量（-limitancestorcount）。留空默认 25。"
+    },
+    "limitDesc": {
+      "label": "后代数量",
+      "help": "从内存池中一个父交易链出的最大后代交易数（-limitdescendantcount）。留空默认 25。"
+    },
+    "limitAncKb": {
+      "label": "祖先大小（kB）",
+      "help": "交易及其所有未确认祖先的最大合计虚拟大小（-limitancestorsize）。"
+    },
+    "limitDescKb": {
+      "label": "后代大小（kB）",
+      "help": "交易及其所有未确认后代的最大合计虚拟大小（-limitdescendantsize）。"
+    },
+    "acceptDatacarrier": {
+      "label": "OP_RETURN 数据载体（acceptdatacarrier）",
+      "help": "开启时中继标准 OP_RETURN 数据输出。关闭则拒绝 OP_RETURN 交易。"
+    },
+    "permitBareMs": {
+      "label": "转发裸多重签名（permitbaremultisig）",
+      "help": "开启时转发一种旧输出：直接付给多把密钥，外面没有 Dogecoin 地址。关闭后不再转发这些付款。已经写进区块的仍然有效。",
+      "hint": "开启：转发支付给原始多重签名脚本的交易（输出上有多把密钥，外面没有 Dogecoin 地址）。这是一种旧的输出类型。关闭：这些付款不会进入内存池，也不会被转发。已经包含它们的区块仍然有效。保持开启即可与 Dogecoin Core 一致。"
+    },
+    "datacarrierSize": {
+      "label": "最大 OP_RETURN 大小（字节）",
+      "help": "中继的最大 OP_RETURN 载荷大小（-datacarriersize）。"
+    },
+    "unverifiedMempool": {
+      "label": "允许未验证内存池（仅测试）",
+      "help": "接受未经完整验证的交易 - 危险；仅用于开发。"
+    },
+    "fullRbf": {
+      "label": "完整 RBF（mempoolfullrbf）",
+      "help": "开启时，任何内存池交易均可被更高费率版本替换，不仅限于 BIP125 选择加入 RBF 交易。"
+    },
+    "maxTxFee": {
+      "label": "最大交易手续费（koinu）",
+      "help": "拒绝手续费超过此值的交易（-maxtxfee）。"
+    },
+    "rpcCookie": {
+      "label": "RPC cookie 文件（rpc_cookie）",
+      "help": "使用 cookie 文件进行 RPC 认证，而非用户名/密码。"
+    },
+    "webuiTlsLocal": {
+      "label": "HTTPS 仪表盘（webui_tls_local）",
+      "help": "在 datadir/tls/ 下为 Web UI 自动生成 HTTPS。重启后请在浏览器中使用 https://。配合“信任本地 CA”可避免浏览器警告。DogeBox / 无 TLS 的主机请改用 dogego node -notls 或 DOGEGO_NO_TLS=1。"
+    },
+    "rpcTlsLocal": {
+      "label": "HTTPS JSON-RPC（rpc_tls_local）",
+      "help": "在 datadir/tls/ 下为 JSON-RPC 自动生成 HTTPS。客户端必须使用 https:// 并信任本地 CA。"
+    },
+    "localTlsTrustCa": {
+      "label": "启动时信任本地 CA（local_tls_trust_ca）",
+      "help": "节点启动时，将生成的 DogeGo 本地 CA 安装到操作系统的用户信任库（Windows certutil、macOS security、Linux NSS）。尽力而为；可能需要手动运行 dogego tls trust-ca。设置了 -notls / DOGEGO_NO_TLS 时跳过。"
+    },
+    "rpcUser": {
+      "label": "RPC 用户名",
+      "help": "禁用 cookie 认证时的 HTTP RPC 用户名。"
+    },
+    "rpcPass": {
+      "label": "RPC 密码",
+      "help": "HTTP RPC 密码 - 仅保留在回环地址。"
+    },
+    "coreRpcAddr": {
+      "label": "Core JSON-RPC 地址（可选）",
+      "help": "可选。环回上 Dogecoin Core 的 host:port。仅用于可选的协议一致性并排对比, 同步、钱包和 P2P 不需要。"
+    },
+    "coreRpcUser": {
+      "label": "Core RPC 用户名",
+      "help": "Core JSON-RPC 用户名。留空则使用 DogeGo rpc_user 或环境变量 DOGEGO_CORE_RPC_USER。"
+    },
+    "coreRpcPass": {
+      "label": "Core RPC 密码",
+      "help": "与 Core RPC 用户名配对的 JSON-RPC 密码。"
+    },
+    "signerCmd": {
+      "label": "外部签名器命令",
+      "help": "HWI 兼容进程（stdin/stdout JSON），例如 python hwi.py --chain dogecoin --stdin。"
+    },
+    "zmqHashblock": {
+      "label": "zmqpubhashblock",
+      "help": "新区块哈希的 ZMQ PUB 端点。留空 = 禁用。"
+    },
+    "zmqHashtx": {
+      "label": "zmqpubhashtx",
+      "help": "新交易哈希的 ZMQ PUB 端点。留空 = 禁用。"
+    },
+    "zmqRawblock": {
+      "label": "zmqpubrawblock",
+      "help": "原始区块数据的 ZMQ PUB 端点。留空 = 禁用。"
+    },
+    "zmqRawtx": {
+      "label": "zmqpubrawtx",
+      "help": "原始交易数据的 ZMQ PUB 端点。留空 = 禁用。"
+    },
+    "relayPolicy": {
+      "help": "可选 Core 风格中继策略，保存至 dogecoinconf.json。数字留空则使用 Dogecoin 默认值。点击下方各字段的 ? 查看详情。"
+    },
+    "settingsIntro": {
+      "help": "服务可实时切换；路径、网络和 P2P 上限需要重启。"
+    },
+    "interfaceDisplay": {
+      "help": "简洁模式隐藏区块浏览器、控制台、文档及其他运维标签页。可在下方重新启用任意标签页。"
+    },
+    "externalip": {
+      "help": "此节点向对等节点公布的公网 IP 地址（Core -externalip）。留空则由 DogeGo 通过 UPnP 和对等节点获知。",
+      "hint": "与 Dogecoin Core -externalip 相同。如果已在路由器上转发 P2P TCP 端口，请设置此项，以便其他节点知道可以连接到你。",
+      "label": "公网 IP（externalip）"
+    },
+    "port": {
+      "help": "P2P 连接的 TCP 端口（Core -port）。留空使用网络默认值：主网 22556，测试网 44556。",
+      "hint": "与 Dogecoin Core -port 相同。留空 = 网络默认值。这是 DogeGo 监听并向对等节点公布的 TCP 端口。如需入站连接，请在路由器上转发。出站连接仍使用各对等节点公布的端口。",
+      "label": "P2P 端口（port）"
+    },
+    "rpcAllow": {
+      "help": "允许调用 JSON-RPC 的其他计算机（Core -rpcallowip）。每行一个 IP 或网段，例如 192.168.1.0/24。",
+      "hint": "与 Dogecoin Core -rpcallowip 相同。每行一个 IP 或网段。127.0.0.1 始终允许。此处没有任何行时，其他所有计算机都会被拒绝。",
+      "label": "允许的 RPC 客户端（rpcallowip）"
+    },
+    "rpcAuth": {
+      "help": "JSON-RPC 客户端的登录方式：关闭、用户名和密码，或 Core 兼容工具读取的 datadir 中的 cookie 文件。",
+      "label": "RPC 认证"
+    }
+  },
+  "choices": {
+    "network": {
+      "mainnet": {
+        "title": "主网",
+        "sub": "正式 Dogecoin 链"
+      },
+      "testnet": {
+        "title": "测试网",
+        "sub": "本仓库中的重启测试网"
+      },
+      "both": {
+        "title": "主网 + 测试网",
+        "sub": "两个节点一起运行"
+      }
+    },
+    "networkWizard": {
+      "mainnet": {
+        "title": "主网",
+        "sub": "真实 Dogecoin 链"
+      },
+      "testnet": {
+        "title": "测试网",
+        "sub": "安全沙盒 - 建议首次使用"
+      }
+    },
+    "mode": {
+      "full": {
+        "title": "全节点",
+        "sub": "区块头 + 区块体"
+      },
+      "spv": {
+        "title": "SPV",
+        "sub": "仅区块头，磁盘占用少"
+      }
+    },
+    "modeWizard": {
+      "full": {
+        "title": "全节点",
+        "sub": "区块头 + 区块体 + 区块浏览器"
+      },
+      "spv": {
+        "title": "SPV（轻量）",
+        "sub": "仅区块头 - 磁盘占用小"
+      }
+    },
+    "p2p": {
+      "both": {
+        "title": "两者",
+        "sub": "入站 + 出站中继"
+      },
+      "cgnat": {
+        "title": "CGNAT",
+        "sub": "仅出站（Starlink / NAT）"
+      },
+      "classic": {
+        "title": "经典",
+        "sub": "入站监听 + 出站"
+      }
+    },
+    "p2pWizard": {
+      "both": {
+        "title": "两者",
+        "sub": "入站 + 出站 · DGR 中继自动配置"
+      },
+      "cgnat": {
+        "title": "CGNAT",
+        "sub": "仅出站（Starlink / 无端口转发）"
+      },
+      "classic": {
+        "title": "经典",
+        "sub": "入站监听 + 出站"
+      }
+    },
+    "firewall": {
+      "auto": {
+        "title": "自动",
+        "sub": "需要时添加规则"
+      },
+      "always": {
+        "title": "始终",
+        "sub": "始终管理规则"
+      },
+      "never": {
+        "title": "从不",
+        "sub": "跳过系统防火墙"
+      }
+    },
+    "firewallWizard": {
+      "auto": {
+        "title": "自动",
+        "sub": "需要时添加规则"
+      },
+      "always": {
+        "title": "始终",
+        "sub": "始终管理"
+      },
+      "never": {
+        "title": "从不",
+        "sub": "跳过"
+      }
+    },
+    "upnp": {
+      "auto": {
+        "title": "自动",
+        "sub": "监听时尝试"
+      },
+      "enable": {
+        "title": "启用",
+        "sub": "始终尝试映射"
+      },
+      "disable": {
+        "title": "禁用",
+        "sub": "关闭"
+      }
+    },
+    "upnpWizard": {
+      "auto": {
+        "title": "自动",
+        "sub": "监听时"
+      },
+      "enable": {
+        "title": "启用",
+        "sub": "始终尝试"
+      },
+      "disable": {
+        "title": "禁用",
+        "sub": "关闭"
+      }
+    },
+    "blockLayout": {
+      "perfile": {
+        "title": "每文件",
+        "sub": "每区块一个 .bin"
+      },
+      "bundled": {
+        "title": "打包",
+        "sub": "blk*.dat 布局"
+      }
+    },
+    "blockLayoutWizard": {
+      "bundled": {
+        "title": "打包",
+        "sub": "推荐 blk*.dat"
+      },
+      "perfile": {
+        "title": "每文件",
+        "sub": "每区块一个 .bin"
+      }
+    },
+    "debuglevel": {
+      "info": {
+        "title": "Info",
+        "sub": "仅运维信息行"
+      },
+      "debug": {
+        "title": "Debug",
+        "sub": "分类详情"
+      },
+      "trace": {
+        "title": "Trace",
+        "sub": "最详细（wire / IBD）"
+      }
+    }
+  },
+  "pages": {
+    "overview": {
+      "title": "仪表盘",
+      "subtitle": "本机节点的实时指标。",
+      "chainWarn": "链警告",
+      "walletLockedTitle": "钱包已锁定",
+      "walletLockedText": "钱包文件已加密。要发送或使用需要 wallet_rpc 的扩展，请解锁花费密钥。",
+      "walletUnlockBtn": "解锁钱包",
+      "storage": "存储",
+      "diskWarn": "磁盘空间不足",
+      "diskContinue": "继续下载",
+      "diskMessage": "datadir 卷可用空间为 2 GiB 或更少。完整区块下载已暂停。",
+      "diskAdvice": "释放空间、扩大卷（虚拟机/虚拟磁盘）或升级到更大磁盘。可用空间超过 2 GiB 后自动恢复。",
+      "firewallWarn": "防火墙 - 需要操作",
+      "firewallCopy": "复制到提升权限的命令提示符或 PowerShell（管理员）：",
+      "firewallDismiss": "关闭",
+      "searchPlaceholder": "高度、哈希、txid 或地址…",
+      "search": "搜索",
+      "clear": "清除",
+      "kpiTitle": "节点健康",
+      "activityTitle": "活动",
+      "syncChart": "同步进度",
+      "peersChart": "对等节点",
+      "peersCaption": "出站与入站（实时）",
+      "mempoolChart": "内存池",
+      "mempoolCaption": "交易数量与大小",
+      "mempoolDist": "内存池交易大小",
+      "mempoolDistCaption": "等待中交易的虚拟大小",
+      "syncLearn": "我在同步什么？",
+      "syncDoing": "节点在做什么？",
+      "blockchainSync": "区块链同步",
+      "chainSyncRow": "链同步（已连接 vs 区块头）",
+      "debugJson": "调试 JSON",
+      "p2pTitle": "P2P 连接",
+      "p2pHint": "此节点如何与 Dogecoin 网络通信。在设置 → P2P 中更改模式和限制（需重启）。",
+      "openP2pSettings": "打开 P2P 设置",
+      "openFeatures": "打开功能标签页",
+      "viewCertMatrix": "查看证书矩阵",
+      "ibdPhaseTitle": "初始区块下载",
+      "ibdAuxPowOk": "AuxPoW Core 对等",
+      "ibdPhaseConnect": "阶段 2/2：将已存储区块验证到 chainActive（UTXO）。并行下载中。",
+      "ibdPhaseDownload": "阶段 1/2：从节点下载区块体。头高度已达 {tip}。",
+      "ibdPhaseDefault": "初始区块下载 - 请保持此窗口打开；进度会保存到数据目录。",
+      "ibdConnected": "已连接",
+      "ibdStored": "已存储区块体",
+      "ibdHeaders": "头高度",
+      "ibdDownloadRate": "下载速率",
+      "ibdConnectRate": "连接速率",
+      "ibdConnectLag": "连接滞后",
+      "ibdConnectBoost": "连接加速",
+      "ibdCheckpoint": "同步检查点",
+      "ibdUtxoReplay": "UTXO 区块回放",
+      "ibdPhaseUtxoReplay": "正在回放已存储区块体，使 UTXO 与连续原始区块对齐 - 检查点进度在重启后保留。",
+      "ibdResumeWarn": "重启恢复",
+      "syncCheckpoint": "检查点",
+      "syncAssistPool": "辅助池",
+      "syncBodyLag": "区块体滞后",
+      "ovConnectLag": "连接延迟",
+      "ovConnectBoost": "连接加速",
+      "ovResumeTitle": "重启恢复（实时）",
+      "operatorCertTitle": "运维认证（实时）",
+      "operatorCertGates": "个实时 Web 门禁",
+      "operatorCertSolo": "solo",
+      "operatorCertMempoolCorpus": "内存池语料（离线）",
+      "operatorCertMempoolParity": "内存池一致性（实时）",
+      "runCoreProbes": "运行全部探测",
+      "coreStatusCached": "探测缓存 {sec} 秒",
+      "coreStatusCoreRpc": "Core RPC",
+      "coreComparePending": "实时探测待运行 - IBD 期间刷新或打开功能 → 运行全部探测",
+      "jsonRpc": "JSON-RPC",
+      "jsonRpcHint": "供脚本和钱包使用 - 在设置中启用监听地址。",
+      "dataDir": "数据目录",
+      "dataDirHint": "当前网络的链数据存放在此文件夹下。",
+      "hashrate": "算力（估算）",
+      "hashrateHint": "由链尖难度推算 - 非矿池实时数据。",
+      "blockInterval": "出块间隔",
+      "blockIntervalHint": "最近区块头之间的平均秒数。",
+      "bestHash": "最佳区块哈希",
+      "openMempool": "打开内存池标签页",
+      "miningPayouts": "挖矿收益（24 小时，本地扫描）",
+      "syncWaitDismiss": "关闭",
+      "syncWaitFull": "全节点：请保持 DogeGo 运行，直到初始区块下载完成。当链距离链尖不足 2016 个区块时，钱包发送和部分功能才会解锁。进度会被保存，你可以关闭浏览器稍后再打开。",
+      "syncWaitHeaders": "区块头仍在追赶。请保持 DogeGo 运行；区块头到达网络链尖后会继续下载区块。",
+      "syncWaitSpv": "SPV 模式：请等待区块头同步完成。区块头到达网络链尖后，钱包发送即会解锁。",
+      "syncWaitTitle": "请稍候。节点仍在同步"
+    },
+    "send": {
+      "title": "发送 DOGE",
+      "coinSearchPlaceholder": "搜索地址、标签或交易",
+      "coinSearchAria": "搜索币",
+      "coinRangeAria": "金额范围",
+      "coinMinPlaceholder": "最小 DOGE",
+      "coinMinAria": "最小金额 (DOGE)",
+      "coinMaxPlaceholder": "最大 DOGE",
+      "coinMaxAria": "最大金额 (DOGE)",
+      "coinSortAria": "排序",
+      "coinSortLargest": "金额从大到小",
+      "coinSortSmallest": "金额从小到大",
+      "coinSortNewest": "最新优先",
+      "coinSortOldest": "最早优先",
+      "coinSortCount": "币数最多",
+      "coinSortAddress": "地址 A-Z",
+      "coinViewAria": "视图",
+      "coinViewGroups": "按地址",
+      "coinViewCoins": "全部币",
+      "coinSpendableOnly": "仅可花费",
+      "coinClear": "清除",
+      "coinSelectMatching": "全选匹配项",
+      "coinNeedWallet": "启用钱包后才能使用币控制。",
+      "coinLoadError": "无法加载币。",
+      "coinLoading": "正在加载币…",
+      "coinShowMore": "显示更多（{shown} / {total}）",
+      "coinMatchSummary": "{coins} · {amount} DOGE",
+      "coinAddressCount": "{n} 个地址",
+      "coinOfWallet": "钱包共 {n} 个",
+      "coinSelectedSummary": "已选 {n} 个 · {amount} DOGE",
+      "coinRetry": "重试",
+      "coinNoMatch": "没有符合筛选条件的币。",
+      "coinSelectCapped": "已选择 {total} 个匹配币中的前 {shown} 个。单笔交易无法花费更多。",
+      "coinImported": "导入的钱包",
+      "subtitle": "当全节点和 UTXO 缓存就绪后，从内置钱包发送 DOGE。",
+      "spvHint": "SPV 模式 - 本次运行无法广播。",
+      "newPayment": "新交易",
+      "payTo": "接收方地址",
+      "amount": "金额 (DOGE)",
+      "sendBtn": "发送 DOGE",
+      "payToPlaceholder": "钱包同步中…",
+      "amountPlaceholder": "0.00",
+      "pqBannerTitle": "量子就绪钱包。",
+      "pqBannerDetail": "每次发送时自动附加后量子 OP_RETURN 承诺（FLC1 载体）。",
+      "advancedPq": "高级 PQ 覆盖",
+      "advancedPqHint": "可选的手动承诺覆盖。默认情况下，DogeGo 在每次发送时生成量子就绪的 OP_RETURN 证明。",
+      "tag": "标签",
+      "commitment": "承诺 (hex)",
+      "commitPlaceholder": "64 位十六进制字符",
+      "helpTab": "帮助：发送标签页",
+      "tabPayment": "交易",
+      "tabAdvanced": "高级",
+      "pqDisabledHint": "后量子承诺已关闭。在设置 → 钱包中启用，以便每次发送附加 FLC1 证明。",
+      "pqModeLabel": "PQ 发送模式",
+      "pqModeOpReturn": "OP_RETURN",
+      "pqModeCarrier": "PQ Send 和 PQ Reveal",
+      "pqToggle": "抗量子发送",
+      "pqPaymentName": "PQ Send",
+      "pqRevealName": "PQ Reveal",
+      "pqPaymentHint": "发送 DOGE，并锁定承载证明的币。",
+      "pqRevealHint": "公布证明，并在扣除少量手续费后退回这些币。",
+      "pqToggleOnHint": "开启：收款人收到完整金额。证明发送锁定币，证明公开在扣除少量手续费后退回。",
+      "pqToggleOffHint": "关闭：标准狗狗币交易，不附带抗量子证明。",
+      "recvToastTitle": "已收到交易",
+      "recvToastPending": "待确认，等待区块",
+      "recvToastConfirmed": "{n} 次确认",
+      "recvToastTo": "收款地址",
+      "recvToastStatus": "状态",
+      "recvToastDetails": "详情",
+      "recvToastMore": "另收到 {n} 笔交易。请查看交易记录。",
+      "pqCarrierHint": "载体模式需要在 设置 → 钱包 中启用 pq_carrier。",
+      "available": "可用余额",
+      "max": "最大",
+      "networkFee": "网络手续费",
+      "feeHint": "慢速固定为 0.001 DOGE，标准为 0.01 DOGE，快速为 0.1 DOGE。这是固定的矿工费。很大的交易不能低于每 kB 0.001 DOGE，所以慢速有时会略高。",
+      "feeFixed": "固定手续费",
+      "feeTitle": "交易手续费",
+      "feeRate": "费率（DOGE/kB）",
+      "feeRateHint": "在“交易”标签页选择手续费速度。自定义仅适用于本笔交易；钱包默认值 (settxfee) 保持不变。",
+      "subtractFee": "从金额中扣除手续费（收款方收到更少）",
+      "coinControl": "选择输入（可选）",
+      "coinControlHint": "留空则自动选择 UTXO。需要明确控制时选择特定币。",
+      "mainnetEncryptTitle": "主网：发送前请加密钱包",
+      "mainnetEncryptBody": "在 wallet.json 加密之前，主网上的花费和导出会被阻止。设置 → 钱包 → 加密钱包文件，或 控制台 → encryptwallet。",
+      "addressBookAria": "地址簿",
+      "addressBookPlaceholder": "地址簿",
+      "addressHint": "确认前会检查：标准地址、脚本地址、多签和时间锁（P2SH）。",
+      "addressInvalid": "不是此网络上有效的 Dogecoin 地址。",
+      "addressValidP2PKH": "有效的标准地址（P2PKH）。",
+      "addressValidP2SH": "有效的脚本地址（P2SH：多签或时间锁）。",
+      "contactNamePlaceholder": "此地址的名称",
+      "contactNeedName": "请先为此地址输入名称。",
+      "contactSaved": "已保存到地址簿。",
+      "saveContact": "保存到地址簿",
+      "feeSlow": "慢速",
+      "feeNormal": "标准",
+      "feeFast": "快速",
+      "feeCustom": "自定义",
+      "feeCustomHint": "自行选择手续费率",
+      "feeEta": "约 {n} 分钟",
+      "feeSpeedAria": "网络手续费速度",
+      "pqSkipPill": "后量子已关闭",
+      "pqSkipLowBalance": "后量子已关闭。余额大约低于 {hold} DOGE，无法单独留出证明所需的币。",
+      "pqSkipAmount": "这个金额没有开启后量子。证明大约还需要在付款之外留出 {hold} DOGE。",
+      "pqFeePill": "后量子",
+      "pqFeeNote": "包含 {fee} DOGE 的后量子证明费，从余额中支付。",
+      "amountOverBalance": "金额超过可用余额（{available} DOGE）。",
+      "amountOverSelected": "金额超过所选币（{available} DOGE）。",
+      "amountFeeOverBalance": "该金额加上网络手续费超过可用余额（{available} DOGE）。请降低金额或使用最大。",
+      "amountFeeOverSelected": "该金额加上网络手续费超过所选币（{available} DOGE）。请降低金额或使用最大。",
+      "amountProofOverBalance": "该金额加上证明和网络手续费超过可用余额（{available} DOGE）。请降低金额或使用最大。",
+      "amountProofOverSelected": "该金额加上证明和网络手续费超过所选币（{available} DOGE）。请降低金额或使用最大。"
+    },
+    "receive": {
+      "title": "接收 DOGE",
+      "subtitle": "分享此地址。检测到付款后，二维码会切换到下一个派生地址，下一笔币会落在未来量子计算机尚未见过的密钥上。",
+      "mainnetEncryptTitle": "主网：充值前请加密",
+      "mainnetEncryptBody": "您的钱包文件仍为明文。在接收主网资金之前，请在 设置 → 钱包 中加密。无论如何，PQ 载体密钥都仅限 DogeGo 使用。",
+      "tabAddress": "地址",
+      "tabImport": "导入密钥",
+      "tabMessages": "签名与验证",
+      "tabBook": "地址簿",
+      "yourAddress": "您的地址",
+      "recvKeypoolSize": "keypool {n}",
+      "recvCorePoolIndices": "Core pool 索引 {n}",
+      "keypoolRefill": "补充 keypool",
+      "keypoolRefilling": "正在补充 HD keypool…",
+      "keypoolRefillOk": "Keypool 已补充",
+      "copy": "复制",
+      "copied": "已复制到剪贴板",
+      "backupTitle": "备份钱包",
+      "backupBody": "下载 wallet.json 副本并离线保存在安全位置。若无备份，设备故障时无法恢复资金。",
+      "backupEncryptWarning": "明文 wallet.json 包含 HD 种子和私钥。仪表盘 PIN 仅锁定 Web UI。在控制台执行 encryptwallet 以加密磁盘上的钱包文件。",
+      "backupPortableHint": "两种备份方式：下载备份（wallet.json）可恢复此 DogeGo 钱包，包括 PQ 设置。对于 Dogecoin Core 或其他钱包，请使用 控制台 → dumpwallet（仅标准 DOGE 密钥；PQ 载体密钥不可移植）。",
+      "backupRotateHint": "若许久未轮换密钥，请考虑将资金移至新的 HD 钱包。",
+      "downloadBackup": "下载备份",
+      "rotateKeys": "轮换密钥",
+      "dismiss30": "30 天内不再显示",
+      "importWif": "导入 WIF",
+      "importWifHint": "将主网或测试网私钥 (WIF) 导入此钱包。",
+      "privateKey": "私钥 (WIF)",
+      "privateKeyPlaceholder": "以 Q 或 6 开头…",
+      "labelOptional": "标签（可选）",
+      "import": "导入",
+      "mnemonicTitle": "助记词 / BIP38",
+      "mnemonicHint": "从 BIP39 助记词恢复 HD 钱包，或导入 BIP38 加密纸钱包。",
+      "seedPhrase": "助记词",
+      "seedPlaceholder": "12 或 24 个词…",
+      "passphraseOptional": "口令（可选）",
+      "importMnemonic": "导入助记词",
+      "comingSoon": "即将推出",
+      "bip38Key": "BIP38 密钥",
+      "bip38Passphrase": "BIP38 口令",
+      "importBip38": "解密并导入",
+      "walletDatTitle": "Core wallet.dat",
+      "walletDatHint": "从本机 Dogecoin Core wallet.dat 迁移密钥。未加密文件可原生导入；加密文件可用钱包口令原生解密，或使用 Core RPC 回退（设置 → 高级）。",
+      "walletDatDatadirHint": "出于安全考虑，DogeGo 仅读取节点 datadir 内的 wallet.dat。请先将文件复制到那里，然后使用“浏览”在该文件夹下选择它（显示在 设置 → 常规 中）。",
+      "walletDatKeypoolHint": "当探测显示仅 pool 行（pool_keys_unmatched）时，导入仍会成功 - DogeGo 会补充新的 HD 接收密钥。匹配的接收公钥以 Core pool 索引标签重放至 wallet.json。",
+      "walletDatPath": "wallet.dat 绝对路径",
+      "walletDatPassphrase": "钱包口令（加密 wallet.dat）",
+      "walletDatPassphrasePlaceholder": "未加密则留空",
+      "walletDatViaCore": "使用 Core dumpwallet (via_core_rpc)",
+      "walletDatProbe": "探测",
+      "walletDatImport": "导入 wallet.dat",
+      "walletDatProbing": "正在探测 wallet.dat…",
+      "walletDatImporting": "正在导入 wallet.dat…",
+      "walletDatProbeNeedsPassphrase": "加密钱包 - 在下方输入钱包口令，然后导入（原生 CCrypter 解密）。",
+      "addressBook": "地址簿",
+      "addressBookHint": "本节点 wallet.json 中记录的所有 HD、导入、仅观察及联署地址。",
+      "abFilterPlaceholder": "筛选地址、路径或标签…",
+      "abTypeLabel": "地址类型",
+      "abTypeAll": "全部类型",
+      "abTypeReceive": "接收",
+      "abTypeChange": "找零",
+      "abTypeWatch": "仅观察",
+      "abTypeCosigner": "共同签名者",
+      "abTypeKeypool": "Keypool",
+      "abGenerate": "生成地址",
+      "abCopy": "复制",
+      "abCopied": "已复制",
+      "abEditLabel": "编辑标签",
+      "abSaveLabel": "保存",
+      "abCancelLabel": "取消",
+      "abNoMatch": "没有地址匹配您的筛选条件。",
+      "abGenerateFailed": "无法生成地址。",
+      "abNewTitle": "新接收地址",
+      "abNewHint": "复制此地址以分享。添加可选标签以便稍后在地址簿中查找。",
+      "abNewGenerating": "正在生成地址…",
+      "abNewDone": "完成",
+      "abLabelPlaceholder": "例如 商店、小费、交易所…",
+      "signMessage": "签名消息",
+      "signHint": "与 Core 兼容的紧凑签名，用于您的钱包地址。",
+      "message": "消息",
+      "messagePlaceholder": "待签名消息…",
+      "sign": "签名",
+      "signature": "签名 (base64)",
+      "sigCopied": "签名已复制到剪贴板",
+      "verifyMessage": "验证消息",
+      "address": "地址",
+      "addressPlaceholder": "D… 地址",
+      "verify": "验证",
+      "rotateTitle": "自动密钥轮换",
+      "rotateHint": "自动密钥轮换会生成新 HD 钱包，将全部余额扫入其中，验证旧钱包已空，然后将 DogeGo 切换到新密钥。请先下载备份。",
+      "rotateStep1": "下载钱包备份（必需）",
+      "rotateStep2": "准备 → 扫入全部币 → 等待确认",
+      "rotateStep3": "验证余额为空 → 完成 → 可选删除旧归档",
+      "rotatePrepare": "1. 准备新钱包",
+      "rotateSweep": "2. 扫入余额",
+      "rotateVerify": "3. 验证",
+      "rotateFinalize": "4. 完成",
+      "rotateCancel": "取消",
+      "rotateDeleteArchive": "删除旧钱包归档",
+      "sectionsAria": "接收分区",
+      "qrAria": "地址二维码",
+      "abColAddress": "地址",
+      "abColPath": "路径 / 类型",
+      "abColLabel": "标签",
+      "abEmpty": "尚无已跟踪地址。",
+      "walletDisabled": "配置中已禁用钱包（nowallet）。保存配置并重启节点以重新启用。",
+      "verifyRunning": "正在验证签名…",
+      "verifyValid": "签名有效。",
+      "verifyInvalid": "签名无效。",
+      "importWifOk": "已导入。重新扫描可能需要一些时间。",
+      "importAddrOk": "已导入。地址：{address} - 可能需要重新扫描。",
+      "importAddrOkShort": "已导入。地址：{address}",
+      "abCount": "{total} 个地址",
+      "abRemove": "移除",
+      "abShowMore": "显示更多",
+      "abShowing": "显示 {shown} / {total}",
+      "abTypeFamily": "家庭",
+      "backupLastNone": "此浏览器尚未下载过备份。",
+      "backupOpen": "打开备份",
+      "backupPanelHint": "下载此节点 wallet.json 的副本。文件只会从本地节点传到此浏览器。DogeGo 不会在屏幕上显示该文件。请离线保存，不要通过电子邮件发送或粘贴到聊天中。",
+      "backupRemindBody": "最近 30 天内此浏览器没有下载过备份。打开“备份”标签页，将 wallet.json 离线保存。",
+      "restoreBackup": "恢复备份",
+      "tabBackup": "备份",
+      "walletJsonHint": "从本机上另一个 DogeGo wallet.json 添加密钥。加密和未加密的文件都可以。此节点上已有的钱包会保留。这不会替换此节点正在使用的钱包。",
+      "walletJsonImport": "导入 wallet.json",
+      "walletJsonPassphrase": "该文件的密码短语",
+      "walletJsonPassphrasePlaceholder": "该文件已加密时必填",
+      "walletJsonPath": "wallet.json 的绝对路径",
+      "walletJsonTitle": "DogeGo wallet.json",
+      "rescanTitle": "正在重新扫描钱包",
+      "rescanDetail": "正在从高度 {from} 读取已存储的区块。已索引 {indexed} / {target}。",
+      "rescanNone": "无"
+    },
+    "history": {
+      "title": "历史",
+      "subtitle": "在此节点上索引的钱包交易。",
+      "filterPlaceholder": "搜索地址、标签或 txid…",
+      "transactionsLabel": "笔交易",
+      "exportCsv": "导出 CSV",
+      "exportCsvTitle": "将钱包历史导出为 CSV",
+      "typeFiltersAria": "按交易类型筛选",
+      "typeAll": "全部",
+      "typeReceived": "接收",
+      "typeSent": "发送",
+      "typeMining": "挖矿",
+      "typeQuantum": "量子",
+      "loadingMsg": "正在获取钱包历史…",
+      "loadAllRemaining": "加载全部剩余",
+      "clearSearch": "清除搜索",
+      "pausedIbd": "初始区块下载期间暂停钱包历史。",
+      "pausedConnectLag": "节点正在连接区块（落后 {lag}），钱包历史已暂停。",
+      "pausedScanBuilding": "重新扫描正在建立历史索引 - 请在进度完成后打开历史，或查看设置 → 钱包。"
+    },
+    "mempool": {
+      "title": "内存池",
+      "subtitle": "仅保存在此节点上的未确认交易，非全网。",
+      "summary": "摘要",
+      "transactions": "交易",
+      "policy": "策略",
+      "broadcast": "广播",
+      "parityTitle": "Core 策略对等探测",
+      "parityHint": "里程碑 D：在本节点运行无状态 testmempoolaccept 行。完整语料库：go test ./consensus -run TestCoreMempool。",
+      "parityRun": "运行对等探测",
+      "parityOk": "所有行通过",
+      "parityOkCore": "DogeGo 与 Core 一致",
+      "parityCoreDrift": "DogeGo 通过 - Core 有差异",
+      "parityFail": "部分行失败",
+      "paritySkipped": "已跳过",
+      "statefulTitle": "有状态 mempool（里程碑 D）",
+      "statefulHint": "离线有状态语料库在进程内运行；live 24/24 场景在 reboot testnet 上通过脚本执行。",
+      "statefulOfflineOk": "离线语料库通过",
+      "statefulOfflineFail": "离线语料库失败",
+      "statefulLivePending": "live 门禁待运行",
+      "statefulLiveReady": "可运行 live 24/24 探测",
+      "statefulNotReboot": "当前网络仅离线"
+    },
+    "docs": {
+      "title": "文档",
+      "subtitle": "随此二进制文件附带的嵌入式操作员文档。",
+      "menu": "文档菜单",
+      "menuOpen": "打开文档菜单",
+      "menuClose": "关闭文档菜单",
+      "search": "搜索文档…",
+      "back": "返回",
+      "index": "索引"
+    },
+    "features": {
+      "title": "功能与 Core 对等",
+      "subtitle": "本 DogeGo 构建版今日能力 vs Dogecoin Core。",
+      "parityTitle": "Core 对等一览",
+      "parityStandalone": "独立节点认证",
+      "parityStandalonePartial": "进行中",
+      "parityStandaloneReady": "出口门槛已达成",
+      "parityFeaturesLive": "能力已上线",
+      "parityFeaturesPartial": "能力部分实现",
+      "parityGapsOpen": "缺口未解决",
+      "parityGapsPartial": "缺口部分解决",
+      "parityGapsDeclined": "有意不实现",
+      "parityRoadmap": "路线图已完成",
+      "parityRpcLive": "RPC 已上线",
+      "parityRpcPartial": "RPC 部分实现",
+      "parityRpcStub": "RPC 占位",
+      "parityProtocolLock": "协议锁定（本节点）",
+      "parityProtocolLockOk": "正常",
+      "parityProtocolLockFail": "不一致",
+      "parityOfflineCorpus": "内存池语料（离线）",
+      "guidanceTitle": "何时用 Dogecoin Core vs DogeGo",
+      "guidanceCore": "说明",
+      "guidanceDogeGo": "试用 DogeGo 当您想要",
+      "guidanceIntentional": "有意差异（非缺陷）",
+      "legendTitle": "状态图例",
+      "legendLive": "适用于典型运维流程。",
+      "legendPartial": "已有 MVP；边界情况或 Core 缺口仍在。",
+      "legendPlanned": "待办 - 未开始或工作量大。",
+      "legendDeclined": "设计上不在范围内。",
+      "liveTitle": "当前节点状态",
+      "roadmapTitle": "路线图要点",
+      "gapsTitle": "自我认证（原生存储）",
+      "gapsHint": "Core-compatible consensus, RPC, wallet migration, and mining ship in this build. DogeGo uses its own Go storage layout (headers/, rawblocks/, utxo.cache, Pebble wallet.db) instead of Core LevelDB. Optional long-haul soak (dogego cert live-soak, weekly-live, workflow 10) is self-certification of that layout's resilience, not a missing Core feature. Probes above remain available when you want to run them.",
+      "rpcTitle": "JSON-RPC 命令",
+      "rpcHint": "本构建注册的方法 - 根据帮助文本分类（live / partial / stub）。",
+      "rpcFilter": "筛选方法…",
+      "rpcColMethod": "方法",
+      "rpcColClass": "类别",
+      "rpcColHelp": "帮助",
+      "openTab": "打开",
+      "corePrefix": "Core：",
+      "docsLink": "相关文档",
+      "certTitle": "认证里程碑 (A/B/D/E)",
+      "certCorpusMempool": "内存池向量",
+      "certCorpusScript": "传统脚本测试",
+      "certCorpusHeaders": "头 harness",
+      "certCorpusBlocks": "区块连接",
+      "certCorpusProbe": "实时对等探测行",
+      "certHarnessHint": "离线 harness：运行 go test ./consensus/... -run TestCore 及 scripts/ 下的 PowerShell 脚本。",
+      "certLiveTitle": "实时操作员认证",
+      "certLiveHint": "此 DogeGo 节点上的十三项 loopback 检查。与 Dogecoin Core 对比为可选（设置 → 高级 → core_rpc_addr）。Solo N/13 在未配置 Core 时将可选 Core 门视为通过。",
+      "certLivePass": "Web 探测通过",
+      "certLiveFail": "Web 探测失败",
+      "certLiveAllOk": "所有实时 Web 门禁通过",
+      "certLiveSomeFail": "部分实时 Web 门禁失败",
+      "certLiveSoloOk": "Solo 门通过（Core 证书可选）",
+      "certLiveSoloPass": "Solo 节点可选",
+      "certLivePending": "运行探测以获取实时状态",
+      "certCached": "{{sec}} 秒前缓存",
+      "certScriptTitle": "脚本 / 浸泡门（PowerShell）",
+      "certScriptHint": "从仓库根目录使用 DOGEGO_* 环境标志运行。破坏性门仅限 testnet/dev。",
+      "certScriptOnly": "仅脚本/离线",
+      "certOffline": "离线测试",
+      "certScripts": "运维脚本",
+      "coreCompareTitle": "可选：与 Dogecoin Core 对比",
+      "coreCompareHint": "针对 Dogecoin Core 原始协议的可选参考检查。DogeGo 无需 Core 即可完全自主运行。仅在需要并排一致性时设置 core_rpc_addr。",
+      "coreCompareRefresh": "刷新可选对比",
+      "coreCompareUnavailable": "无法连接 Core（可选）",
+      "coreCompareOptional": "未配置 - 独立节点正常",
+      "coreCompareSoloLockOk": "协议锁定正常（独立校验）",
+      "coreCompareProtocolLockFail": "协议锁定不一致",
+      "coreCompareOk": "链字段在容差范围内",
+      "coreCompareVerifyWarn": "verifychain 不一致 - 见功能标签页",
+      "coreCompareMismatch": "链不一致 - 见下方字段",
+      "coreMaintTitle": "Core 维护探测",
+      "coreMaintHint": "里程碑 E：verifychain、getindexinfo、getchaintxstats、getblockfilter - 对应 scripts/core_maintenance_workflow.ps1。",
+      "coreMaintRefresh": "运行维护探测",
+      "coreMaintOk": "维护检查通过",
+      "coreMaintWarn": "维护警告",
+      "coreMaintFail": "发现维护问题",
+      "coreMaintSyncing": "同步中 (检查通过)",
+      "coreResumeTitle": "重启恢复探测",
+      "coreResumeHint": "里程碑 E：rawblocks_sync 检查点 vs 连续区块体及 IBD 辅助池 - 对应 scripts/core_restart_resume_check.ps1。",
+      "coreResumeRefresh": "运行重启恢复探测",
+      "coreResumeOk": "重启恢复检查通过",
+      "coreResumeWarn": "重启恢复警告",
+      "coreResumeFail": "发现重启恢复问题",
+      "coreIbdConvergeTitle": "IBD 收敛快照",
+      "coreIbdConvergeHint": "里程碑 E：区块头、连续区块体、连接加速、区块体覆盖率。限时窗口：dogego cert ibd-convergence 或 scripts/ibd_convergence_check.ps1。",
+      "coreIbdConvergeRefresh": "运行 IBD 收敛探测",
+      "coreIbdConvergeOk": "IBD 快照正常",
+      "coreIbdConvergeWarn": "IBD 快照警告",
+      "coreIbdConvergeFail": "IBD 快照失败",
+      "coreIbdConvergeSkipped": "已跳过（RPC 未就绪）",
+      "coreAddrmanTitle": "Addrman 快照",
+      "coreAddrmanHint": "部分 Core addrman：getaddrmaninfo 的桶统计与 getblockchaininfo 的 dogego_addrbook_* 字段交叉核对。",
+      "coreAddrmanRefresh": "运行 addrman 探测",
+      "coreAddrmanOk": "Addrman 正常",
+      "coreAddrmanWarn": "Addrman 警告",
+      "coreAddrmanFail": "Addrman 失败",
+      "coreAddrmanSkipped": "已跳过（P2P 已禁用）",
+      "coreAutostartTitle": "OS 登录自启动探测",
+      "coreAutostartHint": "验证 OS 登录启动是否与 dogecoinconf.json 中的 autostart=login 一致 - 镜像 dogego cert autostart。",
+      "coreAutostartRefresh": "运行自启动探测",
+      "coreAutostartOk": "自启动正常",
+      "coreAutostartWarn": "自启动警告",
+      "coreAutostartFail": "缺少自启动",
+      "coreAutostartOff": "自启动关闭",
+      "coreAutostartOffHint": "autostart=disable - 在设置 → 界面或设置向导中启用登录自启动。",
+      "coreRunnerTitle": "CI runner 就绪状态 (dogego-live)",
+      "coreRunnerHint": "dogego-live runner 的配置清单 + reboottestnet RPC 预检 - 对应 dogego cert weekly；完整套件：dogego cert weekly-live；里程碑 B soak：dogego cert live-soak。",
+      "coreRunnerRefresh": "运行 runner 探测",
+      "coreRunnerOk": "Runner 就绪",
+      "coreRunnerWarn": "Runner 部分就绪",
+      "coreRunnerFail": "Runner 问题",
+      "coreProbesTitle": "实时运维探测",
+      "coreProbesHint": "对本 DogeGo 节点的一键 loopback 检查。与 Dogecoin Core 的并排对比为可选 - 留空 core_rpc_addr 即可完全自主运行。",
+      "coreProbesRefresh": "运行全部探测",
+      "coreProbeJumpHint": "跳转到探测卡片",
+      "coreProbeCompare": "对比",
+      "coreProbeMaint": "维护",
+      "coreProbeResume": "重启恢复",
+      "coreProbeIbd": "IBD 快照",
+      "coreProbeConnect": "连接延迟",
+      "coreProbeConnectOk": "连接延迟在阈值内",
+      "coreProbeConnectFail": "连接延迟超过阈值",
+      "coreProbeConnectIbd": "IBD 期间预期较高延迟",
+      "certViewProbe": "查看探测",
+      "coreProbeMempool": "内存池",
+      "coreProbeWallet": "钱包",
+      "coreWalletOk": "钱包检查通过",
+      "coreWalletWarn": "钱包警告",
+      "coreWalletFail": "钱包问题",
+      "coreWalletSkipped": "钱包未启用",
+      "coreWalletTitle": "Core 钱包探测",
+      "coreWalletHint": "里程碑 E：getwalletinfo、getbalance、getnewaddress、validateaddress - 对应 scripts/core_wallet_workflow.ps1。",
+      "coreWalletRefresh": "运行钱包探测",
+      "coreWalletHardwarePsbt": "硬件 PSBT 签名",
+      "coreProbeApisTitle": "探测 API 目录",
+      "coreProbeApisHint": "供脚本和 Features 捆绑包使用的环回 JSON 端点。",
+      "coreProbeBundled": "包含在 /api/core-probes",
+      "coreProbeReindex": "重建索引",
+      "coreProbeBip152": "BIP152",
+      "coreProbeMining": "挖矿",
+      "coreProbePq": "PQ",
+      "coreProbeEndToEnd": "端到端",
+      "coreEndToEndOk": "通过",
+      "coreEndToEndFail": "失败",
+      "coreE2eTitle": "端到端工作流探测",
+      "coreE2eHint": "里程碑 E：节点健康、重启恢复、维护、重建索引、BIP152 HB、钱包 - 对应 scripts/core_end_to_end_workflow.ps1 必选步骤。",
+      "coreE2eRefresh": "运行端到端探测",
+      "coreFieldEvidenceTitle": "现场证据（Milestone A）",
+      "coreFieldEvidenceHint": "离线提交的主网区块/头语料库，以及 TestCoreMainnetFieldHeaderPoW 和 field_disk_connect_cert.ps1 的 live dogedata/mainnet 就绪状态。",
+      "coreFieldEvidenceRefresh": "运行现场证据探测",
+      "coreFieldEvidenceOk": "Live 现场就绪",
+      "coreFieldEvidenceOffline": "仅离线语料库",
+      "coreFieldEvidenceWarn": "部分 live",
+      "coreFieldEvidenceMainnetOnly": "live 探测仅 mainnet",
+      "coreE2eOk": "工作流通过",
+      "coreE2eFail": "工作流失败",
+      "coreE2eSkipped": "已跳过",
+      "coreReindexTitle": "重建索引探测",
+      "coreReindexHint": "里程碑 E：必需 RPC 方法 + getindexinfo 同步 - 对应 scripts/core_reindex_prune_workflow.ps1（仅检查）。",
+      "coreReindexRefresh": "运行重建索引探测",
+      "coreReindexOk": "重建索引通过",
+      "coreReindexWarn": "重建索引警告",
+      "coreReindexFail": "重建索引问题",
+      "coreBip152Title": "BIP152 紧凑区块探测",
+      "coreBip152Hint": "里程碑 E：getpeerinfo 的 bip152_hb_to/from，追上后协商 HB - 对应 scripts/core_bip152_probe.ps1。",
+      "coreBip152Refresh": "运行 BIP152 探测",
+      "coreBip152Ok": "BIP152 检查通过",
+      "coreBip152Warn": "BIP152 警告",
+      "coreBip152Fail": "发现 BIP152 问题",
+      "coreBip152Skipped": "RPC 未就绪",
+      "coreMiningTitle": "矿工就绪（Core 对等）",
+      "coreMiningHint": "Core 风格的挖矿 RPC：getmininginfo + getblocktemplate（Digishield bits、BIP22 longpoll）+ aux 时代的 createauxblock。运行探测进行验证；链顶一致时可选择与 Core GBT 对比。",
+      "coreMiningRefresh": "运行挖矿探测",
+      "coreMiningOk": "矿工就绪",
+      "coreMiningWarn": "挖矿警告",
+      "coreMiningFail": "发现挖矿问题",
+      "coreMiningSkipped": "RPC 未就绪",
+      "corePqTitle": "后量子格式探测",
+      "corePqHint": "离线检查 OP_RETURN、证明发送 和证明公开。Falcon 是区块浏览器能够验证的经典压缩 Falcon-512。Dilithium 为纯 Go。Raccoon-G 是由 Ed Tubbs 移植的树内版本（CGO -tags raccoon_g；无占位实现）。仅验证端；不是生产级 PQ 安全。",
+      "corePqRefresh": "运行 PQ 探测",
+      "corePqOk": "PQ 格式检查通过",
+      "corePqFail": "发现 PQ 格式问题",
+      "live": {
+        "mode": "模式",
+        "network": "网络",
+        "p2p": "P2P",
+        "p2pHealth": "P2P 健康",
+        "peers": "节点",
+        "listen": "监听",
+        "wallet": "钱包",
+        "txIndex": "交易索引",
+        "rawBlocks": "原始区块",
+        "analytics": "分析侧车",
+        "relayMin": "中继最低",
+        "pkgAnc": "包祖先",
+        "coreRpc": "Core RPC",
+        "coreRpcDefault": "默认",
+        "operatorCert": "运维认证",
+        "mempoolCorpus": "内存池语料",
+        "utxoReplay": "UTXO 回放"
+      }
+    },
+    "blockstep": {
+      "title": "BlockStep",
+      "subtitle": "逐块浏览。"
+    },
+    "explorer": {
+      "title": "浏览器",
+      "subtitle": "在此节点上搜索区块、交易和地址。"
+    },
+    "analytics": {
+      "title": "分析",
+      "subtitle": "来自嵌入式 sidecar 的本地链分析。",
+      "ibdFocusTitle": "初始区块下载进行中",
+      "ibdFocusBody": "繁重的分析索引已暂停，以便节点更快到达链顶。IBD 完成后将解锁图表和目录指标。",
+      "diskShowMore": "显示更多",
+      "diskShowLess": "收起",
+      "peersTitle": "已连接节点",
+      "peersHint": "实时 P2P 会话（getpeerinfo）。显示入站与出站连接、同步角色，以及节点是否通告 DogeGo QUIC 中继（NODE_DOGEGO_RELAY_CGNAT）。",
+      "peersEmpty": "尚无已连接节点。请检查设置 → P2P 模式与防火墙规则。",
+      "peersLoadFailed": "无法加载节点列表。",
+      "ibdRecoveryTitle": "区块恢复",
+      "ibdRecoveryHint": "实时显示卡住、缺失、停滞或损坏的高度，以及 DogeGo 正在采取的恢复措施（节点、时长、最近操作）。",
+      "ibdRecoveryEmpty": "暂无恢复事件。",
+      "peerDirTitle": "网络节点",
+      "peerDirHint": "实时节点目录（NodesTracker 风格）。处于链顶的健康全节点会被优先用于区块和区块头下载。",
+      "peerDirEmpty": "尚未编目任何节点。",
+      "peersDgrUsing": "此节点正通过 DGR 中继隧道 P2P",
+      "peersDgrActive": "活动中继",
+      "peersDgrMode": "P2P 模式",
+      "addedTitle": "手动节点（addnode）",
+      "addedHint": "保存在配置中的持久节点。移除时会尽可能断开匹配的会话（主同步节点保持连接）。",
+      "addedPlaceholder": "host:22556 或 局域网 IP:端口",
+      "addedAdd": "添加",
+      "addedOnetry": "连接一次",
+      "addedEmpty": "暂无手动节点。",
+      "addedConnected": "已连接",
+      "addedNotConnected": "未连接",
+      "addedRemove": "移除",
+      "peerDisconnect": "断开",
+      "colDirection": "方向",
+      "colAddress": "地址",
+      "colRole": "角色",
+      "colType": "类型",
+      "colHeight": "起始高度",
+      "colSynced": "已同步区块",
+      "colPing": "Ping",
+      "colTraffic": "流量",
+      "colUserAgent": "User agent",
+      "colFlags": "标志",
+      "reorgTitle": "Chain reorgs",
+      "reorgHint": "Recorded when this node elects a heavier fork and truncates the header tip. Includes displaced miners, AuxPoW, and UTC hour for correlation.",
+      "forkHistoryChange": "变更",
+      "forkHistoryHeight": "高度",
+      "forkHistoryHint": "每一行是此节点执行的一项共识变更，按区块高度排序。软分叉收紧旧节点仍然接受的规则。硬分叉改变难度或区块格式，旧软件因此无法跟随该链。",
+      "forkHistoryKind": "类型",
+      "forkHistoryStatus": "在此链上",
+      "forkHistoryTitle": "Dogecoin 协议变更",
+      "forkHistoryWhat": "变更内容",
+      "forksHint": "Dogecoin 协议变更（AuxPoW 及其他分叉）、对等节点链尖的实时分歧、软分叉部署，以及此节点上最近的重组。"
+    },
+    "extensions": {
+      "title": "Extensions",
+      "subtitle": "Install optional packages, enable or disable. Extensions never access wallet keys.",
+      "backCatalog": "返回目录",
+      "devManual": "Developer manual",
+      "devManualHint": "如何为 DogeGo 构建和打包扩展。",
+      "showMore": "Show more",
+      "showLess": "Show less"
+    },
+    "console": {
+      "title": "控制台",
+      "subtitle": "对此节点的 JSON-RPC（仅 loopback）及内存活动日志。",
+      "coreProbesTitle": "运维探测（此节点）",
+      "coreProbesHint": "此 DogeGo 节点上的 loopback GET 探测。仅在设置 → 高级中设置 core_rpc_addr 时可选对比 Dogecoin Core。",
+      "tutorialTitle": "RPC 教程",
+      "tutorialHint": "使用 RPC 表单进行进程内调用（无需 HTTP 认证）。Cookbook 列出每个方法及 curl 与 CLI 示例。",
+      "tutorialOpenDoc": "打开教程",
+      "tutorialReference": "HTML 参考",
+      "cookbookTitle": "方法 Cookbook",
+      "cookbookHint": "此构建支持的全部 JSON-RPC 方法。点击在控制台使用填充表单；复制 curl 或 CLI 用于脚本。",
+      "cookbookSearch": "搜索方法",
+      "rpc": "RPC",
+      "method": "方法",
+      "params": "参数（JSON 数组）",
+      "activityLog": "活动日志",
+      "autoScroll": "自动滚动",
+      "activityLogHint": "只有打开此标签时才会采集实时日志。离开控制台（或隐藏标签）会停止采集，以便同步保持快速。"
+    },
+    "checks": {
+      "amount": "金额（DOGE）",
+      "copied": "已复制。",
+      "copyAddr": "复制地址",
+      "copyKey": "复制兑现密钥",
+      "copyRedeem": "复制赎回脚本",
+      "create": "创建支票",
+      "createFund": "创建并注资",
+      "empty": "还没有支票。",
+      "expire": "到期日期（可选）",
+      "fund": "为此支票注资",
+      "funded": "已注资",
+      "hint": "创建支票不会移动任何币。准备好后再为其注资。兑现密钥是收款人在解锁日期后与赎回脚本一起导入的内容。",
+      "listTitle": "你的支票",
+      "lockedKey": "解锁钱包以显示兑现密钥。",
+      "memo": "备注",
+      "newTitle": "新支票",
+      "open": "尚未注资",
+      "payTo": "接收方",
+      "remove": "从列表中移除",
+      "subtitle": "一个带时间锁的 Dogecoin 地址。收款人可在解锁日期兑现。可选的到期日期让此钱包可以收回这些币。",
+      "title": "开支票",
+      "unlock": "解锁日期"
+    },
+    "family": {
+      "add": "添加成员",
+      "addFunds": "添加资金",
+      "addrQr": "扫码向此家庭钱包发送 DOGE。",
+      "empty": "还没有家庭成员。",
+      "hideQr": "隐藏二维码",
+      "hint": "该二维码是这位成员的私钥。只给本人看，并且只在此钱包解锁时显示。它不会被保存为图片。",
+      "listTitle": "家庭成员",
+      "lockUtxos": "锁定 UTXO",
+      "locked": "钱包已锁定。解锁后才能显示家庭成员。",
+      "name": "名称",
+      "newTitle": "添加成员",
+      "qrHelp": "在 DogecoinWallet.org 中扫描此码以启用这位家庭成员。",
+      "remove": "移除",
+      "showQr": "显示激活二维码",
+      "spendLocked": "支出已锁定。在你解锁这些 UTXO 之前，此钱包不能花费这些币。",
+      "spendUnlocked": "支出已解锁。此钱包可以花费这些币。",
+      "subtitle": "在这里添加家庭成员。对方在 DogecoinWallet.org 钱包中扫描二维码即可启用该成员。成员列表保存在 DogeGo 中。",
+      "title": "家庭模式",
+      "unlockUtxos": "解锁 UTXO"
+    },
+    "multisig": {
+      "addKey": "添加另一个密钥",
+      "copyAddr": "复制地址",
+      "copyRedeem": "复制赎回脚本",
+      "create": "创建多签",
+      "empty": "还没有多签地址。",
+      "hint": "先添加此钱包的密钥，再粘贴其他压缩公钥。创建多签需要钱包备份，以便你能恢复地址、赎回脚本和这里保存的每一个密钥。",
+      "keys": "公钥",
+      "label": "名称",
+      "listTitle": "你的多签地址",
+      "myKey": "添加我的密钥",
+      "newTitle": "新建多签",
+      "remove": "从列表中移除",
+      "required": "所需签名数（m）",
+      "send": "发送到此地址",
+      "subtitle": "创建一个需要多个密钥的地址。分享该地址，并让每位签名者都保存赎回脚本。",
+      "title": "多签钱包"
+    },
+    "reports": {
+      "colAddress": "地址",
+      "colAmount": "金额",
+      "colDate": "日期",
+      "colFee": "矿工费",
+      "colKind": "类型",
+      "colTx": "交易",
+      "count": "{n} 笔交易",
+      "csv": "导出 CSV",
+      "empty": "该时间范围内没有钱包活动。",
+      "feeHint": "“已发送”是发送到其他地址的金额。矿工费是每次发送的单独成本，会从“净额”中扣除。",
+      "fees": "矿工费",
+      "from": "从",
+      "generate": "生成报告",
+      "json": "导出 JSON",
+      "net": "净额",
+      "print": "打印视图",
+      "received": "已收到",
+      "sent": "已发送",
+      "subtitle": "来自此钱包历史记录的汇总。可导出文件用于报税或记账。",
+      "title": "会计报告",
+      "to": "到",
+      "colWhen": "时间",
+      "docTitle": "钱包报告",
+      "generated": "生成于 {when} · {zone}"
+    },
+    "flight": {
+      "showDetails": "显示详情",
+      "hideDetails": "隐藏详情",
+      "status": "状态",
+      "amount": "金额",
+      "to": "收款",
+      "transaction": "交易",
+      "started": "已开始",
+      "confirmations": "确认数",
+      "notBroadcast": "尚未广播",
+      "storyConfirmed": "这笔付款已进入区块。",
+      "storyMempool": "本节点已接受。正在等待矿工把它打进区块。",
+      "storyBroadcast": "已签名。正在向节点广播。",
+      "storySigning": "正在构建并签名这笔付款。",
+      "storyQueued": "正在等待节点可以广播。",
+      "storyFailed": "发送没有完成。",
+      "pqPairNote": "后量子发送是两笔交易。PQ Send 转移 DOGE 并锁定币。PQ Reveal 公布证明，并在扣除一小笔手续费后把这些币退回。"
+    }
+  },
+  "syncDock": {
+    "remainingBlocks": "剩余区块 {n}",
+    "remainingTip": "待下载的剩余区块（区块头链顶减去已存储区块体）",
+    "remainingHeadersTip": "待下载的剩余区块头",
+    "etaTip": "下载完剩余区块的预计时间",
+    "rateTip": "区块下载速率",
+    "pctTip": "已存储区块（金色，上层）占网络高度的百分比；下层浅金色为区块头",
+    "layersTip": "浅金色：区块头对比网络。金色（上层）：已存储区块对比网络。",
+    "headers": "正在下载区块头",
+    "headersAndBodies": "正在下载区块头和区块",
+    "bodies": "正在下载区块",
+    "syncing": "同步中…",
+    "synced": "已同步",
+    "loading": "加载中…",
+    "connected": "已连接",
+    "storedBodies": "已存区块体",
+    "behindHeaders": "落后头",
+    "bodyLag": "区块体滞后",
+    "checkpoint": "检查点",
+    "assistPool": "辅助池",
+    "downloadRate": "下载速率",
+    "chainDisk": "链磁盘",
+    "connectBoost": "连接加速",
+    "eta": "预计时间",
+    "etaEstimating": "正在估算 ETA…",
+    "remaining": "剩余",
+    "peersOutIn": "出站/入站节点",
+    "mempool": "内存池",
+    "txProcessed": "已处理交易",
+    "operatorCert": "运维认证",
+    "operatorCertOk": "通过",
+    "operatorCertFail": "待查",
+    "mempoolCorpusShort": "语料",
+    "utxoReplay": "UTXO 回放",
+    "recoverHeaders": "恢复区块头",
+    "collapse": "折叠",
+    "loadingLocal": "正在加载本地数据",
+    "updating": "Updating…",
+    "staleSub": "显示最近一次已知数据 · 正在刷新",
+    "warn": {
+      "checkpoint_ahead_of_contiguous": "检查点领先于连续区块体",
+      "assist_peer_pool_empty_during_ibd": "IBD 期间辅助池为空",
+      "connect_lag_above_threshold": "连接滞后超过阈值"
+    },
+    "recoveringShort": "正在恢复链状态",
+    "loadingFiles": "正在加载链文件",
+    "etaUnknownTip": "正在处理。暂时无法估算剩余时间。"
+  },
+  "modals": {
+    "transaction": "交易",
+    "unlockWallet": "解锁钱包",
+    "unlockLead": "钱包文件已加密。输入 passphrase 以加载支出密钥（Core walletpassphrase）。",
+    "walletPassphrase": "钱包 passphrase",
+    "unlockTimeout": "解锁时长（秒，0 = 直至锁定）",
+    "unlockHint": "与仪表盘 PIN 无关。CLI：dogego-cli walletpassphrase \"…\" 600",
+    "unlockBtn": "解锁",
+    "confirmSend": "确认发送",
+    "close": "关闭",
+    "walletOtp": "2FA 验证码 (身份验证器应用或恢复码)",
+    "walletOtpNeeded": "请输入身份验证器应用中的 6 位验证码。",
+    "walletOtpTitle": "2FA 验证码",
+    "walletOtpSendLead": "此笔交易超过 2FA 阈值。请输入身份验证器应用中的验证码。",
+    "walletOtpGo": "确认",
+    "walletOtpSendCancelled": "已取消发送: 此金额需要 2FA 验证码。"
+  },
+  "overview": {
+    "blockTip": {
+      "label": "区块尖端",
+      "help": "磁盘上连续存储的最高区块体高度。同步期间在下载完成前会落后于区块头尖端。",
+      "foot": "已存储区块高度"
+    },
+    "headerTip": {
+      "label": "区块头尖端",
+      "help": "节点已验证的区块头链上的最佳区块高度。同步期间可能领先于已下载的区块体。",
+      "foot": "最佳链高度"
+    },
+    "chainTip": {
+      "label": "链顶",
+      "help": "此节点上存储的最高连续区块体（区块链顶）。",
+      "foot": "已存储区块体",
+      "blocks": "区块"
+    },
+    "sync": {
+      "label": "同步",
+      "help": "已有存储区块体的区块头链比例。这是下载进度，不是 UTXO 连接。",
+      "foot": "区块 vs 区块头"
+    },
+    "coverage": {
+      "label": "覆盖",
+      "help": "区块 vs 区块头是已存区块体相对本地头尖端。区块头 vs 网络是你的头尖端相对最佳对等高度。索引 vs 链是交易或过滤器索引高度相对头尖端。",
+      "foot": "区块头 vs 网络 · 索引 vs 链"
+    },
+    "hashrate": {
+      "label": "算力",
+      "help": "由头尖端难度和狗狗币 60 秒目标间隔估算的全网算力。",
+      "foot": "全网估计"
+    },
+    "mining": {
+      "label": "挖矿",
+      "help": "挖矿开启时本地独挖算力以及本节点已找到的区块数。",
+      "foot": "已找到区块"
+    },
+    "mempool": {
+      "label": "内存池",
+      "help": "纳入区块前在节点内存池中等待的交易。",
+      "foot": "内存中交易数"
+    },
+    "txProcessed": {
+      "label": "已处理交易",
+      "help": "已连接链上累计索引的交易（启用 tx 索引时）。",
+      "foot": "已索引于已连接链"
+    },
+    "peers": {
+      "label": "对等节点",
+      "help": "节点建立的出站连接，以及来自其他节点的入站连接（监听时）。",
+      "foot": "出 / 入"
+    },
+    "network": {
+      "label": "网络",
+      "help": "mainnet 为正式 Dogecoin。testnet 为本仓库中的 reboot 测试链。"
+    },
+    "chainDisk": {
+      "label": "链磁盘",
+      "help": "网络 datadir 下的总大小（headers、rawblocks、indexes）。"
+    }
+  },
+  "msg": {
+    "preflightOk": "所有关键检查已通过。警告仅供参考 - 仍可启动。",
+    "preflightWarn": "部分检查报告了警告。启动前请查看下方内容。",
+    "saveOk": "配置已保存。",
+    "saveErr": "无法保存配置。",
+    "pinMismatch": "PIN 字段必须一致且恰好为 6 位数字。",
+    "starting": "正在启动节点…"
+  },
+  "sectionHelp": {
+    "pages": {
+      "overview": {
+        "title": "本节点的主页。链高度、同步、对等节点、内存池，以及钱包是否可以花费。",
+        "kpiTitle": "四个实时指标：区块头尖端、已存储的链比例、本地挖矿和内存池大小。",
+        "activityTitle": "这台电脑上同步、对等节点和内存池的实时图表。",
+        "syncChart": "三根柱：已下载的区块头、已存储的区块体，以及 UTXO 连接（从创世开始重放花费检查）。",
+        "peersChart": "本节点拨出的出站对等节点，以及连入的入站对等节点。",
+        "mempoolChart": "内存池里有多少笔交易，以及它们占用多少字节。",
+        "mempoolDist": "按大小分组的内存池交易，用来看池子里是小额交易多还是大额交易多。",
+        "ibdPhaseTitle": "首次同步正处在哪一阶段：区块头、区块体或链状态连接。",
+        "p2pTitle": "本节点如何接入 Dogecoin 网络：端口、对等节点和可选中继。",
+        "operatorCertTitle": "本版本运营检查的通过或失败：钱包、紧凑区块、挖矿模板以及其他项。",
+        "ovResumeTitle": "上次重启后，已存储的区块和链状态检查点是否仍然一致。"
+      },
+      "features": {
+        "coreCompareTitle": "与 Dogecoin Core 并排对照。在设置的高级项里填写了 Core RPC 地址时才会运行。",
+        "title": "本版本实现了什么，以及可以在本节点上运行的实时检查。",
+        "coreProbesTitle": "在这个正在运行的节点上一键做健康检查。填写了 Core RPC 地址时会包含 Core 对照。",
+        "legendTitle": "状态标签的含义：已上线、部分、计划中。",
+        "coreProbeApisTitle": "同一批检查的 HTTP 路径，这台机器上的脚本可以调用。",
+        "coreMaintTitle": "运行 verifychain 以及索引和区块过滤器检查。链状态仍在重放时会很重。",
+        "coreResumeTitle": "检查重启后已存储的区块和链状态检查点是否相符。",
+        "coreIbdConvergeTitle": "区块头下载、区块下载和链状态连接的快照。",
+        "coreAddrmanTitle": "本节点用来发现新对等节点的地址簿快照。",
+        "coreAutostartTitle": "登录这台电脑时是否自动启动本节点。",
+        "coreRunnerTitle": "这台机器是否具备 dogego-live 认证运行器所需的条件。",
+        "coreWalletTitle": "检查内置钱包：锁定状态、地址，以及钱包页面使用的调用。",
+        "corePqTitle": "检查后量子承诺格式。这是钱包功能。共识规则保持不变。",
+        "coreReindexTitle": "报告交易索引或区块过滤器索引是否需要重建。它不会开始重建。",
+        "coreBip152Title": "紧凑区块中继（BIP152）：哪些对等节点在发送高带宽紧凑区块。",
+        "coreMiningTitle": "getblocktemplate 和 AuxPoW 模板是否已为矿工准备好。",
+        "coreE2eTitle": "一组运营检查，从链尖端到钱包和挖矿模板。",
+        "certTitle": "认证分组 A、B、D 和 E：离线关卡，以及这个正在运行的节点能检查什么。",
+        "certLiveTitle": "本节点可以自己运行的检查，不需要单独的测试脚本。",
+        "certScriptTitle": "可选的 PowerShell 浸泡测试。没有它们节点也能运行。",
+        "roadmapTitle": "标记为以后版本的项目。",
+        "coreFieldEvidenceTitle": "这个数据文件夹是否包含主网现场检查所期望的文件。",
+        "gapsTitle": "对本节点自身区块存储的自检。",
+        "rpcTitle": "本版本接受的 JSON-RPC 方法，以及每项的简短用途。"
+      },
+      "send": {
+        "title": "用这个钱包创建一笔 Dogecoin 交易。确认之前不会广播。",
+        "newPayment": "收款人、金额、网络手续费速度，以及可选标签。签名前请先看确认对话框。",
+        "feeTitle": "加到这笔交易上的手续费。手续费更高，更可能在接下来的区块里被挖出。",
+        "coinControl": "选择要花费的币。保持关闭时由钱包来选。",
+        "advancedPq": "这笔交易上的可选后量子承诺。Dogecoin 共识规则保持不变。"
+      },
+      "checks": {
+        "title": "开一张 Dogecoin 支票，收款人用你提供的信息兑现。",
+        "newTitle": "金额、收款人，以及兑现这张支票所需的秘密。",
+        "listTitle": "这个钱包开出的支票，以及哪些仍然未兑现。"
+      },
+      "family": {
+        "title": "你添加的人可以从这个钱包花费，每个人都有你设定的限额。",
+        "newTitle": "添加一位家庭成员、对方的地址，以及可以花费的金额。",
+        "listTitle": "已经在这个钱包上的成员，以及你给他们的限额。"
+      },
+      "reports": {
+        "title": "这个钱包历史里的收入和支出，供你自己记账。"
+      },
+      "multisig": {
+        "title": "在币可以转移之前需要不止一个签名的地址。",
+        "newTitle": "创建多重签名地址，并选择需要多少个签名。",
+        "listTitle": "这个钱包可以为其签名的多重签名地址。"
+      },
+      "receive": {
+        "title": "用来把 DOGE 收进这个钱包的地址和导入工具。",
+        "yourAddress": "分享此地址即可接收 DOGE。检测到付款后（包括仍在等待打包的付款），二维码会切换到下一个派生地址。狗狗币地址在花费之前不会公开公钥，因此下一笔付款会落到尚未出现在链上的密钥。这缩小了未来量子计算机可以攻击的范围。已经发到旧地址的币仍留在此钱包中。",
+        "importWif": "添加 WIF 形式的私钥，使它的币显示在这个钱包里。",
+        "mnemonicTitle": "用恢复短语还原，或导入 BIP38 加密的密钥。",
+        "walletDatTitle": "读取 Dogecoin Core 的 wallet.dat，并把其中的密钥带进这个钱包。",
+        "walletJsonTitle": "打开另一个数据文件夹里的 DogeGo wallet.json，并在这里使用。",
+        "signMessage": "为一段文字签名，以便别人证明这个钱包控制该地址。",
+        "verifyMessage": "检查一条消息是否由某个地址的所有者签名。",
+        "addressBook": "为地址保存的名称，发送和接收时可以显示标签。",
+        "tabBackup": "保存这个钱包的副本，以便在另一台电脑上恢复。",
+        "abNewTitle": "一个新的收款地址。复制它，需要的话在地址簿里保存标签。"
+      },
+      "history": {
+        "title": "这个钱包发出和收到的交易，最新的在前。"
+      },
+      "mempool": {
+        "title": "等待被挖出的交易，以及用来测试和广播一笔交易的工具。",
+        "parityTitle": "对照本节点内存池策略检查过的示例交易。",
+        "statefulTitle": "依赖仍在内存中的较早交易的内存池规则。"
+      },
+      "docs": {
+        "title": "运行节点、钱包和 JSON-RPC 的指南。"
+      },
+      "blockstep": {
+        "title": "逐步查看已经存在这里的区块，从时间线直到一笔交易。"
+      },
+      "explorer": {
+        "title": "在本节点已存储的数据里查找区块、交易或地址。"
+      },
+      "analytics": {
+        "title": "来自本节点链数据的图表：对等节点、分叉、重组和磁盘占用。",
+        "peersTitle": "当前已连接的对等节点，含高度、地址和流量。",
+        "addedTitle": "你用 addnode 添加的对等节点。在你移除之前会留在配置里。",
+        "ibdRecoveryTitle": "在停滞、超时或坏对等节点之后重新取回的区块。",
+        "peerDirTitle": "从网络学到的地址，包括本节点尚未连接的对等节点。",
+        "forkHistoryTitle": "本节点强制执行的每一项共识变更，按高度排序，以及链是否已经超过该高度。",
+        "reorgTitle": "为这个网络保存的重组：深度、矿工，以及发生的小时。"
+      },
+      "console": {
+        "title": "在本节点上运行 JSON-RPC 并阅读实时日志。调用留在这台机器上。",
+        "activityLog": "保存在内存中的最近日志行。自动滚动会跟着新行。",
+        "coreProbesTitle": "本节点上的只读健康检查。每个按钮把 JSON 写进 RPC 框。全部探测和维护也会运行 verifychain 和 getindexinfo，链状态仍在重放时会很重。",
+        "tutorialTitle": "如何使用 RPC 表单，以及完整教程和 HTML 方法列表。",
+        "cookbookTitle": "本版本的每一个 JSON-RPC 方法。在控制台中使用会填好表单。复制 curl 或 CLI 给脚本用。",
+        "rpc": "在本节点上调用一个 JSON-RPC 方法。表单直接与进程通信，所以这里不需要 HTTP RPC 登录。"
+      },
+      "extensions": {
+        "title": "可选软件包。安装、启用，并打开其中一个进入它自己的界面。钱包使用仅限于允许的 RPC 调用。",
+        "devManual": "如何为 DogeGo 构建并打包扩展。"
+      }
+    },
+    "overview": {
+      "chainTip": {
+        "label": "本节点已验证的区块头链上的最高区块高度。"
+      },
+      "sync": {
+        "label": "区块头链中已经有已存储区块的比例。钱包开启时，这里也会显示历史扫描进度。"
+      },
+      "mining": {
+        "label": "挖矿开启时，本地单独矿工的速度以及本节点找到的区块。"
+      },
+      "mempool": {
+        "label": "留在内存里、等待矿工纳入的交易。"
+      }
+    },
+    "titles": {
+      "networkPulse": "最近的链活动：每天的交易数，以及哪些矿工找到了区块。",
+      "transactionsPerDay": "你所选窗口（30 或 90 天）内每天的已确认交易。",
+      "whoFoundTheBlocks": "按挖出它们的 coinbase 地址统计最近区块的份额，数据来自本节点已存储的区块。",
+      "whatAmISyncing": "用白话说明区块头、区块和 UTXO，以及这些柱子速度不同的原因。",
+      "whatIsTheNodeDoing": "当前正在做的事：区块头、区块，或连接链。",
+      "blockchainSync": "区块头高度、已存储区块和已连接的链状态，并根据最近速度估计时间。",
+      "debugJson": "图表背后的原始状态数字，用于某个数字看起来不对的时候。",
+      "sessionPeer": "钉住某个对等节点时，此页用作本次会话参照的节点。",
+      "jsonRpc": "JSON-RPC 端口是否开放，以及本版本接受哪些方法。",
+      "dataDirectory": "这个网络在磁盘上的文件夹：区块、链状态、日志和钱包。",
+      "hashrateEstimate": "根据最新难度和 Dogecoin 约一分钟一个区块的目标估算的全网算力。",
+      "blockInterval": "最近区块之间的典型间隔。Dogecoin 的目标大约是一分钟。",
+      "bestBlockHash": "当前区块头尖端的哈希。同一高度上哈希不同的对等节点在另一条分支上。",
+      "mempool": "本节点已接受、尚未在区块中看到确认的交易。",
+      "miningPayouts24hLocalScan": "本节点在过去一天存储的区块里的 coinbase 支付。",
+      "mempoolSynchronizing": "此视图会等到节点有足够的链数据，才能列出待确认交易。",
+      "transactionSizeDistribution": "按大小分组的待确认交易。",
+      "pendingTransactions": "当前内存池中的每一笔交易，含手续费和大小。",
+      "configMinRelay": "本节点会接受的最低费率，来自它的配置。",
+      "incremental": "替换一笔已在内存池中的交易所需的额外费率。",
+      "packageStandardness": "本节点中继一笔交易之前应用的大小和形态限制。",
+      "blockTemplate": "本节点接下来会从当前内存池挖出的区块预览。",
+      "broadcastTest": "检查一笔原始交易，或从本节点把它发给对等节点。",
+      "rebootTestnetFounderProbe": "检查 reboot-testnet 的创始人设置。它适用于那个测试网络。",
+      "workflow10PreflightDogegoLive": "漫长的 dogego-live 流程的预检。它不会开始挖矿。",
+      "blockExplorerIndexing": "浏览器正在建立本地索引。索引追上来时，搜索结果会逐渐填满。",
+      "postQuantumCommitments": "查找本节点已索引的后量子承诺输出。",
+      "header": "按高度或哈希从本节点取一个区块头。",
+      "block": "取一个本节点已存储的完整区块。",
+      "transaction": "交易索引里有它之后，按 id 取一笔交易。",
+      "decodeHex": "在本节点上解码原始交易或区块的十六进制。不会广播。",
+      "blockTip": "最佳区块头的高度。下载期间它可以超前于已存储的区块。",
+      "blockSync": "已存储区块体相对区块头尖端的百分比。",
+      "storedBlocks": "这个数据文件夹里磁盘上有多少个完整区块。",
+      "network": "这个进程在哪个 Dogecoin 网络上，以及连接了多少对等节点。",
+      "chainDisk": "这个网络的区块头、区块和索引占用的磁盘。",
+      "hashrate": "根据最近难度估算的 Dogecoin 全网算力。",
+      "24hMintedScan": "本节点在过去一天存储的区块里铸出的币。",
+      "chainMetrics": "更长的图表：手续费、出块时间、算力、大小、成交量和矿工。",
+      "transactions": "本节点已存储的链上每天的已确认交易。",
+      "feesPerDay": "每天已确认的交易手续费合计。",
+      "timeBetweenBlocks": "最近区块花了多久，对照一分钟的目标。",
+      "networkHashrate": "根据难度估算的全网算力。",
+      "averageBlockSize": "本节点最近存储的区块的平均大小。",
+      "volumeMovedPerDay": "每天已确认的交易输出合计。",
+      "transfersBySize": "按金额分组的已确认转账。",
+      "latestBlocks": "这里存储的最新区块，含年龄和矿工。",
+      "nodeTimeline": "这台电脑自己随时间采集的样本：磁盘、内存池和同步。这是本地历史。",
+      "chainDataOnDisk": "这台电脑上数据文件夹的大小如何变化。",
+      "mempoolSize": "在本节点上采样的内存池字节大小。",
+      "recentBlockSize": "本节点最近存储的区块大小。",
+      "minerDistribution": "图表窗口内哪些矿工找到了区块。",
+      "headerTiming": "本节点接受的区块头之间的时间。",
+      "topAddressesByUnspentDoge": "本节点已加载的 UTXO 集合中未花费余额最大的地址。",
+      "indexerLocalCatalog": "图表用的旁路数据库。它与共识链状态分开。",
+      "forksDeployments": "Dogecoin 协议变更、对等节点是否在尖端上一致，以及本节点记录的重组。",
+      "localTip": "本节点的区块头高度和尖端哈希，对等节点对比的参照。",
+      "peersAligned": "尖端哈希与本节点一致的已连接对等节点。",
+      "tipDiverged": "同一高度但尖端哈希不同的对等节点：竞争分支，或过时的视图。",
+      "peersAhead": "区块头高度高于本节点的对等节点。",
+      "peerTipDivergence": "每个对等节点的尖端与本节点的比较。分歧表示高度相同而哈希不同。",
+      "softForkDeployments": "此尖端上已埋藏的软分叉和 BIP9，来自 getdeploymentinfo。",
+      "recentReorgEvents": "分析开启期间记录的分叉选举。详情列出被替换的区块。",
+      "totalReorgs": "这个网络的分析数据库里存了多少次重组。",
+      "maxDepth": "记录过的最深重组，以区块计。",
+      "auxpowInvolved": "有多少次记录的重组包含合并挖矿（AuxPoW）区块。",
+      "lastReorg": "最近一次记录的重组发生的时间。",
+      "depthByEvent": "每次记录的重组移除了多少个区块。",
+      "byHourUtc": "记录的重组落在一天中的哪些小时。",
+      "minersOnDisplacedTips": "在记录的重组中失去区块的 coinbase 地址。这是来自 coinbase 输出的关联提示。",
+      "pairWithAnotherPcOnYourLan": "通过地址连接到局域网里的另一个 DogeGo。",
+      "p2pIdentityUserAgent": "本节点在版本消息里发给对等节点的名称。",
+      "ciRunnerDogegoLive": "这台机器上 dogego-live 认证运行器的路径和开关。",
+      "confirm": "确认或取消此对话框中的操作。",
+      "saving": "节点正在写入你的更改。请等到它关闭。",
+      "dashboardPin": "输入 6 位 PIN 以打开仪表板。"
+    },
+    "dgr": {
+      "adminTitle": "可选的 QUIC 中继，让 CGNAT 后面的节点在没有公网端口时也能接受入站对等节点。"
+    },
+    "settings": {
+      "extensionsCatalogSources": "本节点到哪里找扩展包：一个 GitHub 文件夹或 catalog.json 网址。",
+      "title": "保存在 dogecoinconf.json 里的选项。许多要到节点下次启动才生效。",
+      "servicesTitle": "启动或停止这个正在运行的进程的部分功能，不用编辑配置文件。",
+      "generalTitle": "数据文件夹、网络，以及可选的固定种子对等节点。",
+      "seedPeerSummary": "每次启动都拨打的一个对等节点。留空则使用正常的节点发现。",
+      "walletTitle": "开启内置钱包、加密它，并选择后量子发送选项。",
+      "walletBuiltInTitle": "把密钥存在这个数据文件夹里，并使用发送、接收和历史。",
+      "walletEncryptTitle": "加密钱包文件。花费时会要求输入口令。",
+      "walletBackupTitle": "复制钱包文件，或恢复一份早先保存的。",
+      "walletPqTitle": "给你发出的交易附上后量子承诺。共识规则保持不变。",
+      "walletHistoryTitle": "重新扫描区块，让钱包找到自己的币。扫描结束时余额会更新。",
+      "syncTitle": "这个全节点如何存储区块、索引和分析旁路库。",
+      "syncOptionsGroup": "区块下载和存储，包括对已存储区块体的压缩。",
+      "txIndexMaint": "用磁盘上已有的区块重建交易索引。按 txid 查找使用该索引。",
+      "filterIndexMaint": "用已存储的区块重建 BIP158 区块过滤器，这样钱包可以跳过没有自己交易的区块。",
+      "syncAnalyticsGroup": "把本地图表（重组、对等节点采样）记到 dogego_analytics.db。",
+      "miningGroup": "在本节点上单独挖矿：收款地址，以及在 Windows 上的 OpenCL GPU 矿工。",
+      "p2pTitle": "监听端口、对等节点上限，以及本节点如何宣告自己。",
+      "dgrTitle": "中继设置，用于无法接受直接入站端口、位于 CGNAT 后面的节点。",
+      "interfaceTitle": "语言、主题、显示哪些菜单项，以及仪表板 PIN。",
+      "interfaceDisplayGroup": "主题、密度，以及侧栏哪些条目可见。",
+      "securityChecklistTitle": "在让这个节点一直运行之前，值得检查的主机和钱包习惯。",
+      "securityTitle": "打开仪表板的 6 位 PIN。它和钱包口令是不同的秘密。",
+      "dashboardBindsGroup": "仪表板监听的地址和端口。",
+      "localTlsTitle": "在这台电脑上用 HTTPS 提供仪表板，证书留在这台机器上。",
+      "developerGroup": "给正在开发节点的人用的额外日志和调试开关。",
+      "updatesTitle": "在 GitHub 上查找更新的 DogeGo 版本，并从本页安装。",
+      "toolsTitle": "仪表板上的运营操作，例如重建索引。",
+      "advancedTitle": "内存池策略、中继费率，以及 RPC 用户名和密码。",
+      "mempoolGroup": "内存池可以长到多大，以及接受一笔交易的最低手续费。",
+      "packageLimits": "祖先和后代包的上限，与 Core 的限制选项一致。",
+      "standardness": "针对脚本类型和交易形态的中继策略。",
+      "rpcAuthGroup": "打开 HTTP JSON-RPC 端口，并设置客户端必须发送的用户名和密码。",
+      "coreParityTitle": "可选的 Dogecoin Core RPC 地址。只有对照探测会使用它。",
+      "zmqTitle": "发布新区块和交易的 ZeroMQ 套接字，形态与 Core 相同。",
+      "restartModalTitle": "重启 DogeGo 进程以加载配置更改。链从上次保存的链状态继续。"
+    },
+    "field": {
+      "signerCmd": {
+        "label": "外部硬件签名器的命令。密钥留在设备上。"
+      }
+    },
+    "modals": {
+      "transaction": "本节点上一笔交易的输入、输出和确认数。",
+      "unlockWallet": "输入钱包口令，以便本次会话可以签名。仪表板 PIN 是另一个秘密。"
+    }
+  }
+}

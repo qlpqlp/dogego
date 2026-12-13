@@ -1,14 +1,14 @@
 # Building Raccoon-G-44 (libdogecoin in-tree port)
 
-DogeGo vendors the Dogecoin Foundation Raccoon-G-44 C port under
+DogeGo vendors the Raccoon-G-44 C port under
 [`pqcrypto/raccoon_g/native/`](../pqcrypto/raccoon_g/native/)  -  the same tree as
 [libdogecoin `src/raccoon_g` @ 0.1.5-dev](https://github.com/dogecoinfoundation/libdogecoin/tree/0.1.5-dev/src/raccoon_g)
 and [Core green PR #8](https://github.com/dogecoinfoundation/dogecoin/pull/8).
 DogeGo does **not** link the full libdogecoin library; it compiles this port
 via CGO.
 
-**Author (Foundation in-tree port):** [Ed Tubbs](https://github.com/edtubbs)
-([@EdTubbs](https://x.com/EdTubbs)), Dogecoin Foundation. Acknowledgements:
+**Author (in-tree port):** [Ed Tubbs](https://github.com/edtubbs)
+([@EdTubbs](https://x.com/EdTubbs)). Acknowledgements:
 [CREDITS.md](CREDITS.md).
 
 There is **no placeholder crypto**. Without the CGO build, Raccoon-G keygen /
@@ -44,7 +44,7 @@ GitHub Release asset ships real Raccoon-G with no end-user install steps.
 private `-L` directory so the linker cannot prefer Homebrew `.dylib`s (cgo
 merges `#cgo LDFLAGS` with `CGO_LDFLAGS`). Dynamic MinGW / apt / Homebrew links
 would only work on the build agent  -  that caused the Windows `libmpfr-6.dll was
-not found` dialog for [v0.1.0](https://github.com/qlpqlp/dogego/releases).
+not found` dialog for [v0.1.0](https://github.com/dogego-org/dogego/releases).
 
 Workflows:
 
@@ -58,6 +58,7 @@ Push a version tag (`v*`). Release CI builds each platform on its own runner:
 | Asset | Runner | Deps installed by CI |
 |-------|--------|----------------------|
 | `dogego-linux-amd64` | `ubuntu-latest` | `libgmp-dev` `libmpfr-dev` `libzstd-dev` |
+| `dogego-linux-arm64` | `ubuntu-24.04-arm` | `libgmp-dev` `libmpfr-dev` `libzstd-dev` |
 | `dogego-windows-amd64.exe` | `windows-latest` + MSYS2 MinGW | `mingw-w64-*-gmp/mpfr/zstd` |
 | `dogego-darwin-amd64` | `macos-15-intel` | Homebrew `gmp` `mpfr` `zstd` |
 | `dogego-darwin-arm64` | `macos-15` | Homebrew `gmp` `mpfr` `zstd` |
@@ -78,7 +79,7 @@ CGO_ENABLED=1 go build -tags raccoon_g -o dogego ./cmd/dogego
 brew install gmp mpfr zstd pkg-config
 CGO_ENABLED=1 go build -tags raccoon_g -o dogego ./cmd/dogego
 
-# or from DogeGo/: ./build_raccoon.sh
+# or from core/: ./build_raccoon.sh
 ```
 
 Windows local: MSYS2 MinGW + the same packages as CI, then

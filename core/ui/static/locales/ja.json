@@ -1,0 +1,2239 @@
+{
+  "meta": {
+    "code": "ja",
+    "name": "Japanese",
+    "native": "日本語"
+  },
+  "lang": {
+    "label": "言語",
+    "choose": "言語を選択",
+    "aria": "インターフェース言語を選択"
+  },
+  "common": {
+    "browse": "参照",
+    "browseTitle": "システムのファイルダイアログを開く",
+    "pickFolder": "フォルダを選択",
+    "pickFile": "ファイルを選択",
+    "back": "戻る",
+    "next": "次へ",
+    "save": "設定を保存",
+    "saveStart": "保存してノードを起動",
+    "beta": "ベータ",
+    "preRelease": "プレリリース版",
+    "lockWallet": "ウォレットをロック",
+    "toggleSidebar": "サイドバーを切り替え",
+    "pinSidebar": "サイドバーを開いたまま固定",
+    "collapseSidebar": "アイコンのみに折りたたむ",
+    "refresh": "更新",
+    "run": "実行",
+    "show": "{name} を表示",
+    "helpAlways": "クリックでヘルプを固定（閉じるまで表示）",
+    "on": "オン",
+    "off": "オフ",
+    "yes": "はい",
+    "no": "いいえ",
+    "close": "閉じる",
+    "dismiss": "閉じる",
+    "cancel": "キャンセル",
+    "unlock": "ロック解除"
+  },
+  "security": {
+    "pinVerifying": "PIN を確認中…"
+  },
+  "dgr": {
+    "adminTitle": "DogeGo QUIC リレー（CGNAT）",
+    "adminHint": "Starlink やキャリア NAT 向け UDP/QUIC トンネル。P2P モードが CGNAT、both、classic のとき自動有効。",
+    "liveTitle": "ライブ状態（今回の実行）",
+    "liveHint": "DGR 設定変更後はノードを再起動してください。GET /api/dgr から実行中の QUIC リレーを表示します。",
+    "role": "役割",
+    "roleOff": "オフ",
+    "roleOn": "オン",
+    "roleInbound": "インバウンド rdogego（QUIC サーバー）",
+    "roleOutbound": "アウトバウンドクライアント（CGNAT）",
+    "uptime": "稼働時間",
+    "listenCfg": "待受（設定）",
+    "listenBound": "バインド済み UDP",
+    "advertise": "公開アドバタイズ",
+    "relayPort": "リレーポート",
+    "serviceBit": "サービスビット",
+    "usingRelay": "リレー使用中",
+    "activeRelay": "アクティブリレー",
+    "clients": "クライアント",
+    "discovery": "ディスカバリターゲット",
+    "dialOk": "ダイヤル OK / 失敗",
+    "serverCert": "サーバー証明書 SHA-256",
+    "activeRelayCert": "アクティブリレー証明書",
+    "tlsPin": "TLS ピン OK / 失敗",
+    "rateLimited": "レート制限",
+    "copyPin": "コピー",
+    "useServerCertPin": "ライブサーバー証明書ピンを使用",
+    "starting": "DGR サブシステム起動中…",
+    "warnNoRelay": "アウトバウンドリレー未登録 - リレーシードを追加するか、NODE_DOGEGO_RELAY_CGNAT を持つ P2P ピアを待ってください。"
+  },
+  "nav": {
+    "wallet": "ウォレット",
+    "node": "ノード",
+    "home": "ホーム",
+    "menu": "メニュー",
+    "menuClose": "メニューを閉じる",
+    "send": "送信",
+    "receive": "受信",
+    "transactions": "履歴",
+    "overview": "概要",
+    "blockstep": "BlockStep",
+    "explorer": "検索",
+    "mempool": "メモリプール",
+    "guide": "ガイド",
+    "settings": "設定",
+    "analytics": "分析",
+    "docs": "ドキュメント",
+    "features": "機能",
+    "console": "コンソール",
+    "lockDashboard": "ダッシュボードをロック",
+    "unlockDashboard": "ダッシュボードのロックを解除",
+    "extensions": "拡張機能",
+    "extensionsGroup": "設定",
+    "reportIssue": "問題を報告",
+    "checks": "小切手を作成",
+    "family": "ファミリーモード",
+    "multisig": "マルチシグ",
+    "reports": "レポート"
+  },
+  "dashboard": {
+    "tlsCertTitle": "ローカル HTTPS",
+    "tlsCertHint": "ブラウザに証明書の警告が表示される場合、DogeGo のローカル HTTPS では正常な動作です。通信はこのマシン上で暗号化されています。警告を消すには、設定 → インターフェースで DogeGo ローカル CA を信頼するか、dogego tls trust-ca を実行してください。",
+    "codeReviewTitle": "コードは未監査です",
+    "codeReviewBody": "DogeGo はベータ版であり、このコードはまだ正式な監査を受けていません。ウォレット機能を使用する場合は十分に注意し、少額のみでご利用ください。コードベースのレビューと改善に伴い、挙動はまだ変わる可能性があります。"
+  },
+  "wizard": {
+    "title": "DogeGo - セットアップ",
+    "firstRun": "初回起動",
+    "stepKicker": "ステップ {n} / {total}",
+    "noticeBadge": "ベータ",
+    "noticeAck": "この注意事項を読み、理解しました",
+    "noticeContinue": "セットアップへ進む",
+    "steps": {
+      "profile": "プロファイル",
+      "data": "データ",
+      "network": "ネットワーク",
+      "sync": "同期",
+      "finish": "完了"
+    },
+    "stepMeta": [
+      {
+        "title": "セットアップを選択",
+        "desc": "プロファイルを1つ選ぶ - 次の画面で詳細を調整できます。"
+      },
+      {
+        "title": "データフォルダ",
+        "desc": "チェーンファイルの保存場所。ネットワークとモードはプロファイルから決まります。"
+      },
+      {
+        "title": "ネットワークとチェック",
+        "desc": "P2P 接続、ファイアウォール、ポート/CGNAT の自動チェック。"
+      },
+      {
+        "title": "同期とインデックス",
+        "desc": "フルノードのダウンロードオプション（SPV モードではスキップ）。"
+      },
+      {
+        "title": "ダッシュボードと完了",
+        "desc": "Web UI、任意の PIN、ノードの起動。"
+      }
+    ],
+    "profileEssential": "下のカードをタップしてください。各オプションでネットワーク、ノードモード、ウォレット、P2P のデフォルトが設定されます。",
+    "profiles": {
+      "firstRun": {
+        "title": "テストネットを試す",
+        "sub": "フルノード · ウォレット有効 · 初回起動に最適",
+        "tags": [
+          "testnet",
+          "full",
+          "auto peers"
+        ]
+      },
+      "mainnet": {
+        "title": "メインネット フルノード",
+        "sub": "本番 Dogecoin - 同期に時間がかかり、完全検証",
+        "tags": [
+          "mainnet",
+          "full",
+          "relay"
+        ]
+      },
+      "mainnetWallet": {
+        "title": "メインネット + ウォレット",
+        "sub": "送信/受信付きフルノード - 完了時にダッシュボード PIN を設定",
+        "tags": [
+          "mainnet",
+          "wallet",
+          "full"
+        ]
+      },
+      "spvWallet": {
+        "title": "ライト SPV + ウォレット",
+        "sub": "ヘッダーのみ · 低ディスク · CGNAT 向け",
+        "tags": [
+          "testnet",
+          "spv",
+          "cgnat"
+        ]
+      }
+    },
+    "showAdvanced": "後のステップで詳細オプションを表示",
+    "loadingTitle": "DogeGo を起動中",
+    "loadingSave": "設定を保存してノードを起動しています…",
+    "tlsCertTitle": "ローカル HTTPS",
+    "tlsCertHint": "ブラウザに証明書の警告が表示される場合、DogeGo のローカル HTTPS では正常な動作です。ダッシュボードは自動生成された証明書を使い、このマシン上で通信を暗号化します。警告を消すには DogeGo ローカル CA（既定で有効）を信頼するか、あとで設定 → インターフェースから HTTPS を無効にしてください。",
+    "loadingHttpsHint": "暗号化されたダッシュボードを開いています… DogeGo CA が信頼されるまで、ブラウザの証明書通知が一度表示されるのは正常です。",
+    "loadingFounder": "ファウンダー事前チェックを実行中…",
+    "loadingDashboard": "ダッシュボードを待機中…",
+    "loadingHint": "なんという忍耐。Wow。",
+    "dataEssential": "データフォルダとネットワークを選んでください。既知のシードがない限り、ピア探索は自動のままにしてください。",
+    "dataEssentialDual": "両方のノードで共有するデータフォルダを選んでください。シードを指定しない限り、ピア探索は自動のままです。",
+    "whatSetupDoes": "このセットアップの内容",
+    "networkEssential": "起動前の接続と自動チェック。Starlink やポート転送ができない場合は cgnat を使用してください。",
+    "syncEssential": "フルノードはチェーンをダウンロードします。<strong>推奨のディスク配置</strong>が初期状態で有効です。まとめられた <code>blk*.dat</code> とコンパクトな tx インデックスです（エクスプローラ検索は完全なままです）。ブロック圧縮は、オンにするまでオフです。",
+    "spvSkip": "SPV モード - フルノード同期オプションは使用しません。P2P に進んでください。",
+    "finishEssential": "もう少しです。初期設定のままで問題ありません。多くの人は<strong>ウォレットをバックアップ</strong>し、<strong>パスフレーズを選ぶ</strong>だけで十分です。ここは後から設定で変更できます。",
+    "finishEssentialDual": "もう少しです。ノードは2つ起動します。mainnet は <code>localhost:2013</code>、testnet は <code>localhost:2014</code> です。両方のウォレットをバックアップし、パスフレーズを選んでください。下の PIN は両方のダッシュボードをロックします。",
+    "backupTitle": "ウォレットのバックアップ（必須）",
+    "backupBody": "wallet.json のコピーをダウンロードし、オフラインの安全な場所に保管してください。バックアップがないと端末故障時に資金を復元できません。",
+    "backupEncryptWarning": "ウォレットを暗号化しない限り、このファイルには HD シードとすべての秘密鍵（インポート含む）が平文で含まれます。前のステップでダッシュボード PIN を設定（この UI のみロック）し、起動後にコンソール → encryptwallet で強力な passphrase を使いディスク上の wallet.json を暗号化してください。バックアップは現金のように扱い、可能な限りオフラインで暗号化保存してください。",
+    "pinNotWalletEncrypt": "任意：チェックなしでダッシュボード PIN なしで起動できます。有効時は両方のフィールドが正確に 6 桁で一致する必要があります。ダッシュボード PIN は web_security.json にハッシュされ、このブラウザセッションのみを保護します。wallet.json は暗号化しません。起動後 encryptwallet でディスク上の鍵暗号化を行ってください。",
+    "backupPending": "ウォレットのバックアップをダウンロードし、安全に保管したことを確認してください。",
+    "backupConfirm": "バックアップをダウンロードしました - 安全に保管したら下のチェックボックスをオンにしてください。",
+    "backupReady": "バックアップを確認しました。ノードを起動できます。",
+    "backupAck": "ウォレットのバックアップを安全な場所に保存しました",
+    "backupAckRequired": "起動する前にウォレットのバックアップを保存したことを確認してください。",
+    "walletEncryptTitle": "起動時にウォレットを暗号化",
+    "walletEncryptEnable": "今すぐ wallet.json を暗号化（Core encryptwallet）",
+    "walletEncryptHint": "上記バックアップをダウンロード後に推奨。バックアップファイルは平文です。オフライン保存してください。暗号化後ノードはロック状態で起動します。この passphrase で解除して送信（ダッシュボードまたは dogego-cli walletpassphrase）。",
+    "walletPass": "ウォレット passphrase",
+    "walletPassConfirm": "passphrase 確認",
+    "walletPassRequired": "暗号化有効時はウォレット passphrase を入力してください。",
+    "walletPassMismatch": "ウォレット passphrase と確認が一致する必要があります。",
+    "downloadBackup": "バックアップをダウンロード",
+    "dashboardApi": "ダッシュボードと API",
+    "dashboardSecurity": "ダッシュボードのセキュリティ（推奨）",
+    "optionalFlags": "任意のフラグ",
+    "advancedRelay": "詳細 - メモリプールリレーポリシー（任意）",
+    "reviewTitle": "確認",
+    "preflightTitle": "自動チェック",
+    "preflightRerun": "再実行",
+    "preflightHint": "このステップを開くと実行 - ファイアウォール、ポート、受信 TCP 22556 が届くかどうか、ポート転送手順付きの CGNAT 検出。",
+    "preflightUseCgnat": "CGNAT 回避策を使う",
+    "footLove": "Dogecoin コミュニティへの愛を込めて開発しました。",
+    "footSaved": "dogecoinconf.json に保存 - ダッシュボードの設定からいつでも変更できます。",
+    "langTitle": "言語を選択",
+    "langLead": "DogeGo とセットアップウィザードはこの言語を使います。後から上部の言語メニューで変更できます。",
+    "themeLabel": "外観",
+    "langContinue": "続ける"
+  },
+  "settings": {
+    "title": "設定",
+    "essentialDesc": "ここでネットワーク、データフォルダ、ダッシュボード PIN を変更できます。パスや P2P を変更したらノードを再起動してください。",
+    "advancedDesc": "dogecoinconf.json に保存されます。ほとんどのオプションは dogego node の再起動後に適用されます。各フィールドの ? にマウスを置くと簡単な説明が表示されます。",
+    "servicesTitle": "サービス（今回の実行）",
+    "servicesHint": "サブシステムをすぐに起動または停止します。下のタブの設定は特記がない限り、次回のノード起動時に有効になります。",
+    "tabs": {
+      "general": "一般",
+      "wallet": "ウォレット",
+      "tools": "ツール",
+      "sync": "同期とインデックス",
+      "p2p": "P2P",
+      "interface": "インターフェース",
+      "updates": "更新",
+      "extensions": "拡張機能",
+      "advanced": "詳細"
+    },
+    "extensionsTitle": "拡張機能",
+    "extensionsHint": "オプションの DogeGo 拡張機能。カタログソースの参照、zip のインストール、有効化/無効化。拡張機能はウォレット鍵にアクセスしません。",
+    "extensionsDetails": "詳細",
+    "extensionsCatalogSources": "カタログソース",
+    "extensionsCatalogSourcesHint": "GitHub フォルダまたは raw catalog.json URL。既定で公式 DogeGo カタログを含みます。",
+    "extensionsCatalogSourcesPlaceholder": "https://github.com/owner/repo/tree/main/path/to/extensions/",
+    "extensionsCatalogSourcesAdd": "ソースを追加",
+    "extensionsRefresh": "カタログを更新",
+    "extensionsInstallZip": "zip をインストール",
+    "walletTitle": "ウォレットとポスト量子",
+    "walletHint": "組み込み HD ウォレットの設定。下で有効にすると次回の送信から OP_RETURN ポスト量子コミットメントが付きます。",
+    "walletBuiltInTitle": "組み込みウォレット",
+    "walletEnable": "組み込みウォレットを有効化",
+    "walletEnableHint": "オフにすると設定で nowallet になります。設定を保存してノードを再起動してください。",
+    "walletEncryptTitle": "ウォレットファイル暗号化",
+    "walletEncryptHint": "ディスク上の wallet.json を暗号化（Core encryptwallet）。設定 → インターフェースのダッシュボード PIN とは別です。",
+    "walletEncryptOff": "ウォレットファイルは暗号化されていません。下で passphrase を設定して wallet.json を暗号化してください。",
+    "walletEncryptLoading": "ウォレットの暗号化状態を確認中…",
+    "walletEncryptLocked": "支出鍵がロックされています。送信または署名するには解除（Core walletpassphrase）。",
+    "walletEncryptUnlocked": "支出鍵は {time} まで解除されています。",
+    "walletEncryptUnlockedOpen": "支出鍵が解除されています（自動ロックタイムアウトなし）。",
+    "walletUnlockKeys": "鍵を解除",
+    "walletLockKeys": "鍵をロック",
+    "walletPqTitle": "ポスト量子送信",
+    "walletPqHint": "オン時、各送信にフェーズ1 OP_RETURN コミットメント（既定 FLC1）を付与。wallet.json に即保存。",
+    "walletHistoryTitle": "ウォレット履歴",
+    "walletDisabledConfig": "設定でウォレット無効（nowallet）。設定を保存してノードを再起動してください。",
+    "walletUnavailable": "この実行ではウォレットが読み込まれていません。",
+    "walletPqOn": "ポスト量子送信オン - 各送信に {tag} OP_RETURN。",
+    "walletPqOff": "ポスト量子送信オフ。下で有効にして FLC1 コミットメントを付与。",
+    "walletPqCarrierOn": "証明の送信と証明の公開が有効です。送信は証明の送信 でコインをロックし、証明の公開 で証明を公開できます。",
+    "walletPqCarrierOff": "証明の送信と証明の公開は無効です。下の pq_carrier を有効にしてください。",
+    "generalTitle": "パスとネットワーク",
+    "networkBothHint": "1つのネットワーク、または両方。両方を選ぶと、同じデータフォルダでもう1つのノードが動きます。メインネットは localhost:2013、テストネットは localhost:2014 です。チェーンは別フォルダのままです。反映するには再起動します。",
+    "seedPeerSummary": "固定シードピア（任意）",
+    "syncTitle": "フルノードと同期",
+    "syncHint": "過去ブロックのダウンロードとローカルインデックスを制御します。ノードモードが SPV の場合は無視されます。",
+    "syncOptionsGroup": "ブロック同期とストレージ",
+    "filterIndexMaint": "ブロックフィルターインデックスメンテナンス",
+    "syncAnalyticsGroup": "分析サイドカー",
+    "miningGroup": "マイニング",
+    "miningHint": "リブートテストネットとメインネットのプロセス内ソロ (`mine`)。Prefer GPU は OpenCL 利用時に GPU、なければマルチコア CPU。メインネットソロは AuxPoW です。",
+    "txIndexMaint": "トランザクションインデックスのメンテナンス",
+    "filterMaint": "ブロックフィルターインデックスのメンテナンス",
+    "analyticsTitle": "分析",
+    "miningTitle": "マイニング",
+    "toolsTitle": "ノードツールと RPC アクション",
+    "toolsHint": "ガイド付きフォームで一般的な RPC コマンドを実行。カテゴリ別に整理。コンソールタブ不要。",
+    "p2pTitle": "P2P 接続",
+    "p2pHint": "維持するピア数とインバウンド接続の受け入れ。再起動が必要です。",
+    "dgrTitle": "DogeGo リレー（CGNAT）",
+    "dgrHint": "QUIC で公開 DogeGo リレーに登録し、キャリアグレード NAT を回避します。メトリクスは概要 → ネットワークと GET /api/dgr に表示されます。",
+    "dgrSetupLead": "2 つの役割：1 つを選択。Dogecoin P2P ポート 22556（TCP）とは別です。",
+    "dgrPathClientTitle": "リレーを使用（CGNAT クライアント）",
+    "dgrPathClientBody": "Starlink、モバイル、インバウンド不可の家庭ネットワーク向け。QUIC UDP で公開 DogeGo リレーにダイヤルアウト。ルーターのポート転送不要。",
+    "dgrPathClientPorts": "あなたのノード：リレー:24433 への outbound UDP · Dogecoin P2P は outbound TCP のみ。",
+    "dgrPathOperatorTitle": "リレーを運用（公開オペレーター）",
+    "dgrPathOperatorBody": "公開 IP の VPS または家庭サーバー向け。CGNAT クライアントがトンネルできる QUIC リレーをホスト。",
+    "dgrPathOperatorPorts": "ルーター/ファイアウォールで UDP 24433 をこのマシンに転送（TCP 22556 は通常 P2P、リレーではありません）。",
+    "dgrRoleOff": "オフ",
+    "dgrRoleOffSub": "QUIC リレーなし",
+    "dgrRoleClient": "リレーを使用（クライアント）",
+    "dgrRoleClientSub": "ポート転送不要 · 公開リレーにダイヤル",
+    "dgrRoleOperator": "リレーを運用（オペレーター）",
+    "dgrRoleOperatorSub": "公開 IP · UDP 24433 を開放",
+    "dgrShowAdvanced": "高度な DGR フィールドを表示",
+    "dgrSuggestCgnat": "ヒント：上でリレーを使用（クライアント）を選び、公開リレーアドレスにオペレーターの host:24433 を追加して保存・再起動。",
+    "dgrSuggestBoth": "ヒント：インバウンド P2P を受けられない場合はリレーを使用（クライアント）。公開 IP があり他者を支援したい場合はリレーを運用（オペレーター）して UDP 24433 を開放。",
+    "interfaceTitle": "表示とナビゲーション",
+    "interfaceIntro": "ダッシュボードレイアウト、PIN セキュリティ、Web UI の提供方法をカスタマイズ。",
+    "appearanceGroup": "外観",
+    "themeLabel": "テーマ",
+    "themeSystem": "システム（デバイスに従う）",
+    "themeSystemShort": "システム",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "themeHint": "システムはデバイスのライト／ダーク設定に従い、自動で切り替わります。",
+    "accentLabel": "アクセントカラー",
+    "accentHint": "既定はクラシックな DogeGo ゴールドです。プリセットに Dogecoin Wallet の青を含み、色相バーで任意の色を選び dim / soft を導出します。",
+    "accentHueLabel": "色相",
+    "squareCorners": "角を四角にする（角丸なし）",
+    "squareCornersHint": "Web UI のすべてのカード、ボタン、入力欄、グラフに適用されます。",
+    "interfaceDisplayGroup": "表示とメニュー",
+    "dashboardBindsGroup": "ダッシュボードバインド",
+    "developerGroup": "開発者オプション",
+    "debugLogIntro": "Optional on-disk debug.log for troubleshooting. Leave off for normal sync. The web Console only needs that tab open.",
+    "printToConsoleHint": "Off by default. Not the web Console tab. Can stall sync if stderr backs up.",
+    "debugCategoriesHint": "Separate from the level above. Type all for every topic, or a short list such as net,ibd,peer.",
+    "debugLevelHint": "Pick one card only: Info, Debug, or Trace.",
+    "updatesTitle": "ソフトウェア更新",
+    "updatesHint": "GitHub Releases（github.com/dogego-org/dogego）を確認。DOGEGO_NO_UPDATE_CHECK=1 で無効化。",
+    "mempoolGroup": "メモリプールとリレー手数料",
+    "rpcAuthGroup": "JSON-RPC 待受と認証",
+    "simpleMode": "シンプルダッシュボード（ドキュメント、機能、コンソールを非表示）",
+    "simpleHint": "デフォルトではフルメニューを表示します。シンプルモードでは運用者向けタブを非表示にします。",
+    "navTogglesHint": "サイドバーと下部バーに表示するセクションを選択：",
+    "navReset": "メニューをリセットしてすべて表示",
+    "securityTitle": "セキュリティ（6桁 PIN）",
+    "securityChecklistTitle": "ノードのセキュリティチェックリスト",
+    "securityChecklistHint": "このノードのライブ状態です。バインドや TLS を変更したら設定を保存して再起動してください。",
+    "securityChecklistEncryptOk": "メインネットのウォレットはディスク上で暗号化済み",
+    "securityChecklistEncryptWarn": "メインネットのウォレットが平文のままです。入金や送金の前に暗号化してください",
+    "securityChecklistRpcAuthOk": "JSON-RPC 認証が有効（cookie またはユーザー/パスワード）",
+    "securityChecklistRpcAuthWarn": "RPC を公開する前に rpc_cookie または rpc_user/password を有効にしてください",
+    "securityChecklistRpcLoopOk": "JSON-RPC はループバックにバインド済み、または無効",
+    "securityChecklistRpcLoopWarn": "JSON-RPC がループバック外で待ち受けています。TLS と認証を使用してください",
+    "securityChecklistWebLoopOk": "ダッシュボードはループバックにバインド済み",
+    "securityChecklistWebLoopWarn": "ダッシュボードがループバック外で待ち受けています。webui_remote_auth の PIN と TLS を有効にしてください",
+    "securityChecklistRemoteAuthOk": "LAN ダッシュボードに PIN が必要（webui_remote_auth）",
+    "securityChecklistRemoteAuthWarn": "webui_remote_auth なしでループバック外のダッシュボード。残高や履歴が LAN 上で漏れる可能性があります",
+    "securityChecklistTlsOk": "HTTPS が有効（ダッシュボードまたは JSON-RPC）",
+    "securityChecklistTlsInfo": "任意: 下の「ローカル HTTPS」でローカル HTTPS を有効にできます",
+    "localTlsTitle": "ローカル HTTPS（任意）",
+    "localTlsIntro": "ウィザードでの新規インストールでは、-notls / DOGEGO_NO_TLS=1（DogeBox）で起動しない限り HTTPS が有効になります。平文 HTTP にするにはここで HTTPS をオフにします。オンの場合、DogeGo は datadir/tls/ にローカル CA を生成します。保存後に再起動してください。",
+    "localTlsTrustBtn": "このブラウザ用に CA をインストール",
+    "localTlsTrustHint": "ターミナルから dogego tls trust-ca でも可能です。Linux の Chrome には libnss3-tools（certutil）が必要です。Firefox は独自ストアを使うため local-ca.crt を手動でインポートしてください。",
+    "localTlsStatusOff": "ローカル HTTPS はオフ（平文 HTTP）。上のトグルを有効にして保存し、再起動してください。",
+    "localTlsStatusOn": "再起動後に HTTPS が有効になります。CA はこのユーザーアカウントで信頼済みです。",
+    "localTlsStatusUntrusted": "HTTPS 証明書は準備済みですが CA はまだ信頼されていません。CA をインストールするまでブラウザは警告を表示します。",
+    "localTlsTrustOk": "ローカル CA を OS のユーザー信頼ストアにインストールしました。",
+    "localTlsTrustFail": "CA をインストールできませんでした",
+    "rpcBindsSummary": "RPC とダッシュボードのバインド",
+    "walletFlagsSummary": "ウォレットフラグ（ライブ）",
+    "walletRescanBtn": "ウォレット履歴を再スキャン",
+    "walletRescanFullBtn": "フルスキャン（ジェネシス）",
+    "walletRescanStarted": "ウォレットの再スキャンをバックグラウンドで開始しました。",
+    "walletRescanBusy": "ウォレットの再スキャンは既に実行中です。",
+    "walletRescanFailed": "ウォレットの再スキャンを開始できませんでした。",
+    "walletRescanNeeds": "ウォレット索引はブロック {indexed} まで。チェーンは {tip}。再スキャンで手数料と hex メタデータを補完します。",
+    "walletRescanNeedsFastPath": "ウォレット索引はブロック {indexed} まで。チェーンは {tip}。履歴は高速；再スキャンで手数料と hex を補完します。",
+    "walletRescanScanning": "ウォレット再スキャン中…",
+    "walletRescanOk": "ウォレット索引はブロック {tip} まで最新です。",
+    "walletHistoryFastPath": "ウォレット履歴を索引済み（受取行で listtransactions が高速）。",
+    "walletListtransactionsUtxoWalk": "listtransactions が {n} 件の UTXO を走査して受取履歴を構築；再スキャンで wallet.db 索引を作成。",
+    "advancedTitle": "メモリプール、リレー、RPC 認証",
+    "advancedHint": "dogecoinconf.json の Core 形式ポリシーキー（特記がない限り koinu/kB）。",
+    "packageLimits": "メモリプールパッケージ制限（Core -limit*）",
+    "standardness": "標準性（Core リレーポリシー）",
+    "standardnessHint": "標準性はこのノードのリレー条件です。未承認トランザクションのうち、どれを保持して転送するかを決めます。ブロックの有効性は変わりません。",
+    "zmqTitle": "ZMQ 通知（Core 互換）",
+    "zmqHint": "ボット/取引所向け PUB エンドポイント（tcp://127.0.0.1:28332 または 127.0.0.1:28332）。再起動が必要です。",
+    "coreParityTitle": "オプション：Core 参照比較",
+    "coreParityHint": "Dogecoin Core を並行稼働させ、元の参照プロトコルとの整合性を確認する場合のみ使用。空のままで DogeGo を完全自律運用できます。保存後すぐ適用 - 再起動不要。",
+    "signerCmdHint": "HWI 互換 stdin/stdout JSON（enumeratesigners、signerdisplayaddress、PSBT）。保存後は再起動が必要。",
+    "coreTestBtn": "Core 接続をテスト（任意）",
+    "coreCertStatus": "ライブオペレーター認証",
+    "coreTestBusy": "Core JSON-RPC をテスト中…",
+    "coreTestOk": "Core に到達可能",
+    "coreTestFail": "Core に到達不可",
+    "signerTestBtn": "外部署名者をテスト",
+    "signerTestBusy": "HWI 署名者をテスト中…",
+    "signerTestOk": "署名者準備完了",
+    "signerTestWarn": "署名者は応答、デバイスなし",
+    "signerTestFail": "署名者テスト失敗",
+    "saveConfig": "設定を保存",
+    "restartModalTitle": "DogeGo を再起動しますか？",
+    "restartModalBody": "設定を保存しました。ほとんどの設定は DogeGo の再起動後に反映されます。",
+    "restartModalManualBody": "DogeGo はこのプロセスを完全に再起動し、数秒後にダッシュボードが再接続します。（マイニング/メンプール/分析は「サービス」から完全な再起動なしで切り替えられます。P2P、TLS、datadir などの保存済み設定には引き続きプロセスの再起動が必要です。）",
+    "restartModalPrompt": "今すぐ再起動しますか？",
+    "restartModalNoteAutostart": "自動起動",
+    "restartModalNoteTip": "User-Agent のヒント",
+    "restartModalAutostartHint": "この注意は OS ログイン時の自動起動（再起動やサインイン後の起動）のみに関するものです。「今すぐ再起動」をクリックすると、このセッションでも DogeGo は再起動します。ログイン時の自動起動に失敗した場合は、再起動後に手動で DogeGo を起動するか、ログイン自動起動をオフにしてください。",
+    "restartLater": "あとで",
+    "restartNow": "今すぐ再起動",
+    "footDisclaimer": "",
+    "walletBackupHint": "受取 → バックアップと同じバックアップです。ファイルはこのノードからこのブラウザにだけダウンロードされます。DogeGo はウォレットファイルを画面に表示しません。オフラインで保管してください。",
+    "walletBackupTitle": "バックアップと復元",
+    "walletRescanFromBtn": "このブロックから再スキャン",
+    "walletRescanFromHint": "このノードに保存済みのブロックを、入力した高さから保存済みの先端まで読み直します。ウォレットの履歴とコインはそれらのブロックから再構築されます。チェーンは巻き戻されず、何も再ダウンロードされません。",
+    "walletRescanFromNeedHeight": "開始ブロック高を入力してください（0 以上）。",
+    "walletRescanFromStarted": "ブロック {height} からウォレットの再スキャンをバックグラウンドで開始しました。",
+    "walletRescanHeightLabel": "開始ブロック",
+    "wallet2faTitle": "2 段階認証 (TOTP)",
+    "wallet2faHint": "ウォレットのロック解除時と、設定した金額を超える取引の時に、認証アプリの 6 桁コードを求めます。暗号化されたウォレットが必要です。",
+    "wallet2faEnable": "2FA を設定",
+    "wallet2faScan": "認証アプリ (Aegis、Google Authenticator、1Password など) でこの QR コードを読み取り、表示されたコードを入力してください。",
+    "wallet2faSecret": "または次のキーを手動で入力:",
+    "wallet2faCode": "アプリのコード",
+    "wallet2faThreshold": "この金額を超える取引でコードを要求 (DOGE)",
+    "wallet2faConfirm": "2FA をオンにする",
+    "wallet2faRecoveryHint": "これらのリカバリーコードを安全な場所に保管してください。スマートフォンを紛失した場合、各コードは 1 回だけ使えます。再表示されません。",
+    "wallet2faCopy": "コードをコピー",
+    "wallet2faSaved": "保存しました",
+    "wallet2faSaveThreshold": "金額を保存",
+    "wallet2faDisable": "2FA をオフにする",
+    "wallet2faOn": "2FA はオンです。",
+    "wallet2faOnDetail": "{amount} DOGE を超える取引にはコードが必要です。残りのリカバリーコード: {left}。",
+    "wallet2faOff": "2FA はオフです。",
+    "wallet2faUnlockLead": "2FA 設定を変更するにはウォレットのパスフレーズを入力してください。",
+    "wallet2faThresholdBad": "正の DOGE 金額を入力してください。",
+    "wallet2faEnabledMsg": "2FA をオンにしました。ロック解除と高額送金にコードが必要になります。",
+    "wallet2faThresholdSaved": "保存しました。",
+    "wallet2faDisabledMsg": "2FA はオフです。"
+  },
+  "field": {
+    "datadir": {
+      "label": "データディレクトリ",
+      "help": "すべてのチェーンファイルと dogecoinconf.json がここに保存されます。ネットワークごとに別サブフォルダ。Dogecoin Core のデータディレクトリとは互換性がありません。",
+      "hint": "存在しない場合は作成されます。DogeGo は独自レイアウト（headers.bin、rawblocks/、indexes/）を使用 - Dogecoin Core の blocks/ や chainstate/ ではありません。",
+      "placeholder": "例: C:\\Dogedata または ./dogedata"
+    },
+    "network": {
+      "label": "ネットワーク",
+      "help": "mainnet = 本番 Dogecoin。testnet = リブートテストネット。Mainnet + testnet はこのデータフォルダで両方のノードを動かします（localhost:2013 と localhost:2014）。反映するには再起動します。"
+    },
+    "nodeMode": {
+      "label": "ノードモード",
+      "help": "full = ブロック本体をダウンロード（エクスプローラーとほとんどの RPC に必要）。spv = ヘッダーのみ、ディスク使用量が大幅に少ない。"
+    },
+    "peer": {
+      "label": "ピア（任意）",
+      "help": "最初に接続する host:port を1つ。信頼できるシードピアがない限り空のままにしてください。探索は自動です。リブート testnet は tseed.dogego.org と tseed.thedogego.org を最初に問い合わせ、mainnet は最初に seed.dogego.org と seed.thedogego.org、その後 Dogecoin の DNS シードを使います。",
+      "placeholder": "空 = 自動探索"
+    },
+    "p2p": {
+      "label": "P2P 接続",
+      "help": "cgnat = アウトバウンドのみ（Starlink/CGNAT）。classic = インバウンド待ち受け。both = デフォルトの混合と追加アウトバウンドリレー。"
+    },
+    "firewall": {
+      "label": "OS ファイアウォール",
+      "help": "auto = 不足時に Windows/Linux/macOS の P2P ルールを追加。always = 常にルールを管理。never = OS ファイアウォールをスキップ。"
+    },
+    "upnp": {
+      "label": "UPnP / NAT-PMP",
+      "help": "auto = 待ち受け時（classic/both）にルーターで P2P ポートをマップ。enable = 常に試行。disable = オフ（Core -upnp=0）。"
+    },
+    "maxOutbound": {
+      "label": "最大アウトバウンド",
+      "help": "プライマリ同期ピアを含むアウトバウンド P2P セッションの合計。ピアが多いとブロックダウンロードが速くなる場合があります。",
+      "placeholder": "8"
+    },
+    "maxInbound": {
+      "label": "最大インバウンド",
+      "help": "待ち受け有効時（classic/both モード）のインバウンド接続数。",
+      "placeholder": "12"
+    },
+    "noTxIndex": {
+      "label": "トランザクションインデックスを無効化",
+      "help": "オンにすると indexes/tx の構築をスキップ。ディスクを節約しますがエクスプローラーの tx/アドレス検索が制限されます。フルエクスプローラーではオフのままにしてください。"
+    },
+    "blockLayout": {
+      "label": "ブロック保存レイアウト",
+      "help": "bundled（推奨）: Core 形式の blk*.dat、ファイルシステムオーバーヘッドが少ない。perfile: ブロックごとに1つの .bin（レガシー）。"
+    },
+    "blockZstd": {
+      "label": "保存ブロックを圧縮（zstd）",
+      "help": "ディスク上で透過的に圧縮。P2P は通常のワイヤーブロックを送信。フルノードでディスクを節約。"
+    },
+    "txEmbed": {
+      "label": "tx インデックスに完全な tx バイトを埋め込む",
+      "help": "オフ（推奨）の場合、インデックスはブロックポインタのみ保存；tx はブロックファイルから読み込み。オンの場合、インデックスに tx バイトが重複保存されます。"
+    },
+    "analytics": {
+      "label": "組み込み分析サイドカー",
+      "help": "分析タブ用の任意 Pebble カタログ。小容量ディスクでは無効化しても安全；CLI から dogego indexer を実行することもできます。"
+    },
+    "ibdOptimize": {
+      "label": "初期ブロックダウンロードを最適化",
+      "help": "オン（既定）の場合、IBD 中はヘッダー優先同期と並列ブロックダウンロードを優先します。アシストピアの増加、埋没ブロックでの Core 式 assumevalid スクリプト省略、UTXO セットをより長く RAM に保持（utxo.cache のフラッシュ削減。dbcache / 自動 RAM 予算と併用）、深いボディ IBD 中のピア停滞による入れ替えの緩和、ボディが先端に追いつくまで分析インデックス作成を延期します。",
+      "hint": "ヘッダー/ボディ、assumevalid、RAM 集約型の UTXO 接続を優先し、先端に追いつくまで分析を一時停止します（Bitcoin Core 式の IBD 集中）。"
+    },
+    "debugEnable": {
+      "label": "詳細な debug.log を書き出す（debug）",
+      "help": "ネットワーク datadir に Core 形式の debug.log を有効にします。保存とノードの再起動が必要です。Trace + all は IBD や P2P の問題を診断するときだけ使ってください。"
+    },
+    "debuglevel": {
+      "label": "デバッグレベル（debuglevel）",
+      "help": "info = 運用者向けの行。debug = カテゴリ別の詳細。trace = 最大の詳細度（ハンドシェイク、wire メッセージ、IBD）。"
+    },
+    "debug": {
+      "label": "カテゴリ（debug）",
+      "help": "Core の -debug カテゴリ: all（または 1）、または CSV の net,ibd,netmsg,peer,index。",
+      "placeholder": "all  または  net,ibd,netmsg,peer,index"
+    },
+    "printToConsole": {
+      "label": "Also mirror to OS stderr (printtoconsole)",
+      "help": "Mirrors Info lines to process stderr. Off by default. Not the web Console tab."
+    },
+    "blockWorkers": {
+      "label": "ブロック同期ワーカー",
+      "help": "初期同期中にブロック本体を並列ダウンロードする追加ピア。0 = 自動（通常 2-6）。",
+      "placeholder": "0 = 自動"
+    },
+    "rawBackfill": {
+      "label": "先端 raw ブロックのバックフィル",
+      "help": "同期直後にヘッダー先端から取得するブロック数。-1 = ジェネシスのみ；空 = 自動デフォルト。"
+    },
+    "reindexClear": {
+      "label": "先にインデックスをクリア",
+      "help": "tx インデックスを再構築する際、rawblocks/ をスキャンする前に indexes/tx を消去。インデックスが破損している場合に使用。"
+    },
+    "webui": {
+      "label": "Web ダッシュボード待ち受け",
+      "help": "この UI が提供されるアドレス。リモートアクセスの保護方法を理解していない限り 127.0.0.1 のままにしてください。"
+    },
+    "rpc": {
+      "label": "JSON-RPC 待ち受け（任意）",
+      "help": "他のアプリが dogego RPC を呼び出せます。空 = 無効。信頼できるマシンでのみ 127.0.0.1 を使用してください。"
+    },
+    "uacomment": {
+      "label": "ユーザーエージェントコメント",
+      "help": "P2P バージョンメッセージに付加される任意の文字列で、ピアがノードを識別できます。",
+      "placeholder": "P2P ハンドシェイクでピアに表示"
+    },
+    "pinSection": {
+      "help": "任意の6桁 PIN でウォレット表示と送信を保護。オフのままだと PIN プロンプトなしで起動。有効時は両フィールドが正確に6桁である必要があります。ディスク上でハッシュ化；3回失敗で1時間ロック。後から設定 → インターフェースで変更可能。"
+    },
+    "pinNow": {
+      "label": "今すぐ6桁 PIN を設定（任意）",
+      "help": "このダッシュボードの送信とウォレット残高を保護。チェックしないと PIN プロンプトなしで起動します。"
+    },
+    "pinNew": {
+      "label": "6桁 PIN",
+      "help": "正確に6桁。ディスク上でハッシュ保存 - ウォレットの encryptwallet パスフレーズとは別物。"
+    },
+    "pinConfirm": {
+      "label": "PIN を確認",
+      "help": "ノード起動前に上の PIN と一致する必要があります。"
+    },
+    "webauthn": {
+      "label": "PIN と併用してデバイス生体認証（WebAuthn）を許可",
+      "help": "PIN 解除後、このデバイスで指紋/顔を任意で使用。HTTPS または localhost が必要。"
+    },
+    "nowebui": {
+      "label": "起動後に Web UI を無効化",
+      "help": "ノード起動後にこのダッシュボードの提供を停止（nowebui）。RPC と P2P は引き続き動作。"
+    },
+    "nobrowser": {
+      "label": "ブラウザを自動で開かない",
+      "help": "オフの場合、DogeGo は起動後にデフォルトブラウザでダッシュボードを開きます。"
+    },
+    "nowallet": {
+      "label": "組み込みウォレットを無効化",
+      "help": "リレーのみまたはウォッチのみのノードを実行し、この UI に送信/受信は表示されません。"
+    },
+    "mine": {
+      "label": "リブートテストネットでソロマイニング（mine）",
+      "help": "mine=true のとき低難易度テストネットブロックを生成。メインネット本番マイニングには使用しないでください。"
+    },
+    "showAdvanced": {
+      "help": "後のウィザードステップでピア、RPC、メモリプールリレー、その他の運用フィールドを表示します。"
+    },
+    "profile": {
+      "help": "各プロファイルでネットワーク、ノードモード、ウォレット、P2P のデフォルトを設定。後のステップですべて変更可能。"
+    },
+    "dgrEnabled": {
+      "label": "dogego_relay_cgnat.enabled",
+      "help": "統合 QUIC CGNAT リレーのマスタースイッチ（サービスビット NODE_DOGEGO_RELAY_CGNAT）。"
+    },
+    "dgrInbound": {
+      "label": "インバウンドリレー（rdogego 運用者）",
+      "help": "CGNAT クライアントを登録する公開 QUIC リレーを実行。パブリック IP のあるサーバーで使用。"
+    },
+    "dgrOutbound": {
+      "label": "アウトバウンドリレー（CGNAT クライアント）",
+      "help": "インバウンド TCP がブロックされている場合（Starlink、キャリア NAT）に公開リレーへ接続。"
+    },
+    "dgrListen": {
+      "label": "QUIC 待ち受け",
+      "help": "インバウンドリレークライアント用 UDP アドレス。例: 全インターフェースの :24433。"
+    },
+    "dgrPort": {
+      "label": "リレーポート（探索）",
+      "help": "P2P サービスレコードでリレー探索用に広告されるポート。",
+      "hint": "既定値は 24433。オペレーター：この UDP ポートを転送してください。クライアント：seed が別のポートを示さない限り、このポートでリレーに接続します。dogego_relay_cgnat.relay_port を設定します（listen が既定値のままならそれも）。"
+    },
+    "dgrSeeds": {
+      "label": "静的リレーシード（host:port、1行に1つ）",
+      "help": "アウトバウンドリレー有効時にダイヤルする既知の公開リレー。"
+    },
+    "dgrDns": {
+      "label": "リレー DNS シード（TXT レコード）",
+      "help": "TXT レコードでリレー host:port を列挙する DNS 名。"
+    },
+    "dgrMaxClients": {
+      "label": "最大インバウンドクライアント",
+      "help": "このインバウンドリレーに登録できる最大 CGNAT クライアント数。"
+    },
+    "dgrMaxConns": {
+      "label": "最大アウトバウンドリレーセッション",
+      "help": "この CGNAT ノードから公開リレーへの並列 QUIC トンネル数。"
+    },
+    "dgrToken": {
+      "label": "認証トークン（任意の共有シークレット）",
+      "help": "リレー運用者とクライアント間の共有シークレット。オープンリレーは空のまま。"
+    },
+    "dgrTlsPins": {
+      "label": "リレー TLS 証明書ピン（SHA-256 16 進、1 行 1 つ）",
+      "help": "アウトバウンドリレーダイヤルの任意の信頼ピン。オペレーターリレーの GET /api/dgr から server_cert_sha256 をコピー。空のままなら自己署名証明書を許可。"
+    },
+    "dgrMaxFrames": {
+      "label": "セッションあたり最大フレーム / 秒",
+      "help": "登録クライアントごとの DGR フレームに対するインバウンドオペレーターレート制限（既定 60）。"
+    },
+    "dgrMaxP2PProxy": {
+      "label": "最大 P2P プロキシ / 秒",
+      "help": "クライアントごとの P2P_FRAME プロキシ要求に対するインバウンドオペレーターレート制限（既定 20）。"
+    },
+    "dgrMaxRegister": {
+      "label": "IP あたり最大 REGISTER / 分",
+      "help": "クライアント IP あたりの REGISTER 試行に対するインバウンドオペレーター上限（既定 10）。"
+    },
+    "dgrSection": {
+      "help": "サービスビット NODE_DOGEGO_RELAY_CGNAT（1<<29）を使う統合 QUIC 到達性リレー。公開 rdogego ノードは inbound_relay を実行；CGNAT クライアントは outbound_relay でインバウンド TCP がブロックされているとき P2P をトンネル化。"
+    },
+    "simpleMode": {
+      "help": "シンプルモードではエクスプローラー、コンソール、ドキュメントなど運用者向けタブを非表示。下で任意のタブを再有効化できます。"
+    },
+    "helpAlways": {
+      "help": "モバイルや狭い画面では、ヘルプはクリックでポップオーバー表示。固定すると閉じるまで表示されます。"
+    },
+    "pinSecurity": {
+      "help": "このダッシュボードのウォレット残高、履歴、送信を保護。PIN はディスク上でハッシュ化（bcrypt）。3回失敗で1時間ロック。任意のデバイス生体認証には PIN 入力が必要 - ブラウザには何も保存されません。"
+    },
+    "pinCurrent": {
+      "label": "現在の PIN（変更時）",
+      "help": "既存のダッシュボード PIN を変更または削除する際に必要。"
+    },
+    "pinDisable": {
+      "label": "PIN を無効化（現在の PIN を入力）",
+      "help": "現在の PIN を入力し「PIN 保護を削除」をクリックすると、ロック解除なしでウォレット表示が開きます。"
+    },
+    "secBiometric": {
+      "label": "PIN 後にデバイス生体認証を使用（WebAuthn）",
+      "help": "セッションで最初の PIN 入力後、このデバイスでより速くロック解除できます。"
+    },
+    "miningAddr": {
+      "label": "マイニングアドレス（任意）",
+      "help": "ソロ報酬を受け取る P2PKH。有効なアドレスを入れると、ウォレット有効時でもそのアドレスが coinbase の支払先です。空ならウォレット受信アドレス。"
+    },
+    "mineConfig": {
+      "label": "マイニングを有効化（mine）",
+      "help": "true のときプロセス内ソロを実行（早期/テストネットはレガシー、メインネット tip は AuxPoW）。保存して再起動、またはこの実行で開始。"
+    },
+    "gpuMiner": {
+      "label": "利用可能なら GPU を優先",
+      "help": "ドライバが OpenCL.dll を提供するときプロセス内 OpenCL、なければマルチコア CPU。外部マイナー不要。"
+    },
+    "gpuMinerPath": {
+      "label": "マイナー実行ファイルのパス（非推奨）",
+      "help": "非推奨。外部マイナー起動は削除済み。マイニングはプロセス内です。"
+    },
+    "gpuMinerDevice": {
+      "label": "デバイス",
+      "help": "gpu は OpenCL 利用時に優先、cpu は CPU ハッシャーを強制。"
+    },
+    "gpuMinerArgs": {
+      "label": "追加マイナー引数（非推奨）",
+      "help": "非推奨。無視されます。"
+    },
+    "walletEnable": {
+      "label": "組み込みウォレットを有効化",
+      "help": "オフの場合 dogecoinconf.json に nowallet を設定。設定を保存してノードを再起動してください。"
+    },
+    "pqCommitments": {
+      "label": "量子耐性送信（pq_commitments）",
+      "help": "サポート時に送信に任意の量子耐性コミットメントフィールドを追加。"
+    },
+    "pqCarrier": {
+      "label": "PQ キャリア送信（pq_carrier）",
+      "help": "コインをロックする証明の送信 のあと、証明を公開してコインを戻す証明の公開 を送ります。"
+    },
+    "avoidReuse": {
+      "label": "アドレス再利用を避ける（avoid_reuse）",
+      "help": "トランザクション構築時に新しい受信アドレスを優先。"
+    },
+    "showSummary": {
+      "label": "概要 → 同期にデバッグ JSON を表示",
+      "help": "IBD をデバッグする運用者向けに生の同期サマリー JSON を表示。"
+    },
+    "persistMempool": {
+      "label": "メモリプールをディスクに永続化（persistmempool）",
+      "help": "再起動後も未確認 tx を保持。チェーンフォルダ下で追加ディスクを使用。"
+    },
+    "maxMempool": {
+      "label": "最大メモリプール（MB）",
+      "help": "メモリ内トランザクションプールの最大 RAM（-maxmempool）。満杯時は低手数料率の tx から追い出し。空の場合デフォルト 300 MB。"
+    },
+    "dbcache": {
+      "label": "DB キャッシュ / UTXO（MB）",
+      "help": "Core 式の -dbcache: UTXO ワーキングセットをディスク上の chainstate にフラッシュするまでの RAM 予算です。0 = 空き RAM から自動決定し、プロセス RAM 上限の範囲内に収めます。大きいほど IBD の接続が速くなります。再起動が必要です。"
+    },
+    "processRam": {
+      "label": "プロセス RAM 上限（MB）",
+      "help": "この DogeGo プロセスの上限（Go ヒープ制限）です。空欄 = 自動、最大 2048 MB。値を設定するとそれが守られ、dbcache はその範囲内に収まり、UTXO セットはディスクの chainstate にあふれます。小型ノート PC では下げ、同期を速くするには上げてください。process_ram_mb として保存されます。再起動が必要です。"
+    },
+    "mempoolExpiry": {
+      "label": "メモリプール有効期限（時間）",
+      "help": "未確認 tx がプールに留まれる最大時間（-mempoolexpiry）。空の場合デフォルト 24 時間。"
+    },
+    "maxOrphanTx": {
+      "label": "最大オーファン tx",
+      "help": "親を待つ間保持する最大オーファントランザクション数（-maxorphantx）。"
+    },
+    "blockMaxWeight": {
+      "label": "ブロック最大ウェイト",
+      "help": "このノードが受け入れリレーする最大ブロックウェイト（-blockmaxweight）。"
+    },
+    "minRelay": {
+      "label": "最小リレー手数料（koinu/kB）",
+      "help": "tx を受け入れリレーする設定最小手数料率（-minrelaytxfee）。100000 koinu/kB ≈ 0.001 DOGE/kB。"
+    },
+    "incrementalRelay": {
+      "label": "増分リレー（koinu/kB）",
+      "help": "メモリプール追い出し後にローリング最小手数料率に加算（-incrementalrelayfee）。"
+    },
+    "hardDust": {
+      "label": "ハードダスト制限（koinu）",
+      "help": "この値未満の出力はリレーでダスト扱い（-harddustlimit）。"
+    },
+    "softDust": {
+      "label": "ソフトダスト制限（koinu）",
+      "help": "この値未満の出力ごとに、この額が最小リレー手数料に加算されます（-dustlimit）。デフォルト 1000000 = 0.01 DOGE。"
+    },
+    "discardThreshold": {
+      "label": "ウォレット破棄しきい値（koinu）",
+      "help": "ウォレットはこの値未満の金額を送金せず、より小さいお釣りは手数料に加えます (-discardthreshold)。ソフトダスト上限より低くはなりません。"
+    },
+    "limitAnc": {
+      "label": "祖先数",
+      "help": "パッケージ内の未確認祖先 tx の最大数（-limitancestorcount）。空の場合デフォルト 25。"
+    },
+    "limitDesc": {
+      "label": "子孫数",
+      "help": "メモリプール内の1つの親から連鎖する最大子孫 tx 数（-limitdescendantcount）。空の場合デフォルト 25。"
+    },
+    "limitAncKb": {
+      "label": "祖先サイズ（kB）",
+      "help": "tx とすべての未確認祖先の合計仮想サイズの上限（-limitancestorsize）。"
+    },
+    "limitDescKb": {
+      "label": "子孫サイズ（kB）",
+      "help": "tx とすべての未確認子孫の合計仮想サイズの上限（-limitdescendantsize）。"
+    },
+    "acceptDatacarrier": {
+      "label": "OP_RETURN データキャリア（acceptdatacarrier）",
+      "help": "オンの場合、標準 OP_RETURN データ出力をリレー。オフで OP_RETURN tx を拒否。"
+    },
+    "permitBareMs": {
+      "label": "ベアマルチシグをリレー（permitbaremultisig）",
+      "help": "オンは、Dogecoin アドレスで包まず複数の鍵へ直接払う古い出力を転送します。オフはその転送を止めます。既にブロックに入っているものは有効なままです。",
+      "hint": "オン: 出力が生のマルチシグスクリプト（複数の鍵で、Dogecoin アドレスで包まない）の支払いをリレーします。古い出力形式です。オフ: その支払いはメモリプールに入らず、転送されません。既にブロックへ入っているものは有効なままです。Dogecoin Core に合わせるならオンのままにしてください。"
+    },
+    "datacarrierSize": {
+      "label": "最大 OP_RETURN サイズ（バイト）",
+      "help": "リレーする最大 OP_RETURN ペイロードサイズ（-datacarriersize）。"
+    },
+    "unverifiedMempool": {
+      "label": "未検証メモリプールを許可（テストのみ）",
+      "help": "完全検証なしで tx を受け入れ - 危険；開発専用。"
+    },
+    "fullRbf": {
+      "label": "フル RBF（mempoolfullrbf）",
+      "help": "オンの場合、BIP125 オプトイン RBF tx だけでなく、メモリプール内の任意の tx を高手数料版で置換可能。"
+    },
+    "maxTxFee": {
+      "label": "最大 tx 手数料（koinu）",
+      "help": "手数料がこの値を超える tx を拒否（-maxtxfee）。"
+    },
+    "rpcCookie": {
+      "label": "RPC cookie ファイル（rpc_cookie）",
+      "help": "ユーザー/パスワードの代わりに cookie ファイルで RPC 認証。"
+    },
+    "webuiTlsLocal": {
+      "label": "HTTPS ダッシュボード（webui_tls_local）",
+      "help": "Web UI 用の HTTPS を datadir/tls/ に自動生成します。再起動後はブラウザで https:// を使ってください。ブラウザの警告を避けるには「ローカル CA を信頼」と組み合わせます。DogeBox / TLS なしのホストでは代わりに dogego node -notls または DOGEGO_NO_TLS=1 を使ってください。"
+    },
+    "rpcTlsLocal": {
+      "label": "HTTPS JSON-RPC（rpc_tls_local）",
+      "help": "JSON-RPC 用の HTTPS を datadir/tls/ に自動生成します。クライアントは https:// を使い、ローカル CA を信頼する必要があります。"
+    },
+    "localTlsTrustCa": {
+      "label": "起動時にローカル CA を信頼（local_tls_trust_ca）",
+      "help": "ノード起動時に、生成された DogeGo ローカル CA を OS のユーザー信頼ストアにインストールします（Windows certutil、macOS security、Linux NSS）。ベストエフォートのため、dogego tls trust-ca の手動実行が必要な場合があります。-notls / DOGEGO_NO_TLS が設定されている場合はスキップされます。"
+    },
+    "rpcUser": {
+      "label": "RPC ユーザー",
+      "help": "cookie 認証無効時の HTTP RPC ユーザー名。"
+    },
+    "rpcPass": {
+      "label": "RPC パスワード",
+      "help": "HTTP RPC パスワード - ループバックのみに保持。"
+    },
+    "coreRpcAddr": {
+      "label": "Core JSON-RPC アドレス（任意）",
+      "help": "任意。ループバック上の Dogecoin Core の host:port。オプションのプロトコル並列比較用のみ - 同期・ウォレット・P2P には不要。"
+    },
+    "coreRpcUser": {
+      "label": "Core RPC ユーザー",
+      "help": "Core JSON-RPC ユーザー名。空の場合は DogeGo rpc_user または env DOGEGO_CORE_RPC_USER。"
+    },
+    "coreRpcPass": {
+      "label": "Core RPC パスワード",
+      "help": "Core RPC ユーザーに対応する JSON-RPC パスワード。"
+    },
+    "signerCmd": {
+      "label": "外部署名者コマンド",
+      "help": "HWI 互換プロセス（stdin/stdout JSON）。例: python hwi.py --chain dogecoin --stdin。"
+    },
+    "zmqHashblock": {
+      "label": "zmqpubhashblock",
+      "help": "新ブロックハッシュ用 ZMQ PUB エンドポイント。空 = 無効。"
+    },
+    "zmqHashtx": {
+      "label": "zmqpubhashtx",
+      "help": "新 tx ハッシュ用 ZMQ PUB エンドポイント。空 = 無効。"
+    },
+    "zmqRawblock": {
+      "label": "zmqpubrawblock",
+      "help": "生ブロックデータ用 ZMQ PUB エンドポイント。空 = 無効。"
+    },
+    "zmqRawtx": {
+      "label": "zmqpubrawtx",
+      "help": "生 tx データ用 ZMQ PUB エンドポイント。空 = 無効。"
+    },
+    "relayPolicy": {
+      "help": "任意の Core 形式リレーポリシーを dogecoinconf.json に保存。数値を空にすると Dogecoin デフォルトを使用。下の各フィールドの ? をクリックして詳細を確認。"
+    },
+    "settingsIntro": {
+      "help": "サービスはライブで切り替え可能；パス、ネットワーク、P2P 上限は再起動が必要。"
+    },
+    "interfaceDisplay": {
+      "help": "シンプルモードではエクスプローラー、コンソール、ドキュメントなど運用者向けタブを非表示。下で任意のタブを再有効化できます。"
+    },
+    "externalip": {
+      "help": "このノードがピアに通知するパブリック IP アドレス（Core -externalip）。空欄なら DogeGo が UPnP とピアから取得します。",
+      "hint": "Dogecoin Core の -externalip と同じです。ルーターで P2P の TCP ポートをすでに転送している場合に設定すると、他のノードがあなたに接続できると分かります。",
+      "label": "パブリック IP（externalip）"
+    },
+    "port": {
+      "help": "P2P 接続の TCP ポート（Core -port）。空欄ならネットワーク既定値：mainnet は 22556、testnet は 44556。",
+      "hint": "Dogecoin Core の -port と同じです。空欄 = ネットワーク既定値。DogeGo が待ち受け、ピアに通知する TCP ポートです。受信接続のためにルーターで転送してください。発信接続は各ピアが通知したポートを使います。",
+      "label": "P2P ポート（port）"
+    },
+    "rpcAllow": {
+      "help": "JSON-RPC を呼び出せる他のコンピューター（Core -rpcallowip）。1 行に 1 つの IP またはネットワーク。例：192.168.1.0/24。",
+      "hint": "Dogecoin Core の -rpcallowip と同じです。1 行に 1 つの IP またはネットワーク。127.0.0.1 は常に許可されます。ここに行がなければ、他のすべてのコンピューターは拒否されます。",
+      "label": "許可する RPC クライアント（rpcallowip）"
+    },
+    "rpcAuth": {
+      "help": "JSON-RPC クライアントのログイン方法：オフ、ユーザー名とパスワード、または Core 互換ツールが読む datadir の cookie ファイル。",
+      "label": "RPC 認証"
+    }
+  },
+  "choices": {
+    "network": {
+      "mainnet": {
+        "title": "メインネット",
+        "sub": "本番 Dogecoin チェーン"
+      },
+      "testnet": {
+        "title": "テストネット",
+        "sub": "このリポジトリのリブートテストネット"
+      },
+      "both": {
+        "title": "メインネット + テストネット",
+        "sub": "両方のノードを同時に動かす"
+      }
+    },
+    "networkWizard": {
+      "mainnet": {
+        "title": "メインネット",
+        "sub": "実際の Dogecoin チェーン"
+      },
+      "testnet": {
+        "title": "テストネット",
+        "sub": "安全なサンドボックス - 初回は推奨"
+      }
+    },
+    "mode": {
+      "full": {
+        "title": "フルノード",
+        "sub": "ヘッダー + ブロック本体"
+      },
+      "spv": {
+        "title": "SPV",
+        "sub": "ヘッダーのみ、ディスク使用量が少ない"
+      }
+    },
+    "modeWizard": {
+      "full": {
+        "title": "フルノード",
+        "sub": "ヘッダー + ブロック本体 + エクスプローラー"
+      },
+      "spv": {
+        "title": "SPV（ライト）",
+        "sub": "ヘッダーのみ - 小容量ディスク"
+      }
+    },
+    "p2p": {
+      "both": {
+        "title": "両方",
+        "sub": "インバウンド + アウトバウンドリレー"
+      },
+      "cgnat": {
+        "title": "CGNAT",
+        "sub": "アウトバウンドのみ（Starlink / NAT）"
+      },
+      "classic": {
+        "title": "クラシック",
+        "sub": "インバウンド待ち受け + アウトバウンド"
+      }
+    },
+    "p2pWizard": {
+      "both": {
+        "title": "両方",
+        "sub": "インバウンド + アウトバウンド · DGR リレー自動設定"
+      },
+      "cgnat": {
+        "title": "CGNAT",
+        "sub": "アウトバウンドのみ（Starlink / ポート転送なし）"
+      },
+      "classic": {
+        "title": "クラシック",
+        "sub": "インバウンド待ち受け + アウトバウンド"
+      }
+    },
+    "firewall": {
+      "auto": {
+        "title": "自動",
+        "sub": "必要時にルールを追加"
+      },
+      "always": {
+        "title": "常に",
+        "sub": "常にルールを管理"
+      },
+      "never": {
+        "title": "しない",
+        "sub": "OS ファイアウォールをスキップ"
+      }
+    },
+    "firewallWizard": {
+      "auto": {
+        "title": "自動",
+        "sub": "必要時にルールを追加"
+      },
+      "always": {
+        "title": "常に",
+        "sub": "常に管理"
+      },
+      "never": {
+        "title": "しない",
+        "sub": "スキップ"
+      }
+    },
+    "upnp": {
+      "auto": {
+        "title": "自動",
+        "sub": "待ち受け時に試行"
+      },
+      "enable": {
+        "title": "有効",
+        "sub": "常にマッピングを試行"
+      },
+      "disable": {
+        "title": "無効",
+        "sub": "オフ"
+      }
+    },
+    "upnpWizard": {
+      "auto": {
+        "title": "自動",
+        "sub": "待ち受け時"
+      },
+      "enable": {
+        "title": "有効",
+        "sub": "常に試行"
+      },
+      "disable": {
+        "title": "無効",
+        "sub": "オフ"
+      }
+    },
+    "blockLayout": {
+      "perfile": {
+        "title": "ファイルごと",
+        "sub": "ブロックごとに1つの .bin"
+      },
+      "bundled": {
+        "title": "バンドル",
+        "sub": "blk*.dat レイアウト"
+      }
+    },
+    "blockLayoutWizard": {
+      "bundled": {
+        "title": "バンドル",
+        "sub": "blk*.dat 推奨"
+      },
+      "perfile": {
+        "title": "ファイルごと",
+        "sub": "ブロックごとに1つの .bin"
+      }
+    },
+    "debuglevel": {
+      "info": {
+        "title": "Info",
+        "sub": "運用者向けの行のみ"
+      },
+      "debug": {
+        "title": "Debug",
+        "sub": "カテゴリ別の詳細"
+      },
+      "trace": {
+        "title": "Trace",
+        "sub": "最大（wire / IBD）"
+      }
+    }
+  },
+  "pages": {
+    "overview": {
+      "title": "ダッシュボード",
+      "subtitle": "このマシンからのライブノードメトリクス。",
+      "chainWarn": "チェーン警告",
+      "walletLockedTitle": "ウォレットはロック中",
+      "walletLockedText": "ウォレットファイルは暗号化されています。送金や wallet_rpc が必要な拡張機能を使うには、支出鍵のロックを解除してください。",
+      "walletUnlockBtn": "ウォレットのロックを解除",
+      "storage": "ストレージ",
+      "diskWarn": "ディスク容量不足",
+      "diskContinue": "ダウンロードを再開",
+      "diskMessage": "datadir ボリュームの空きが 2 GiB 以下です。完全ブロックのダウンロードは一時停止中です。",
+      "diskAdvice": "空き容量を確保するか、ボリュームを拡張（VM/仮想ディスク）するか、より大きなドライブに移行してください。2 GiB を超えると自動再開します。",
+      "firewallWarn": "ファイアウォール - 対応が必要",
+      "firewallCopy": "昇格したコマンドプロンプトまたは PowerShell（管理者）にコピー：",
+      "firewallDismiss": "閉じる",
+      "searchPlaceholder": "高さ、ハッシュ、txid、またはアドレス…",
+      "search": "検索",
+      "clear": "クリア",
+      "kpiTitle": "ノードの健全性",
+      "activityTitle": "アクティビティ",
+      "syncChart": "同期の進捗",
+      "peersChart": "ピア",
+      "peersCaption": "アウトバウンドとインバウンド（ライブ）",
+      "mempoolChart": "メモリプール",
+      "mempoolCaption": "トランザクション数とサイズ",
+      "mempoolDist": "メモリプール tx サイズ",
+      "mempoolDistCaption": "待機中トランザクションの仮想サイズ",
+      "syncLearn": "何を同期していますか？",
+      "syncDoing": "ノードは何をしていますか？",
+      "blockchainSync": "ブロックチェーン同期",
+      "chainSyncRow": "チェーン同期（接続済み vs ヘッダー）",
+      "debugJson": "デバッグ JSON",
+      "p2pTitle": "P2P 接続",
+      "p2pHint": "このノードが Dogecoin ネットワークと通信する方法。設定 → P2P でモードと上限を変更（再起動が必要）。",
+      "openP2pSettings": "P2P 設定を開く",
+      "openFeatures": "機能タブを開く",
+      "viewCertMatrix": "証明書マトリクスを表示",
+      "ibdPhaseTitle": "初期ブロックダウンロード",
+      "ibdAuxPowOk": "AuxPoW Core パリティ",
+      "ibdPhaseConnect": "フェーズ 2/2: 保存済みブロックを chainActive (UTXO) に検証。並列ダウンロード中。",
+      "ibdPhaseDownload": "フェーズ 1/2: ピアからブロックボディを取得。ヘッダーは既に {tip}。",
+      "ibdPhaseDefault": "初期ブロックダウンロード - このウィンドウを開いたままにしてください。進捗は保存されます。",
+      "ibdConnected": "接続済み",
+      "ibdStored": "保存ボディ",
+      "ibdHeaders": "ヘッダー",
+      "ibdDownloadRate": "ダウンロード速度",
+      "ibdConnectRate": "接続速度",
+      "ibdConnectLag": "接続遅延",
+      "ibdConnectBoost": "接続ブースト",
+      "ibdCheckpoint": "同期チェックポイント",
+      "ibdUtxoReplay": "UTXO ボディ再生",
+      "ibdPhaseUtxoReplay": "保存済みボディを再生して UTXO を連続 raw ブロックに整合 - チェックポイント進捗は再起動後も保持。",
+      "ibdResumeWarn": "再起動再開",
+      "syncCheckpoint": "チェックポイント",
+      "syncAssistPool": "アシストプール",
+      "syncBodyLag": "ボディ遅延",
+      "ovConnectLag": "接続ラグ",
+      "ovConnectBoost": "接続ブースト",
+      "ovResumeTitle": "再起動再開（ライブ）",
+      "operatorCertTitle": "オペレーター認証（ライブ）",
+      "operatorCertGates": "ライブ Web ゲート",
+      "operatorCertSolo": "solo",
+      "operatorCertMempoolCorpus": "メンプールコーパス（オフライン）",
+      "operatorCertMempoolParity": "メンプールパリティ（ライブ）",
+      "runCoreProbes": "すべてのプローブを実行",
+      "coreStatusCached": "プローブキャッシュ {sec}秒",
+      "coreStatusCoreRpc": "Core RPC",
+      "coreComparePending": "ライブプローブ待機 - IBD 中に更新、または機能 → すべてのプローブ",
+      "jsonRpc": "JSON-RPC",
+      "jsonRpcHint": "スクリプトとウォレット用 - 設定でリッスンアドレスを有効にしてください。",
+      "dataDir": "データディレクトリ",
+      "dataDirHint": "アクティブなネットワークのチェーンデータはこのフォルダに保存されます。",
+      "hashrate": "ハッシュレート（推定）",
+      "hashrateHint": "先端の難易度から算出 - プールのライブデータではありません。",
+      "blockInterval": "ブロック間隔",
+      "blockIntervalHint": "最近のヘッダー間の平均秒数。",
+      "bestHash": "最良ブロックハッシュ",
+      "openMempool": "メモリプールタブを開く",
+      "miningPayouts": "マイニング支払い（24 時間、ローカルスキャン）",
+      "syncWaitDismiss": "閉じる",
+      "syncWaitFull": "フルノード：初回ブロックダウンロードが終わるまで DogeGo を動かし続けてください。チェーンが先端から 2016 ブロック以内になると、ウォレットの送金と一部の機能が使えるようになります。進捗は保存されるので、ブラウザを閉じて後で開き直せます。",
+      "syncWaitHeaders": "ヘッダーはまだ追いついていません。DogeGo を動かし続けてください。ヘッダーがネットワークの先端に届くとブロックのダウンロードが続きます。",
+      "syncWaitSpv": "SPV モード：ヘッダーの同期が終わるまでお待ちください。ヘッダーがネットワークの先端に届くとウォレットの送金が使えるようになります。",
+      "syncWaitTitle": "お待ちください。ノードはまだ同期中です"
+    },
+    "send": {
+      "title": "DOGE を送信",
+      "coinSearchPlaceholder": "アドレス、ラベル、取引を検索",
+      "coinSearchAria": "コインを検索",
+      "coinRangeAria": "金額の範囲",
+      "coinMinPlaceholder": "最小 DOGE",
+      "coinMinAria": "最小金額 (DOGE)",
+      "coinMaxPlaceholder": "最大 DOGE",
+      "coinMaxAria": "最大金額 (DOGE)",
+      "coinSortAria": "並べ替え",
+      "coinSortLargest": "金額の大きい順",
+      "coinSortSmallest": "金額の小さい順",
+      "coinSortNewest": "新しい順",
+      "coinSortOldest": "古い順",
+      "coinSortCount": "コイン数の多い順",
+      "coinSortAddress": "アドレス A-Z",
+      "coinViewAria": "表示",
+      "coinViewGroups": "アドレス別",
+      "coinViewCoins": "すべてのコイン",
+      "coinSpendableOnly": "使用可能のみ",
+      "coinClear": "クリア",
+      "coinSelectMatching": "一致をすべて選択",
+      "coinNeedWallet": "コインコントロールを使うにはウォレットを有効にしてください。",
+      "coinLoadError": "コインを読み込めませんでした。",
+      "coinLoading": "コインを読み込み中…",
+      "coinShowMore": "さらに表示 ({shown} / {total})",
+      "coinMatchSummary": "{coins} · {amount} DOGE",
+      "coinAddressCount": "{n} 件のアドレス",
+      "coinOfWallet": "ウォレット内 {n} 件中",
+      "coinSelectedSummary": "{n} 件選択 · {amount} DOGE",
+      "coinRetry": "再試行",
+      "coinNoMatch": "条件に一致するコインはありません。",
+      "coinSelectCapped": "一致する {total} 件のうち最初の {shown} 件を選択しました。1 回の取引でこれ以上は使えません。",
+      "coinImported": "インポートしたウォレット",
+      "subtitle": "フルノードと UTXO キャッシュの準備ができたら、内蔵ウォレットから DOGE を送金します。",
+      "spvHint": "SPV モード - この実行ではブロードキャストは利用できません。",
+      "newPayment": "新しい取引",
+      "payTo": "受取人アドレス",
+      "amount": "金額 (DOGE)",
+      "sendBtn": "DOGE を送信",
+      "payToPlaceholder": "ウォレット同期中…",
+      "amountPlaceholder": "0.00",
+      "pqBannerTitle": "量子対応ウォレット。",
+      "pqBannerDetail": "ポスト量子 OP_RETURN コミットメントが毎回の送信時に自動で付加されます（FLC1 キャリア）。",
+      "advancedPq": "高度な PQ オーバーライド",
+      "advancedPqHint": "任意の手動コミットメントオーバーライド。既定では DogeGo が各送信時に量子対応 OP_RETURN 証明を生成します。",
+      "tag": "タグ",
+      "commitment": "コミットメント (hex)",
+      "commitPlaceholder": "64 文字の hex",
+      "helpTab": "ヘルプ：送信タブ",
+      "tabPayment": "取引",
+      "tabAdvanced": "詳細",
+      "pqDisabledHint": "ポスト量子コミットメントはオフです。設定 → ウォレットで有効にすると各送信に FLC1 証明を添付できます。",
+      "pqModeLabel": "PQ 送信モード",
+      "pqModeOpReturn": "OP_RETURN",
+      "pqModeCarrier": "PQ Send と PQ Reveal",
+      "pqToggle": "耐量子送信",
+      "pqPaymentName": "PQ Send",
+      "pqRevealName": "PQ Reveal",
+      "pqPaymentHint": "DOGE を送り、証明を載せるコインをロックします。",
+      "pqRevealHint": "証明を公開し、少額の手数料を除いてそのコインを戻します。",
+      "pqToggleOnHint": "オン: 受取人は金額をそのまま受け取ります。証明の送信がコインをロックし、証明の公開が少額の手数料を引いて戻します。",
+      "pqToggleOffHint": "オフ: 通常の Dogecoin 取引（耐量子証明なし）。",
+      "recvToastTitle": "取引を受信しました",
+      "recvToastPending": "保留中、ブロック待ち",
+      "recvToastConfirmed": "{n} 承認",
+      "recvToastTo": "宛先",
+      "recvToastStatus": "状態",
+      "recvToastDetails": "詳細",
+      "recvToastMore": "さらに {n} 件の取引を受信しました。取引履歴を確認してください。",
+      "pqCarrierHint": "キャリアモードには、設定 → ウォレットで pq_carrier を有効にする必要があります。",
+      "available": "利用可能残高",
+      "max": "最大",
+      "networkFee": "ネットワーク手数料",
+      "feeHint": "低速は 0.001 DOGE、標準は 0.01 DOGE、高速は 0.1 DOGE です。これは固定のマイナー手数料です。非常に大きい取引は 1 kB あたり 0.001 DOGE を下回れないため、低速が少し高くなることがあります。",
+      "feeFixed": "固定手数料",
+      "feeTitle": "トランザクション手数料",
+      "feeRate": "手数料率（DOGE/kB）",
+      "feeRateHint": "手数料の速度は「取引」タブで選択します。カスタムはこの取引にのみ適用され、ウォレットの既定値 (settxfee) は変わりません。",
+      "subtractFee": "金額から手数料を差し引く（受取人は少なく受け取る）",
+      "coinControl": "インプットを選択（任意）",
+      "coinControlHint": "空のままなら UTXO を自動選択。明示的に制御したい場合は特定のコインを選択。",
+      "mainnetEncryptTitle": "メインネット: 送金前にウォレットを暗号化",
+      "mainnetEncryptBody": "wallet.json が暗号化されるまで、メインネットでの送金とエクスポートはブロックされます。設定 → ウォレット → ウォレットファイルを暗号化、またはコンソール → encryptwallet を使ってください。",
+      "addressBookAria": "アドレス帳",
+      "addressBookPlaceholder": "アドレス帳",
+      "addressHint": "確認前にチェックします：通常アドレス、スクリプトアドレス、マルチシグ、タイムロック（P2SH）。",
+      "addressInvalid": "このネットワークで有効な Dogecoin アドレスではありません。",
+      "addressValidP2PKH": "有効な通常アドレス（P2PKH）。",
+      "addressValidP2SH": "有効なスクリプトアドレス（P2SH：マルチシグまたはタイムロック）。",
+      "contactNamePlaceholder": "このアドレスの名前",
+      "contactNeedName": "先にこのアドレスの名前を入力してください。",
+      "contactSaved": "アドレス帳に保存しました。",
+      "saveContact": "アドレス帳に保存",
+      "feeSlow": "低速",
+      "feeNormal": "標準",
+      "feeFast": "高速",
+      "feeCustom": "カスタム",
+      "feeCustomHint": "手数料率を自分で選択",
+      "feeEta": "約 {n} 分",
+      "feeSpeedAria": "ネットワーク手数料の速度",
+      "pqSkipPill": "ポスト量子オフ",
+      "pqSkipLowBalance": "ポスト量子はオフです。残高が約 {hold} DOGE 未満のため、証明を取り分けられません。",
+      "pqSkipAmount": "この金額ではポスト量子はオフです。証明には支払いとは別に約 {hold} DOGE が必要です。",
+      "pqFeePill": "ポスト量子",
+      "pqFeeNote": "残高から支払う {fee} DOGE のポスト量子証明手数料を含みます。",
+      "amountOverBalance": "金額が利用可能残高（{available} DOGE）を超えています。",
+      "amountOverSelected": "金額が選択したコイン（{available} DOGE）を超えています。",
+      "amountFeeOverBalance": "この金額とネットワーク手数料の合計が利用可能残高（{available} DOGE）を超えています。金額を下げるか最大を使ってください。",
+      "amountFeeOverSelected": "この金額とネットワーク手数料の合計が選択したコイン（{available} DOGE）を超えています。金額を下げるか最大を使ってください。",
+      "amountProofOverBalance": "この金額と証明とネットワーク手数料の合計が利用可能残高（{available} DOGE）を超えています。金額を下げるか最大を使ってください。",
+      "amountProofOverSelected": "この金額と証明とネットワーク手数料の合計が選択したコイン（{available} DOGE）を超えています。金額を下げるか最大を使ってください。"
+    },
+    "receive": {
+      "title": "DOGE を受信",
+      "subtitle": "このアドレスを共有してください。支払いを検出すると、QR は次の派生アドレスに切り替わり、次のコインは将来の量子コンピュータがまだ見ていない鍵に着金します。",
+      "mainnetEncryptTitle": "メインネット: 入金前に暗号化",
+      "mainnetEncryptBody": "ウォレットファイルはまだ平文です。メインネットの資金を受け取る前に、設定 → ウォレットで暗号化してください。PQ キャリア鍵はいずれにせよ DogeGo 専用のままです。",
+      "tabAddress": "アドレス",
+      "tabImport": "鍵をインポート",
+      "tabMessages": "署名と検証",
+      "tabBook": "アドレス帳",
+      "yourAddress": "あなたのアドレス",
+      "recvKeypoolSize": "keypool {n}",
+      "recvCorePoolIndices": "Core pool インデックス {n}",
+      "keypoolRefill": "keypool を補充",
+      "keypoolRefilling": "HD keypool を補充中…",
+      "keypoolRefillOk": "Keypool 補充完了",
+      "copy": "コピー",
+      "copied": "クリップボードにコピーしました",
+      "backupTitle": "ウォレットをバックアップ",
+      "backupBody": "wallet.json のコピーをダウンロードし、オフラインの安全な場所に保管してください。バックアップがないと、このデバイスが故障した際に資金を復元できません。",
+      "backupEncryptWarning": "平文 wallet.json には HD シードと秘密鍵が含まれます。ダッシュボード PIN は Web UI のみロック。コンソール → encryptwallet でディスク上のウォレットファイルを暗号化。",
+      "backupPortableHint": "バックアップ方法は 2 つ: 「バックアップをダウンロード」（wallet.json）は PQ 設定を含むこの DogeGo ウォレットを復元します。Dogecoin Core や他のウォレット向けには、コンソール → dumpwallet を使ってください（標準の DOGE 鍵のみ。PQ キャリア鍵は移植できません）。",
+      "backupRotateHint": "しばらくキーをローテーションしていない場合は、新しい HD ウォレットに資金を移すことを検討してください。",
+      "downloadBackup": "バックアップをダウンロード",
+      "rotateKeys": "キーをローテーション",
+      "dismiss30": "30 日間非表示",
+      "importWif": "WIF をインポート",
+      "importWifHint": "mainnet または testnet の秘密鍵 (WIF) をこのウォレットにインポートします。",
+      "privateKey": "秘密鍵 (WIF)",
+      "privateKeyPlaceholder": "Q または 6 で始まる…",
+      "labelOptional": "ラベル（任意）",
+      "import": "インポート",
+      "mnemonicTitle": "ニーモニック / BIP38",
+      "mnemonicHint": "BIP39 シードから HD ウォレットを復元するか、BIP38 暗号化ペーパーウォレットをインポートします。",
+      "seedPhrase": "シードフレーズ",
+      "seedPlaceholder": "12 または 24 語…",
+      "passphraseOptional": "パスフレーズ（任意）",
+      "importMnemonic": "ニーモニックをインポート",
+      "comingSoon": "近日公開",
+      "bip38Key": "BIP38 キー",
+      "bip38Passphrase": "BIP38 パスフレーズ",
+      "importBip38": "復号してインポート",
+      "walletDatTitle": "Core wallet.dat",
+      "walletDatHint": "このマシンの Dogecoin Core wallet.dat からキーを移行。未暗号化ファイルはネイティブインポート、暗号化ファイルはウォレットパスフレーズでネイティブ復号、または Core RPC フォールバック（設定 → 詳細）。",
+      "walletDatDatadirHint": "安全のため、DogeGo はノードの datadir 内にある wallet.dat のみ読み込みます。まずファイルをそこへコピーし、「参照」でそのフォルダ内のファイルを選択してください（設定 → 一般に表示）。",
+      "walletDatKeypoolHint": "プローブが pool のみの行（pool_keys_unmatched）を示してもインポートは成功 - DogeGo が新しい HD 受信鍵を補充。一致した受信 pubkey は Core pool インデックスタグ付きで wallet.json に再生。",
+      "walletDatPath": "wallet.dat への絶対パス",
+      "walletDatPassphrase": "ウォレットパスフレーズ（暗号化 wallet.dat）",
+      "walletDatPassphrasePlaceholder": "未暗号化なら空欄",
+      "walletDatViaCore": "Core dumpwallet を使用 (via_core_rpc)",
+      "walletDatProbe": "プローブ",
+      "walletDatImport": "wallet.dat をインポート",
+      "walletDatProbing": "wallet.dat をプローブ中…",
+      "walletDatImporting": "wallet.dat をインポート中…",
+      "walletDatProbeNeedsPassphrase": "暗号化ウォレット - 下にパスフレーズを入力してからインポート（ネイティブ CCrypter 復号）。",
+      "addressBook": "アドレス帳",
+      "addressBookHint": "このノードの wallet.json に記録された HD・インポート・ウォッチ専用・共同署名者アドレス一覧。",
+      "abFilterPlaceholder": "アドレス、パス、ラベルをフィルター…",
+      "abTypeLabel": "アドレスタイプ",
+      "abTypeAll": "すべてのタイプ",
+      "abTypeReceive": "受信",
+      "abTypeChange": "お釣り",
+      "abTypeWatch": "ウォッチのみ",
+      "abTypeCosigner": "共同署名者",
+      "abTypeKeypool": "Keypool",
+      "abGenerate": "アドレスを生成",
+      "abCopy": "コピー",
+      "abCopied": "コピーしました",
+      "abEditLabel": "ラベルを編集",
+      "abSaveLabel": "保存",
+      "abCancelLabel": "キャンセル",
+      "abNoMatch": "フィルターに一致するアドレスがありません。",
+      "abGenerateFailed": "アドレスを生成できませんでした。",
+      "abNewTitle": "新しい受信アドレス",
+      "abNewHint": "共有するにはこのアドレスをコピー。後でアドレス帳で見つける任意ラベルを追加。",
+      "abNewGenerating": "アドレス生成中…",
+      "abNewDone": "完了",
+      "abLabelPlaceholder": "例：ショップ、チップ、取引所…",
+      "signMessage": "メッセージに署名",
+      "signHint": "ウォレットアドレス用の Core 互換コンパクト署名。",
+      "message": "メッセージ",
+      "messagePlaceholder": "署名するメッセージ…",
+      "sign": "署名",
+      "signature": "署名 (base64)",
+      "sigCopied": "署名をクリップボードにコピーしました",
+      "verifyMessage": "メッセージを検証",
+      "address": "アドレス",
+      "addressPlaceholder": "D… アドレス",
+      "verify": "検証",
+      "rotateTitle": "自動鍵ローテーション",
+      "rotateHint": "自動鍵ローテーションは新しい HD ウォレットを生成し、全残高をスイープ、旧ウォレットが空であることを確認してから DogeGo を新しい鍵に切り替えます。先にバックアップをダウンロードしてください。",
+      "rotateStep1": "ウォレットバックアップをダウンロード（必須）",
+      "rotateStep2": "準備 → 全コインをスイープ → 確認を待つ",
+      "rotateStep3": "残高ゼロを確認 → 確定 → 必要なら旧アーカイブを削除",
+      "rotatePrepare": "1. 新ウォレットを準備",
+      "rotateSweep": "2. 残高をスイープ",
+      "rotateVerify": "3. 検証",
+      "rotateFinalize": "4. 確定",
+      "rotateCancel": "キャンセル",
+      "rotateDeleteArchive": "旧ウォレットアーカイブを削除",
+      "sectionsAria": "受信セクション",
+      "qrAria": "アドレス QR コード",
+      "abColAddress": "アドレス",
+      "abColPath": "パス / タイプ",
+      "abColLabel": "ラベル",
+      "abEmpty": "追跡中のアドレスはまだありません。",
+      "walletDisabled": "設定でウォレット無効（nowallet）。設定を保存してノードを再起動すると再有効化できます。",
+      "verifyRunning": "署名を検証中…",
+      "verifyValid": "有効な署名です。",
+      "verifyInvalid": "無効な署名です。",
+      "importWifOk": "インポートしました。再スキャンに時間がかかる場合があります。",
+      "importAddrOk": "インポートしました。アドレス: {address} - 再スキャンの可能性があります。",
+      "importAddrOkShort": "インポートしました。アドレス: {address}",
+      "abCount": "{total} 件のアドレス",
+      "abRemove": "削除",
+      "abShowMore": "さらに表示",
+      "abShowing": "{total} 件中 {shown} 件を表示",
+      "abTypeFamily": "ファミリー",
+      "backupLastNone": "このブラウザからはまだバックアップがダウンロードされていません。",
+      "backupOpen": "バックアップを開く",
+      "backupPanelHint": "このノードの wallet.json のコピーをダウンロードします。ファイルはローカルノードからこのブラウザにだけ送られます。DogeGo はファイルを画面に表示しません。オフラインで保管し、メールで送ったりチャットに貼り付けたりしないでください。",
+      "backupRemindBody": "過去 30 日間、このブラウザからバックアップがダウンロードされていません。バックアップタブを開いて wallet.json をオフラインに保存してください。",
+      "restoreBackup": "バックアップを復元",
+      "tabBackup": "バックアップ",
+      "walletJsonHint": "このマシン上の別の DogeGo wallet.json からキーを追加します。暗号化・非暗号化どちらのファイルも使えます。このノードにすでにあるウォレットはそのまま残ります。このノードが使っているウォレットは置き換えられません。",
+      "walletJsonImport": "wallet.json をインポート",
+      "walletJsonPassphrase": "そのファイルのパスフレーズ",
+      "walletJsonPassphrasePlaceholder": "ファイルが暗号化されている場合は必須",
+      "walletJsonPath": "wallet.json への絶対パス",
+      "walletJsonTitle": "DogeGo wallet.json",
+      "rescanTitle": "ウォレットを再スキャン中",
+      "rescanDetail": "高さ {from} から保存済みブロックを読み込み中。{target} 中 {indexed} をインデックス済み。",
+      "rescanNone": "なし"
+    },
+    "history": {
+      "title": "履歴",
+      "subtitle": "このノードでインデックスされたウォレットトランザクション。",
+      "filterPlaceholder": "アドレス、ラベル、txid を検索…",
+      "transactionsLabel": "件のトランザクション",
+      "exportCsv": "CSV エクスポート",
+      "exportCsvTitle": "ウォレット履歴を CSV でエクスポート",
+      "typeFiltersAria": "トランザクションタイプでフィルター",
+      "typeAll": "すべて",
+      "typeReceived": "受信",
+      "typeSent": "送信",
+      "typeMining": "マイニング",
+      "typeQuantum": "量子",
+      "loadingMsg": "ウォレット履歴を取得中…",
+      "loadAllRemaining": "残りをすべて読み込む",
+      "clearSearch": "検索をクリア",
+      "pausedIbd": "初期ブロックダウンロード中のためウォレット履歴を一時停止しています。",
+      "pausedConnectLag": "ブロック接続中（{lag} ブロック遅れ）のためウォレット履歴を一時停止しています。",
+      "pausedScanBuilding": "再スキャンで履歴索引を構築中 - 進捗後に履歴を開くか、設定 → ウォレットを確認してください。"
+    },
+    "mempool": {
+      "title": "メモリプール",
+      "subtitle": "このノードのみが保持する未確認トランザクション（ネットワーク全体ではありません）。",
+      "summary": "概要",
+      "transactions": "トランザクション",
+      "policy": "ポリシー",
+      "broadcast": "ブロードキャスト",
+      "parityTitle": "Core ポリシーパリティプローブ",
+      "parityHint": "マイルストーン D：このノードで stateless testmempoolaccept 行を実行。完全コーパス：go test ./consensus -run TestCoreMempool。",
+      "parityRun": "パリティプローブを実行",
+      "parityOk": "すべての行が合格",
+      "parityOkCore": "DogeGo + Core 一致",
+      "parityCoreDrift": "DogeGo OK - Core に差異",
+      "parityFail": "一部の行が失敗",
+      "paritySkipped": "スキップ",
+      "statefulTitle": "ステートフル mempool (マイルストーン D)",
+      "statefulHint": "オフライン stateful コーパスはプロセス内で実行。live 24/24 は reboot testnet のスクリプトで。",
+      "statefulOfflineOk": "オフラインコーパス合格",
+      "statefulOfflineFail": "オフラインコーパス失敗",
+      "statefulLivePending": "live ゲート保留",
+      "statefulLiveReady": "live 24/24 プローブ準備完了",
+      "statefulNotReboot": "このネットワークではオフラインのみ"
+    },
+    "docs": {
+      "title": "ドキュメント",
+      "subtitle": "このバイナリに同梱された組み込みオペレータードキュメント。",
+      "menu": "ドキュメントメニュー",
+      "menuOpen": "ドキュメントメニューを開く",
+      "menuClose": "ドキュメントメニューを閉じる",
+      "search": "ドキュメントを検索…",
+      "back": "戻る",
+      "index": "索引"
+    },
+    "features": {
+      "title": "機能と Core パリティ",
+      "subtitle": "この DogeGo ビルドが今日できること vs Dogecoin Core。",
+      "parityTitle": "Core パリティ概要",
+      "parityStandalone": "スタンドアロン認証",
+      "parityStandalonePartial": "進行中",
+      "parityStandaloneReady": "出口ゲート達成",
+      "parityFeaturesLive": "機能 live",
+      "parityFeaturesPartial": "機能 partial",
+      "parityGapsOpen": "ギャップ open",
+      "parityGapsPartial": "ギャップ partial",
+      "parityGapsDeclined": "意図的に declined",
+      "parityRoadmap": "ロードマップ完了",
+      "parityRpcLive": "RPC live",
+      "parityRpcPartial": "RPC partial",
+      "parityRpcStub": "RPC stub",
+      "parityProtocolLock": "プロトコルロック（このノード）",
+      "parityProtocolLockOk": "OK",
+      "parityProtocolLockFail": "不一致",
+      "parityOfflineCorpus": "メンプールコーパス（オフライン）",
+      "guidanceTitle": "Dogecoin Core vs DogeGo の使い分け",
+      "guidanceCore": "メモ",
+      "guidanceDogeGo": "DogeGo を試す場合",
+      "guidanceIntentional": "意図的な差異（バグではない）",
+      "legendTitle": "ステータス凡例",
+      "legendLive": "典型的な運用ワークフローで動作。",
+      "legendPartial": "MVP あり；エッジケースや Core ギャップが残る。",
+      "legendPlanned": "バックログ - 未着手または大規模。",
+      "legendDeclined": "設計上スコープ外。",
+      "liveTitle": "このノードの現状",
+      "roadmapTitle": "ロードマップハイライト",
+      "gapsTitle": "自己認定（ネイティブストレージ）",
+      "gapsHint": "Core-compatible consensus, RPC, wallet migration, and mining ship in this build. DogeGo uses its own Go storage layout (headers/, rawblocks/, utxo.cache, Pebble wallet.db) instead of Core LevelDB. Optional long-haul soak (dogego cert live-soak, weekly-live, workflow 10) is self-certification of that layout's resilience, not a missing Core feature. Probes above remain available when you want to run them.",
+      "rpcTitle": "JSON-RPC コマンド",
+      "rpcHint": "このビルドに登録 - ヘルプテキストから分類（live / partial / stub）。",
+      "rpcFilter": "メソッドをフィルタ…",
+      "rpcColMethod": "メソッド",
+      "rpcColClass": "クラス",
+      "rpcColHelp": "ヘルプ",
+      "openTab": "開く",
+      "corePrefix": "Core:",
+      "docsLink": "関連ドキュメント",
+      "certTitle": "認証マイルストーン (A/B/D/E)",
+      "certCorpusMempool": "メモリプールベクター",
+      "certCorpusScript": "レガシースクリプトテスト",
+      "certCorpusHeaders": "ヘッダーハーネス",
+      "certCorpusBlocks": "ブロック接続",
+      "certCorpusProbe": "ライブパリティプローブ行",
+      "certHarnessHint": "オフラインハーネス：go test ./consensus/... -run TestCore と scripts/ の PowerShell スクリプト。",
+      "certLiveTitle": "ライブオペレーター認証",
+      "certLiveHint": "この DogeGo ノード上の 13 の loopback チェック。Dogecoin Core との比較は任意（設定 → 詳細 → core_rpc_addr）。Solo N/13 は Core 未設定時に任意 Core ゲートを合格とみなします。",
+      "certLivePass": "Web プローブ OK",
+      "certLiveFail": "Web プローブ失敗",
+      "certLiveAllOk": "すべてのライブ Web ゲート OK",
+      "certLiveSomeFail": "一部のライブ Web ゲート失敗",
+      "certLiveSoloOk": "Solo ゲート OK（Core 証明書は任意）",
+      "certLiveSoloPass": "Solo ノードでは任意",
+      "certLivePending": "ライブ状態のためにプローブを実行",
+      "certCached": "{{sec}} 秒前にキャッシュ",
+      "certScriptTitle": "スクリプト / ソークゲート（PowerShell）",
+      "certScriptHint": "リポジトリルートから DOGEGO_* 環境フラグで実行。破壊的ゲートは testnet/dev のみ。",
+      "certScriptOnly": "スクリプト/オフラインのみ",
+      "certOffline": "オフラインテスト",
+      "certScripts": "オペレータースクリプト",
+      "coreCompareTitle": "任意：Dogecoin Core と比較",
+      "coreCompareHint": "Dogecoin Core 元プロトコルに対する任意の参照チェック。DogeGo は Core なしで完全自律稼働。並列パリティが必要な場合のみ core_rpc_addr を設定。",
+      "coreCompareRefresh": "任意比較を更新",
+      "coreCompareUnavailable": "Core に到達不可（任意）",
+      "coreCompareOptional": "未設定 - ソロノード OK",
+      "coreCompareSoloLockOk": "プロトコルロック OK（ソロ検証）",
+      "coreCompareProtocolLockFail": "プロトコルロック不一致",
+      "coreCompareOk": "チェーンフィールドは許容範囲内",
+      "coreCompareVerifyWarn": "verifychain 不一致 - 機能タブを参照",
+      "coreCompareMismatch": "チェーン不一致 - 下のフィールドを確認",
+      "coreMaintTitle": "Core メンテナンスプローブ",
+      "coreMaintHint": "マイルストーン E: verifychain、getindexinfo、getchaintxstats、getblockfilter - scripts/core_maintenance_workflow.ps1 に相当。",
+      "coreMaintRefresh": "メンテナンスプローブを実行",
+      "coreMaintOk": "メンテナンスチェック合格",
+      "coreMaintWarn": "メンテナンス警告",
+      "coreMaintFail": "メンテナンス問題あり",
+      "coreMaintSyncing": "同期中 (チェック OK)",
+      "coreResumeTitle": "再起動再開プローブ",
+      "coreResumeHint": "マイルストーン E: rawblocks_sync チェックポイント vs 連続ボディと IBD アシストプール - scripts/core_restart_resume_check.ps1 に相当。",
+      "coreResumeRefresh": "再起動再開プローブを実行",
+      "coreResumeOk": "再起動再開チェック合格",
+      "coreResumeWarn": "再起動再開警告",
+      "coreResumeFail": "再起動再開の問題あり",
+      "coreIbdConvergeTitle": "IBD 収束スナップショット",
+      "coreIbdConvergeHint": "マイルストーン E: ヘッダー、連続ボディ、接続ブースト、ボディカバレッジ。時間枠付き: dogego cert ibd-convergence または scripts/ibd_convergence_check.ps1。",
+      "coreIbdConvergeRefresh": "IBD 収束プローブを実行",
+      "coreIbdConvergeOk": "IBD スナップショット OK",
+      "coreIbdConvergeWarn": "IBD スナップショットの警告",
+      "coreIbdConvergeFail": "IBD スナップショット失敗",
+      "coreIbdConvergeSkipped": "スキップ（RPC 未準備）",
+      "coreAddrmanTitle": "Addrman スナップショット",
+      "coreAddrmanHint": "部分的な Core addrman: getaddrmaninfo のバケット統計を getblockchaininfo の dogego_addrbook_* フィールドと突き合わせます。",
+      "coreAddrmanRefresh": "Addrman プローブを実行",
+      "coreAddrmanOk": "Addrman OK",
+      "coreAddrmanWarn": "Addrman の警告",
+      "coreAddrmanFail": "Addrman 失敗",
+      "coreAddrmanSkipped": "スキップ（P2P 無効）",
+      "coreAutostartTitle": "OS ログイン自動起動プローブ",
+      "coreAutostartHint": "OS サインイン起動が dogecoinconf.json の autostart=login と一致するか確認 - dogego cert autostart を反映。",
+      "coreAutostartRefresh": "自動起動プローブを実行",
+      "coreAutostartOk": "自動起動 OK",
+      "coreAutostartWarn": "自動起動の警告",
+      "coreAutostartFail": "自動起動なし",
+      "coreAutostartOff": "自動起動オフ",
+      "coreAutostartOffHint": "autostart=disable - 設定 → インターフェースまたはセットアップウィザードでログイン自動起動を有効化。",
+      "coreRunnerTitle": "CI ランナー準備状況 (dogego-live)",
+      "coreRunnerHint": "dogego-live ランナー向けのプロビジョニングチェックリスト + reboottestnet RPC プリフライト - dogego cert weekly 相当。完全バンドル: dogego cert weekly-live。Milestone B soak: dogego cert live-soak。",
+      "coreRunnerRefresh": "ランナープローブを実行",
+      "coreRunnerOk": "ランナー準備完了",
+      "coreRunnerWarn": "ランナー一部準備",
+      "coreRunnerFail": "ランナー問題あり",
+      "coreProbesTitle": "ライブ運用プローブ",
+      "coreProbesHint": "この DogeGo ノードへのワンクリック loopback チェック。Dogecoin Core との並列比較は任意 - 自律運用では core_rpc_addr を空のままに。",
+      "coreProbesRefresh": "すべてのプローブを実行",
+      "coreProbeJumpHint": "プローブカードへ移動",
+      "coreProbeCompare": "比較",
+      "coreProbeMaint": "メンテナンス",
+      "coreProbeResume": "再起動再開",
+      "coreProbeIbd": "IBD スナップショット",
+      "coreProbeConnect": "接続ラグ",
+      "coreProbeConnectOk": "接続ラグが閾値内",
+      "coreProbeConnectFail": "接続ラグが閾値超過",
+      "coreProbeConnectIbd": "IBD 中は高ラグが予想されます",
+      "certViewProbe": "プローブを表示",
+      "coreProbeMempool": "メモリプール",
+      "coreProbeWallet": "ウォレット",
+      "coreWalletOk": "ウォレット確認 OK",
+      "coreWalletWarn": "ウォレット警告",
+      "coreWalletFail": "ウォレット問題",
+      "coreWalletSkipped": "ウォレット無効",
+      "coreWalletTitle": "Core ウォレットプローブ",
+      "coreWalletHint": "マイルストーン E: getwalletinfo, getbalance, getnewaddress, validateaddress - scripts/core_wallet_workflow.ps1 に相当。",
+      "coreWalletRefresh": "ウォレットプローブを実行",
+      "coreWalletHardwarePsbt": "ハードウェア PSBT 署名",
+      "coreProbeApisTitle": "プローブ API カタログ",
+      "coreProbeApisHint": "スクリプトと Features バンドル用のループバック JSON エンドポイント。",
+      "coreProbeBundled": "/api/core-probes に含む",
+      "coreProbeReindex": "再インデックス",
+      "coreProbeBip152": "BIP152",
+      "coreProbeMining": "マイニング",
+      "coreProbePq": "PQ",
+      "coreProbeEndToEnd": "エンドツーエンド",
+      "coreEndToEndOk": "OK",
+      "coreEndToEndFail": "失敗",
+      "coreE2eTitle": "エンドツーエンドワークフロープローブ",
+      "coreE2eHint": "マイルストーン E：ノード健全性、再起動再開、メンテナンス、再インデックス、BIP152 HB、ウォレット - scripts/core_end_to_end_workflow.ps1 の必須ステップ。",
+      "coreE2eRefresh": "エンドツーエンドプローブを実行",
+      "coreFieldEvidenceTitle": "フィールド証拠（Milestone A）",
+      "coreFieldEvidenceHint": "オフラインコミット済み mainnet ブロック/ヘッダーコーパスと、TestCoreMainnetFieldHeaderPoW および field_disk_connect_cert.ps1 向け live dogedata/mainnet 準備状態。",
+      "coreFieldEvidenceRefresh": "フィールド証拠プローブを実行",
+      "coreFieldEvidenceOk": "Live フィールド準備完了",
+      "coreFieldEvidenceOffline": "オフラインコーパスのみ",
+      "coreFieldEvidenceWarn": "部分的 live",
+      "coreFieldEvidenceMainnetOnly": "live プローブは mainnet のみ",
+      "coreE2eOk": "ワークフロー合格",
+      "coreE2eFail": "ワークフロー失敗",
+      "coreE2eSkipped": "スキップ",
+      "coreReindexTitle": "再インデックス / インデックスプローブ",
+      "coreReindexHint": "マイルストーン E: 必須 RPC メソッド + getindexinfo 同期 - scripts/core_reindex_prune_workflow.ps1（チェックのみ）。",
+      "coreReindexRefresh": "再インデックスプローブを実行",
+      "coreReindexOk": "再インデックス OK",
+      "coreReindexWarn": "再インデックス警告",
+      "coreReindexFail": "再インデックス問題",
+      "coreBip152Title": "BIP152コンパクトブロックプローブ",
+      "coreBip152Hint": "マイルストーン E：getpeerinfo の bip152_hb_to/from と同期後の HB ネゴシエーション - scripts/core_bip152_probe.ps1 に相当。",
+      "coreBip152Refresh": "BIP152プローブを実行",
+      "coreBip152Ok": "BIP152チェック合格",
+      "coreBip152Warn": "BIP152警告",
+      "coreBip152Fail": "BIP152の問題あり",
+      "coreBip152Skipped": "RPC未準備",
+      "coreMiningTitle": "マイナー準備完了（Core 互換）",
+      "coreMiningHint": "Core 形式のマイニング RPC: getmininginfo + getblocktemplate（Digishield ビット、BIP22 ロングポール）+ aux 時代の createauxblock。プローブを実行して確認します。先端が一致していれば Core GBT との比較も可能です。",
+      "coreMiningRefresh": "マイニングプローブを実行",
+      "coreMiningOk": "マイナー準備完了",
+      "coreMiningWarn": "マイニングの警告",
+      "coreMiningFail": "マイニングの問題が見つかりました",
+      "coreMiningSkipped": "RPC 未準備",
+      "corePqTitle": "ポスト量子フォーマットプローブ",
+      "corePqHint": "OP_RETURN、証明の送信、証明の公開 のオフライン確認です。Falcon はエクスプローラーが検証する古典的な圧縮 Falcon-512 です。Dilithium は純 Go です。Raccoon-G は Ed Tubbs によるツリー内移植です（CGO -tags raccoon_g。プレースホルダーなし）。検証側のみで、本番の PQ 安全性ではありません。",
+      "corePqRefresh": "PQ プローブを実行",
+      "corePqOk": "PQ フォーマット検査に合格",
+      "corePqFail": "PQ フォーマットの問題が見つかりました",
+      "live": {
+        "mode": "モード",
+        "network": "ネットワーク",
+        "p2p": "P2P",
+        "p2pHealth": "P2P 健全性",
+        "peers": "ピア",
+        "listen": "リッスン",
+        "wallet": "ウォレット",
+        "txIndex": "Tx インデックス",
+        "rawBlocks": "生ブロック",
+        "analytics": "分析サイドカー",
+        "relayMin": "リレー最小",
+        "pkgAnc": "パッケージ祖先",
+        "coreRpc": "Core RPC",
+        "coreRpcDefault": "既定",
+        "operatorCert": "オペレーター認証",
+        "mempoolCorpus": "メンプールコーパス",
+        "utxoReplay": "UTXO 再生"
+      }
+    },
+    "blockstep": {
+      "title": "BlockStep",
+      "subtitle": "ブロックを1つずつ進めます。"
+    },
+    "explorer": {
+      "title": "エクスプローラー",
+      "subtitle": "このノードでブロック、トランザクション、アドレスを検索。"
+    },
+    "analytics": {
+      "title": "分析",
+      "subtitle": "組み込みサイドカーからのローカルチェーン分析。",
+      "ibdFocusTitle": "初期ブロックダウンロード進行中",
+      "ibdFocusBody": "ノードが先端に早く到達できるよう、重い分析インデックス作成は一時停止しています。チャートとカタログ指標は IBD 完了後に利用できます。",
+      "diskShowMore": "もっと見る",
+      "diskShowLess": "表示を減らす",
+      "peersTitle": "接続中のピア",
+      "peersHint": "ライブ P2P セッション（getpeerinfo）。インバウンド/アウトバウンドリンク、同期役割、ピアが DogeGo QUIC リレー（NODE_DOGEGO_RELAY_CGNAT）をアドバタイズするかを表示。",
+      "peersEmpty": "まだピアが接続されていません。設定 → P2P モードとファイアウォールルールを確認。",
+      "peersLoadFailed": "ピアリストを読み込めませんでした。",
+      "ibdRecoveryTitle": "ブロック復旧",
+      "ibdRecoveryHint": "停止、欠落、停滞、破損した高さと、DogeGo が復旧のために行っていること（ピア、経過時間、最後の操作）をリアルタイムで表示します。",
+      "ibdRecoveryEmpty": "復旧インシデントはまだありません。",
+      "peerDirTitle": "ネットワークピア",
+      "peerDirHint": "リアルタイムのピアディレクトリ（NodesTracker 風）。先端にある健全なフルノードがブロックとヘッダーのダウンロードで優先されます。",
+      "peerDirEmpty": "カタログ化されたピアはまだありません。",
+      "peersDgrUsing": "このノードは DGR リレー経由で P2P をトンネル中",
+      "peersDgrActive": "アクティブリレー",
+      "peersDgrMode": "P2P モード",
+      "addedTitle": "手動ピア（addnode）",
+      "addedHint": "設定に保存される永続ピアです。削除すると、可能な場合は一致するセッションを切断します（プライマリ同期ピアは維持されます）。",
+      "addedPlaceholder": "host:22556 または LAN IP:ポート",
+      "addedAdd": "追加",
+      "addedOnetry": "一度だけ接続",
+      "addedEmpty": "手動ピアはまだありません。",
+      "addedConnected": "接続済み",
+      "addedNotConnected": "未接続",
+      "addedRemove": "削除",
+      "peerDisconnect": "切断",
+      "colDirection": "方向",
+      "colAddress": "アドレス",
+      "colRole": "役割",
+      "colType": "タイプ",
+      "colHeight": "開始高さ",
+      "colSynced": "同期ブロック",
+      "colPing": "Ping",
+      "colTraffic": "トラフィック",
+      "colUserAgent": "User agent",
+      "colFlags": "フラグ",
+      "reorgTitle": "Chain reorgs",
+      "reorgHint": "Recorded when this node elects a heavier fork and truncates the header tip. Includes displaced miners, AuxPoW, and UTC hour for correlation.",
+      "forkHistoryChange": "変更",
+      "forkHistoryHeight": "高さ",
+      "forkHistoryHint": "各行はこのノードが適用するコンセンサス変更で、ブロック高順に並んでいます。ソフトフォークは古いノードも受け入れるルールを厳しくします。ハードフォークは難易度やブロック形式を変えるため、古いソフトウェアはチェーンを追えません。",
+      "forkHistoryKind": "種類",
+      "forkHistoryStatus": "このチェーン上",
+      "forkHistoryTitle": "Dogecoin プロトコルの変更",
+      "forkHistoryWhat": "変更内容",
+      "forksHint": "Dogecoin プロトコルの変更（AuxPoW とその他のフォーク）、ピアの先端のリアルタイムな分岐、ソフトフォークの展開、このノードでの最近の再編成。"
+    },
+    "extensions": {
+      "title": "Extensions",
+      "subtitle": "Install optional packages, enable or disable. Extensions never access wallet keys.",
+      "backCatalog": "カタログに戻る",
+      "devManual": "Developer manual",
+      "devManualHint": "DogeGo 向け拡張機能の作成とパッケージ化の方法。",
+      "showMore": "Show more",
+      "showLess": "Show less"
+    },
+    "console": {
+      "title": "コンソール",
+      "subtitle": "このノードへの JSON-RPC（ループバックのみ）とメモリ内アクティビティログ。",
+      "coreProbesTitle": "オペレータープローブ（このノード）",
+      "coreProbesHint": "この DogeGo ノード上の loopback GET プローブ。設定 → 詳細で core_rpc_addr が設定されている場合のみ Dogecoin Core 参照比較。",
+      "tutorialTitle": "RPC チュートリアル",
+      "tutorialHint": "RPC フォームで in-process 呼び出し（HTTP 認証不要）。Cookbook に curl と CLI の各メソッド例。",
+      "tutorialOpenDoc": "チュートリアルを開く",
+      "tutorialReference": "HTML リファレンス",
+      "cookbookTitle": "メソッド Cookbook",
+      "cookbookHint": "このビルドでサポートされるすべての JSON-RPC メソッド。コンソールで使用をクリックしてフォーム入力。スクリプト用に curl または CLI をコピー。",
+      "cookbookSearch": "メソッドを検索",
+      "rpc": "RPC",
+      "method": "メソッド",
+      "params": "パラメータ（JSON 配列）",
+      "activityLog": "アクティビティログ",
+      "autoScroll": "自動スクロール",
+      "activityLogHint": "このタブを開いている間だけライブ行を記録します。コンソールを離れる（またはタブを隠す）と記録を止め、同期を速く保ちます。"
+    },
+    "checks": {
+      "amount": "金額（DOGE）",
+      "copied": "コピーしました。",
+      "copyAddr": "アドレスをコピー",
+      "copyKey": "換金キーをコピー",
+      "copyRedeem": "償還スクリプトをコピー",
+      "create": "小切手を作成",
+      "createFund": "作成して入金",
+      "empty": "まだ小切手はありません。",
+      "expire": "有効期限（任意）",
+      "fund": "この小切手に入金",
+      "funded": "入金済み",
+      "hint": "小切手を作成してもコインは移動しません。準備ができたら入金してください。換金キーは、受取人がロック解除日以降に償還スクリプトと一緒にインポートするものです。",
+      "listTitle": "あなたの小切手",
+      "lockedKey": "換金キーを表示するにはウォレットのロックを解除してください。",
+      "memo": "メモ",
+      "newTitle": "新しい小切手",
+      "open": "未入金",
+      "payTo": "受取人",
+      "remove": "一覧から削除",
+      "subtitle": "タイムロック付きの Dogecoin アドレスです。受取人はロック解除日に換金できます。任意の有効期限を設定すると、このウォレットがコインを取り戻せます。",
+      "title": "小切手を作成",
+      "unlock": "ロック解除日"
+    },
+    "family": {
+      "add": "メンバーを追加",
+      "addFunds": "資金を追加",
+      "addrQr": "スキャンしてこのファミリーウォレットに DOGE を送金します。",
+      "empty": "まだ家族メンバーはいません。",
+      "hideQr": "QR を隠す",
+      "hint": "QR はそのメンバーの秘密鍵です。本人にだけ、このウォレットのロックが解除されている間だけ見せてください。画像としては保存されません。",
+      "listTitle": "家族メンバー",
+      "lockUtxos": "UTXO をロック",
+      "locked": "ウォレットはロックされています。家族メンバーを表示するにはロックを解除してください。",
+      "name": "名前",
+      "newTitle": "メンバーを追加",
+      "qrHelp": "この家族メンバーを有効にするには、DogecoinWallet.org でこれをスキャンしてください。",
+      "remove": "削除",
+      "showQr": "有効化 QR を表示",
+      "spendLocked": "支出はロックされています。UTXO のロックを解除するまで、このウォレットはこれらのコインを使えません。",
+      "spendUnlocked": "支出のロックは解除されています。このウォレットはこれらのコインを使えます。",
+      "subtitle": "ここで家族メンバーを追加します。メンバーは DogecoinWallet.org ウォレットで QR をスキャンして有効にします。一覧は DogeGo で管理します。",
+      "title": "ファミリーモード",
+      "unlockUtxos": "UTXO のロックを解除"
+    },
+    "multisig": {
+      "addKey": "別のキーを追加",
+      "copyAddr": "アドレスをコピー",
+      "copyRedeem": "償還スクリプトをコピー",
+      "create": "マルチシグを作成",
+      "empty": "まだマルチシグアドレスはありません。",
+      "hint": "このウォレットのキーを追加してから、他の圧縮公開鍵を貼り付けてください。マルチシグの作成には、アドレス、償還スクリプト、ここに保存されたすべてのキーを復元できるよう、ウォレットのバックアップが必要です。",
+      "keys": "公開鍵",
+      "label": "名前",
+      "listTitle": "あなたのマルチシグアドレス",
+      "myKey": "自分のキーを追加",
+      "newTitle": "新しいマルチシグ",
+      "remove": "一覧から削除",
+      "required": "必要な署名数（m）",
+      "send": "このアドレスに送金",
+      "subtitle": "複数のキーが必要なアドレスを作成します。アドレスを共有し、償還スクリプトは署名する全員で保管してください。",
+      "title": "マルチシグウォレット"
+    },
+    "reports": {
+      "colAddress": "アドレス",
+      "colAmount": "金額",
+      "colDate": "日付",
+      "colFee": "マイナー手数料",
+      "colKind": "種類",
+      "colTx": "トランザクション",
+      "count": "{n} 件のトランザクション",
+      "csv": "CSV をエクスポート",
+      "empty": "その期間にウォレットの取引はありません。",
+      "feeHint": "送金額は他のアドレスに送った金額です。マイナー手数料は各送金の別コストで、純額から差し引かれます。",
+      "fees": "マイナー手数料",
+      "from": "開始",
+      "generate": "レポートを作成",
+      "json": "JSON をエクスポート",
+      "net": "差引",
+      "print": "印刷用表示",
+      "received": "受取",
+      "sent": "送金",
+      "subtitle": "このウォレットの履歴からの合計です。税務や帳簿用にファイルをエクスポートできます。",
+      "title": "会計レポート",
+      "to": "終了",
+      "colWhen": "日時",
+      "docTitle": "ウォレットレポート",
+      "generated": "作成 {when} · {zone}"
+    },
+    "flight": {
+      "showDetails": "詳細を表示",
+      "hideDetails": "詳細を隠す",
+      "status": "状態",
+      "amount": "金額",
+      "to": "宛先",
+      "transaction": "トランザクション",
+      "started": "開始",
+      "confirmations": "承認数",
+      "notBroadcast": "まだ配信していません",
+      "storyConfirmed": "この支払いはブロックに入っています。",
+      "storyMempool": "このノードは受け付けました。マイナーがブロックに入れるのを待っています。",
+      "storyBroadcast": "署名済み。ピアへ知らせています。",
+      "storySigning": "支払いを作成して署名しています。",
+      "storyQueued": "ノードが配信できるまで待っています。",
+      "storyFailed": "送信は完了しませんでした。",
+      "pqPairNote": "ポスト量子の送信は2つのトランザクションです。PQ Send は DOGE を動かしコインをロックします。PQ Reveal は証明を公開し、少額の手数料を引いてそのコインを戻します。"
+    }
+  },
+  "syncDock": {
+    "remainingBlocks": "残りブロック {n}",
+    "remainingTip": "ダウンロード残りブロック数（ヘッダー先端 − 保存済みボディ）",
+    "remainingHeadersTip": "ダウンロード残りヘッダー数",
+    "etaTip": "残りブロックのダウンロード完了までの推定時間",
+    "rateTip": "ブロックダウンロード速度",
+    "pctTip": "保存済みブロック（上のゴールド）をネットワーク高さに対する割合で表示。下の薄いゴールドはヘッダーです",
+    "layersTip": "薄いゴールド: ヘッダー対ネットワーク。ゴールド（上）: 保存済みブロック対ネットワーク。",
+    "headers": "ヘッダーをダウンロード中",
+    "headersAndBodies": "ヘッダーとブロックをダウンロード中",
+    "bodies": "ブロックをダウンロード中",
+    "syncing": "同期中…",
+    "synced": "同期済み",
+    "loading": "読み込み中…",
+    "connected": "接続済み",
+    "storedBodies": "保存ボディ",
+    "behindHeaders": "ヘッダー遅れ",
+    "bodyLag": "ボディ遅延",
+    "checkpoint": "チェックポイント",
+    "assistPool": "アシストプール",
+    "downloadRate": "ダウンロード速度",
+    "chainDisk": "チェーンディスク",
+    "connectBoost": "接続ブースト",
+    "eta": "残り時間",
+    "etaEstimating": "ETA を推定中…",
+    "remaining": "残り",
+    "peersOutIn": "ピア 送信/受信",
+    "mempool": "メモリプール",
+    "txProcessed": "処理済み Tx",
+    "operatorCert": "オペレーター認証",
+    "operatorCertOk": "OK",
+    "operatorCertFail": "要確認",
+    "mempoolCorpusShort": "コーパス",
+    "utxoReplay": "UTXO 再生",
+    "recoverHeaders": "ヘッダーを復旧",
+    "collapse": "折りたたむ",
+    "loadingLocal": "ローカルデータを読み込み中",
+    "updating": "Updating…",
+    "staleSub": "最後に取得したデータを表示中 · 更新中",
+    "warn": {
+      "checkpoint_ahead_of_contiguous": "チェックポイントが連続ボディより先行",
+      "assist_peer_pool_empty_during_ibd": "IBD 中にアシストプールが空",
+      "connect_lag_above_threshold": "接続遅延が閾値超過"
+    },
+    "recoveringShort": "チェーンステートを復旧中",
+    "loadingFiles": "チェーンファイルを読み込み中",
+    "etaUnknownTip": "処理中です。残り時間はまだ推定できません。"
+  },
+  "modals": {
+    "transaction": "トランザクション",
+    "unlockWallet": "ウォレットをロック解除",
+    "unlockLead": "ウォレットファイルは暗号化されています。支出鍵を読み込む passphrase を入力（Core walletpassphrase）。",
+    "walletPassphrase": "ウォレット passphrase",
+    "unlockTimeout": "ロック解除時間（秒、0 = ロックまで）",
+    "unlockHint": "ダッシュボード PIN とは別。CLI：dogego-cli walletpassphrase \"…\" 600",
+    "unlockBtn": "ロック解除",
+    "confirmSend": "送信を確認",
+    "close": "閉じる",
+    "walletOtp": "2FA コード (認証アプリまたはリカバリーコード)",
+    "walletOtpNeeded": "認証アプリに表示される 6 桁のコードを入力してください。",
+    "walletOtpTitle": "2FA コード",
+    "walletOtpSendLead": "この取引は 2FA の設定金額を超えています。認証アプリのコードを入力してください。",
+    "walletOtpGo": "確認",
+    "walletOtpSendCancelled": "送金を中止しました: この金額には 2FA コードが必要です。"
+  },
+  "overview": {
+    "blockTip": {
+      "label": "ブロック先端",
+      "help": "ディスク上の連続したブロックボディの最高高。同期中はダウンロード完了までヘッダー先端より遅れます。",
+      "foot": "保存済みブロック高"
+    },
+    "headerTip": {
+      "label": "ヘッダー先端",
+      "help": "ノードが検証したヘッダーチェーン上の最良ブロック高。同期中はダウンロード済みブロックボディより先行することがあります。",
+      "foot": "最良チェーン高"
+    },
+    "chainTip": {
+      "label": "チェーン先端",
+      "help": "このノードに保存された最も高い連続ブロックボディ（ブロック先端）。",
+      "foot": "保存済みブロックボディ",
+      "blocks": "ブロック"
+    },
+    "sync": {
+      "label": "同期",
+      "help": "ヘッダーチェーンのうちブロックボディが保存済みの割合。ダウンロード進捗であり、UTXO 接続ではありません。",
+      "foot": "ブロック vs ヘッダー"
+    },
+    "coverage": {
+      "label": "カバレッジ",
+      "help": "ブロック vs ヘッダーは保存済みボディ／ローカルヘッダー先端。ヘッダー vs ネットワークはヘッダー先端／最良ピア高。インデックス vs チェーンは tx またはフィルタ索引高／ヘッダー先端です。",
+      "foot": "ヘッダー vs ネットワーク · インデックス vs チェーン"
+    },
+    "hashrate": {
+      "label": "ハッシュレート",
+      "help": "ヘッダー先端の難易度と Dogecoin の 60 秒目標間隔から推定したネットワークハッシュレート。",
+      "foot": "ネットワーク推定"
+    },
+    "mining": {
+      "label": "マイニング",
+      "help": "マイニング有効時のローカルソロマイナーハッシュレートと、このノードが見つけたブロック数。",
+      "foot": "発見ブロック"
+    },
+    "mempool": {
+      "label": "メモリプール",
+      "help": "ブロックに含まれる前にノードのメモリプールで待機しているトランザクション。",
+      "foot": "メモリ内 tx 数"
+    },
+    "txProcessed": {
+      "label": "処理済み Tx",
+      "help": "接続チェーン上で索引付けされた累積トランザクション（tx インデックス有効時）。",
+      "foot": "接続チェーン上で索引付け"
+    },
+    "peers": {
+      "label": "ピア",
+      "help": "ノードが開いたアウトバウンド接続と、他ノードからのインバウンド接続（リッスン時）。",
+      "foot": "出 / 入"
+    },
+    "network": {
+      "label": "ネットワーク",
+      "help": "mainnet は本番 Dogecoin。testnet はこのリポジトリの reboot テストチェーンです。"
+    },
+    "chainDisk": {
+      "label": "チェーンディスク",
+      "help": "ネットワーク datadir 下の合計サイズ（headers、rawblocks、indexes）。"
+    }
+  },
+  "msg": {
+    "preflightOk": "重要なチェックはすべて合格しました。警告は参考情報 - 起動できます。",
+    "preflightWarn": "一部のチェックで警告がありました。起動前に下を確認してください。",
+    "saveOk": "設定を保存しました。",
+    "saveErr": "設定を保存できませんでした。",
+    "pinMismatch": "PIN フィールドは一致し、正確に6桁である必要があります。",
+    "starting": "ノードを起動しています…"
+  },
+  "sectionHelp": {
+    "pages": {
+      "overview": {
+        "title": "このノードのホーム。チェーン高、同期、ピア、メモリプール、ウォレットが送金できるか。",
+        "kpiTitle": "4つのライブ表示：ヘッダー先端、保存済みのチェーン割合、ローカル採掘、メモリプールの大きさ。",
+        "activityTitle": "このコンピューター上の同期、ピア、メモリプールのライブグラフ。",
+        "syncChart": "3本のバー：ダウンロードしたヘッダー、保存したブロック本体、UTXO 接続（ジェネシスから支出検査を再生）。",
+        "peersChart": "このノードが発信したピアと、接続してきた着信ピア。",
+        "mempoolChart": "メモリプール内のトランザクション数と、それらが使うバイト数。",
+        "mempoolDist": "サイズ別に分けたメモリプールのトランザクション。小さい取引が多いか大きい取引が多いか分かります。",
+        "ibdPhaseTitle": "初回同期のどの段階か：ヘッダー、ブロック本体、またはチェーンステート接続。",
+        "p2pTitle": "このノードが Dogecoin ネットワークへ届く方法：ポート、ピア、任意のリレー。",
+        "operatorCertTitle": "このビルドの運用チェックの合格と不合格：ウォレット、コンパクトブロック、採掘テンプレートなど。",
+        "ovResumeTitle": "保存したブロックとチェーンステートのチェックポイントが、前回の再起動後も一致しているか。"
+      },
+      "features": {
+        "coreCompareTitle": "Dogecoin Core との並べた比較。設定の詳細で Core の RPC アドレスが指定されているときに実行します。",
+        "title": "このビルドが実装していることと、このノードで実行できるライブ検査。",
+        "coreProbesTitle": "この稼働中ノードのワンクリック健康診断。Core の RPC アドレスが指定されていれば Core 比較も含みます。",
+        "legendTitle": "状態チップの意味：稼働中、一部、予定。",
+        "coreProbeApisTitle": "同じ検査の HTTP パス。このマシン上のスクリプトから呼べます。",
+        "coreMaintTitle": "verifychain と、インデックスおよびブロックフィルタの検査を実行します。チェーンステートの再生中は重いです。",
+        "coreResumeTitle": "再起動後に、保存したブロックとチェーンステートのチェックポイントが一致するか確認します。",
+        "coreIbdConvergeTitle": "ヘッダー取得、ブロック取得、チェーンステート接続のスナップショット。",
+        "coreAddrmanTitle": "このノードが新しいピアを探すために使うアドレス帳のスナップショット。",
+        "coreAutostartTitle": "このコンピューターにログインしたとき、このノードを起動する設定か。",
+        "coreRunnerTitle": "このマシンに、dogego-live 認証ランナーが必要とするものがあるか。",
+        "coreWalletTitle": "内蔵ウォレットを検査します。ロック状態、アドレス、ウォレット画面が使う呼び出し。",
+        "corePqTitle": "ポスト量子コミットメントの形式を検査します。ウォレット機能です。合意ルールは変わりません。",
+        "coreReindexTitle": "トランザクション索引またはブロックフィルタ索引の再構築が必要かを報告します。再構築は開始しません。",
+        "coreBip152Title": "コンパクトブロック中継（BIP152）：どのピアが高帯域のコンパクトブロックを送っているか。",
+        "coreMiningTitle": "getblocktemplate と AuxPoW テンプレートがマイナー向けに準備できているか。",
+        "coreE2eTitle": "チェーン先端からウォレットと採掘テンプレートまでの運用チェック一式。",
+        "certTitle": "認証グループ A、B、D、E：オフラインの関門と、この稼働中ノードが検査できること。",
+        "certLiveTitle": "別のテストスクリプトなしで、このノード自身が実行できる検査。",
+        "certScriptTitle": "任意の PowerShell ソーク。ノードはこれらなしでも動きます。",
+        "roadmapTitle": "後のリリース向けと印が付いた項目。",
+        "coreFieldEvidenceTitle": "このデータフォルダに、メインネットの実地検査が期待するファイルがあるか。",
+        "gapsTitle": "このノード自身のブロック保存に対する自己検査。",
+        "rpcTitle": "このビルドが受け付ける JSON-RPC メソッドと、それぞれの短い目的。"
+      },
+      "send": {
+        "title": "このウォレットから Dogecoin トランザクションを作ります。確認するまで配信しません。",
+        "newPayment": "受取人、金額、ネットワーク手数料の速さ、任意のラベル。署名の前に確認ダイアログを見直してください。",
+        "feeTitle": "このトランザクションに足す手数料。高い手数料ほど、次のブロックで採掘されやすくなります。",
+        "coinControl": "使うコインを選びます。閉じたままにするとウォレットが選びます。",
+        "advancedPq": "このトランザクションへの任意のポスト量子コミットメント。Dogecoin の合意ルールは変わりません。"
+      },
+      "checks": {
+        "title": "受取人が、あなたが渡す情報で換金する Dogecoin 小切手を書きます。",
+        "newTitle": "金額、受取人、この小切手を換金するために必要な秘密。",
+        "listTitle": "このウォレットが書いた小切手と、まだ未完了のもの。"
+      },
+      "family": {
+        "title": "追加した人がこのウォレットから使えます。それぞれにあなたが決めた上限があります。",
+        "newTitle": "家族メンバー、そのアドレス、使ってよい金額を追加します。",
+        "listTitle": "すでにこのウォレットにいるメンバーと、あなたが付けた上限。"
+      },
+      "reports": {
+        "title": "このウォレットの履歴からの収入と支出。自分の記録用です。"
+      },
+      "multisig": {
+        "title": "コインを動かす前に複数の署名が必要なアドレス。",
+        "newTitle": "マルチシグアドレスを作り、必要な署名の数を選びます。",
+        "listTitle": "このウォレットが署名できるマルチシグアドレス。"
+      },
+      "receive": {
+        "title": "このウォレットで DOGE を受け取るアドレスと取り込みツール。",
+        "yourAddress": "このアドレスを共有すると DOGE を受け取れます。支払いが検出されると（まだブロックに入っていないものも含む）、QR は次の派生アドレスに切り替わります。Dogecoin のアドレスは、そのコインを使うまで公開鍵を隠すので、次の支払いはまだチェーン上に出ていない鍵に着金します。将来の量子コンピュータが攻撃できる対象を狭めます。以前のアドレスに送られたコインはこのウォレットに残ります。",
+        "importWif": "WIF 形式の秘密鍵を追加すると、そのコインがこのウォレットに表示されます。",
+        "mnemonicTitle": "復元フレーズから戻すか、BIP38 で暗号化した鍵を取り込みます。",
+        "walletDatTitle": "Dogecoin Core の wallet.dat を読み、その鍵をこのウォレットへ入れます。",
+        "walletJsonTitle": "別のデータフォルダの DogeGo wallet.json を開き、ここで使います。",
+        "signMessage": "テキストメッセージに署名し、このウォレットがそのアドレスを持っていると示せます。",
+        "verifyMessage": "メッセージがアドレスの所有者によって署名されたか確認します。",
+        "addressBook": "アドレスに付けて保存した名前。送信と受取でラベルを表示できます。",
+        "tabBackup": "このウォレットのコピーを保存し、別のマシンで復元できるようにします。",
+        "abNewTitle": "新しい受取アドレス。コピーし、必要ならアドレス帳にラベルを保存します。"
+      },
+      "history": {
+        "title": "このウォレットが送受信したトランザクション。新しい順です。"
+      },
+      "mempool": {
+        "title": "採掘待ちのトランザクションと、1件を検査して配信するツール。",
+        "parityTitle": "このノードのメモリプール方針と照合したサンプルトランザクション。",
+        "statefulTitle": "まだメモリにある先行トランザクションに依存するメモリプール規則。"
+      },
+      "docs": {
+        "title": "ノード、ウォレット、JSON-RPC の運用ガイド。"
+      },
+      "blockstep": {
+        "title": "ここに保存済みのブロックを、時系列から1件のトランザクションまで順に見ます。"
+      },
+      "explorer": {
+        "title": "このノードが保存したデータの中から、ブロック、トランザクション、アドレスを探します。"
+      },
+      "analytics": {
+        "title": "このノードのチェーンデータからのグラフ：ピア、フォーク、再編成、ディスク使用量。",
+        "peersTitle": "今つながっているピア。高さ、アドレス、通信量付き。",
+        "addedTitle": "addnode で追加したピア。削除するまで設定に残ります。",
+        "ibdRecoveryTitle": "停滞、タイムアウト、悪いピアのあとで取り直したブロック。",
+        "peerDirTitle": "ネットワークから覚えたアドレス。まだ接続していないピアも含みます。",
+        "forkHistoryTitle": "このノードが強制する合意の変更を高さ順に示し、チェーンがその高さを過ぎているかも示します。",
+        "reorgTitle": "このネットワーク用に保存した再編成：深さ、マイナー、起きた時刻。"
+      },
+      "console": {
+        "title": "このノードで JSON-RPC を実行し、ライブログを読みます。呼び出しはこのマシンに留まります。",
+        "activityLog": "メモリに保持した最近のログ行。自動スクロールは新しい行に追従します。",
+        "coreProbesTitle": "このノードの読み取り専用の健康診断。各ボタンは RPC 欄に JSON を出します。すべての検査とメンテナンスは verifychain と getindexinfo も実行し、チェーンステートの再生中は重いです。",
+        "tutorialTitle": "RPC フォームの使い方、全文のチュートリアル、HTML のメソッド一覧。",
+        "cookbookTitle": "このビルドのすべての JSON-RPC メソッド。コンソールで使うとフォームに入ります。スクリプト用に curl または CLI をコピーします。",
+        "rpc": "このノードで JSON-RPC メソッドを1つ呼びます。フォームはプロセスに直接話すので、ここでは HTTP RPC のログインは不要です。"
+      },
+      "extensions": {
+        "title": "任意のパッケージ。インストールして有効にし、専用画面を開きます。ウォレットの利用は許可された RPC 呼び出しに限られます。",
+        "devManual": "DogeGo 向け拡張の作り方とパッケージ方法。"
+      }
+    },
+    "overview": {
+      "chainTip": {
+        "label": "このノードが検証したヘッダーチェーン上の最高ブロック高。"
+      },
+      "sync": {
+        "label": "すでにブロックが保存されているヘッダーチェーンの割合。ウォレットがオンなら、履歴スキャンの進み具合もここに出ます。"
+      },
+      "mining": {
+        "label": "採掘がオンのとき、ローカルのソロマイナー速度と、このノードが見つけたブロック。"
+      },
+      "mempool": {
+        "label": "メモリにあり、マイナーが取り込むのを待っているトランザクション。"
+      }
+    },
+    "titles": {
+      "networkPulse": "最近のチェーン活動：1日のトランザクション数と、ブロックを見つけたマイナー。",
+      "transactionsPerDay": "選んだ期間（30日または90日）の、1日あたりの承認済みトランザクション。",
+      "whoFoundTheBlocks": "このノードに保存したブロックから、採掘した coinbase アドレスごとの最近のブロック割合。",
+      "whatAmISyncing": "ヘッダー、ブロック、UTXO の平易な説明と、それらのバーの速さが違う理由。",
+      "whatIsTheNodeDoing": "今進んでいる作業：ヘッダー、ブロック、またはチェーンの接続。",
+      "blockchainSync": "ヘッダー高、保存したブロック、接続済みチェーンステート。最近の速度からの時間見積もり付き。",
+      "debugJson": "数値がおかしく見えるときのための、グラフの裏にある生の状態数値。",
+      "sessionPeer": "固定されているとき、この画面がセッションの基準に使うピア。",
+      "jsonRpc": "JSON-RPC ポートが開いているかと、このビルドが受け付けるメソッド。",
+      "dataDirectory": "このネットワーク用のディスク上のフォルダ：ブロック、チェーンステート、ログ、ウォレット。",
+      "hashrateEstimate": "最新の難易度と Dogecoin の1分ブロック目標から推定したネットワークハッシュレート。",
+      "blockInterval": "最近のブロック間隔の目安。Dogecoin は約1分を目標にします。",
+      "bestBlockHash": "現在のヘッダー先端のハッシュ。同じ高さで別のハッシュを持つピアは別の枝にいます。",
+      "mempool": "このノードが受け付け、まだブロックで承認を見ていないトランザクション。",
+      "miningPayouts24hLocalScan": "このノードが過去1日に保存したブロックの coinbase 支払い。",
+      "mempoolSynchronizing": "未確定トランザクションを一覧できるだけのチェーンデータが揃うまで、この表示は待ちます。",
+      "transactionSizeDistribution": "サイズ別に分けた未確定トランザクション。",
+      "pendingTransactions": "今メモリプールにある各トランザクション。手数料とサイズ付き。",
+      "configMinRelay": "このノードが受け付ける最低手数料率。設定から。",
+      "incremental": "すでにメモリプールにあるトランザクションを置き換えるために必要な追加手数料率。",
+      "packageStandardness": "このノードがトランザクションを中継する前に適用する大きさと形の制限。",
+      "blockTemplate": "現在のメモリプールから、このノードが次に採掘するブロックのプレビュー。",
+      "broadcastTest": "生トランザクションを検査するか、このノードからピアへ送ります。",
+      "rebootTestnetFounderProbe": "reboot-testnet の創設者設定を検査します。そのテストネットワークに適用されます。",
+      "workflow10PreflightDogegoLive": "長い dogego-live ワークフローの事前確認。採掘は開始しません。",
+      "blockExplorerIndexing": "エクスプローラーがローカル索引を作っています。索引が追いつくにつれて検索が埋まります。",
+      "postQuantumCommitments": "このノードが索引したポスト量子コミットメント出力を探します。",
+      "header": "高さまたはハッシュで、このノードからブロックヘッダーを1つ取ります。",
+      "block": "このノードが保存した完全なブロックを1つ取ります。",
+      "transaction": "トランザクション索引が持っていれば、ID でトランザクションを1つ取ります。",
+      "decodeHex": "このノードで生のトランザクションまたはブロックの16進を復号します。配信はしません。",
+      "blockTip": "最良ヘッダーの高さ。ダウンロード中は保存済みブロックより先にいることがあります。",
+      "blockSync": "保存したブロック本体をヘッダー先端と比べた割合。",
+      "storedBlocks": "このデータフォルダのディスク上にある完全なブロックの数。",
+      "network": "このプロセスがいる Dogecoin ネットワークと、接続中のピア数。",
+      "chainDisk": "このネットワークのヘッダー、ブロック、索引が使うディスク。",
+      "hashrate": "最近の難易度から推定した Dogecoin ネットワークのハッシュレート。",
+      "24hMintedScan": "このノードが過去1日に保存したブロックで鋳造されたコイン。",
+      "chainMetrics": "長めのグラフ：手数料、ブロック時間、ハッシュレート、大きさ、出来高、マイナー。",
+      "transactions": "このノードが保存したチェーン上の、1日あたりの承認済みトランザクション。",
+      "feesPerDay": "1日に承認されたトランザクション手数料の合計。",
+      "timeBetweenBlocks": "最近のブロックにかかった時間。1分目標との比較。",
+      "networkHashrate": "難易度から推定したネットワーク全体のハッシュレート。",
+      "averageBlockSize": "このノードに保存した最近のブロックの平均サイズ。",
+      "volumeMovedPerDay": "1日に承認されたトランザクション出力の合計。",
+      "transfersBySize": "金額別に分けた承認済みの送金。",
+      "latestBlocks": "ここに保存した最新ブロック。経過時間とマイナー付き。",
+      "nodeTimeline": "このコンピューター自身の時系列サンプル：ディスク、メモリプール、同期。ローカルの履歴です。",
+      "chainDataOnDisk": "このコンピューターでデータフォルダの大きさがどう変わったか。",
+      "mempoolSize": "このノードで採取したメモリプールのバイトサイズ。",
+      "recentBlockSize": "このノードが最近保存したブロックの大きさ。",
+      "minerDistribution": "グラフの期間でブロックを見つけたマイナー。",
+      "headerTiming": "このノードが受け付けたヘッダーの間隔。",
+      "topAddressesByUnspentDoge": "このノードに読み込んだ UTXO 集合の中で、未使用残高が大きいアドレス。",
+      "indexerLocalCatalog": "グラフ用のサイドカーデータベース。合意のチェーンステートとは別です。",
+      "forksDeployments": "Dogecoin のプロトコル変更、ピアが先端で一致しているか、このノードが記録した再編成。",
+      "localTip": "このノードのヘッダー高と先端ハッシュ。ピア比較の基準です。",
+      "peersAligned": "先端ハッシュがこのノードと一致する接続中のピア。",
+      "tipDiverged": "同じ高さで先端ハッシュが違うピア：競合する枝、または古い見え方。",
+      "peersAhead": "ヘッダー高がこのノードより高いピア。",
+      "peerTipDivergence": "各ピアの先端とこのノードの比較。分岐は同じ高さでハッシュが違うことを意味します。",
+      "softForkDeployments": "この先端での埋込みソフトフォークと BIP9。getdeploymentinfo から。",
+      "recentReorgEvents": "分析がオンの間に記録したフォークの決着。詳細には置き換えられたブロックが並びます。",
+      "totalReorgs": "このネットワークの分析データベースに保存されている再編成の数。",
+      "maxDepth": "記録された再編成のうち最も深いもの。ブロック数。",
+      "auxpowInvolved": "記録された再編成のうち、マージ採掘（AuxPoW）ブロックを含む数。",
+      "lastReorg": "記録された最新の再編成が起きたとき。",
+      "depthByEvent": "記録された各再編成が取り除いたブロック数。",
+      "byHourUtc": "記録された再編成が落ちた、1日のどの時刻か。",
+      "minersOnDisplacedTips": "記録された再編成でブロックを失った coinbase アドレス。coinbase 出力からの相関のヒントです。",
+      "pairWithAnotherPcOnYourLan": "ローカルネットワーク上の別の DogeGo に、そのアドレスで接続します。",
+      "p2pIdentityUserAgent": "このノードがバージョンメッセージでピアに送る名前。",
+      "ciRunnerDogegoLive": "このマシン上の dogego-live 認証ランナーのパスとフラグ。",
+      "confirm": "このダイアログの操作を確定するか取り消します。",
+      "saving": "ノードが変更を書き込んでいます。これが閉じるまで待ってください。",
+      "dashboardPin": "ダッシュボードを開くには6桁の PIN を入力します。"
+    },
+    "dgr": {
+      "adminTitle": "CGNAT の内側のノードが、公開ポートなしで着信ピアを受けられる任意の QUIC リレー。"
+    },
+    "settings": {
+      "extensionsCatalogSources": "このノードが拡張パッケージを探す場所：GitHub フォルダ、または catalog.json の URL。",
+      "title": "dogecoinconf.json に保存したオプション。多くはノードの次回起動時に適用されます。",
+      "servicesTitle": "設定ファイルを編集せずに、この稼働中プロセスの一部を開始または停止します。",
+      "generalTitle": "データフォルダ、ネットワーク、任意の固定シードピア。",
+      "seedPeerSummary": "起動のたびに発信するピアが1つ。空にすると通常のピア探索を使います。",
+      "walletTitle": "内蔵ウォレットをオンにし、暗号化し、ポスト量子送信のオプションを選びます。",
+      "walletBuiltInTitle": "このデータフォルダに鍵を保存し、送信、受取、履歴を使います。",
+      "walletEncryptTitle": "ウォレットファイルを暗号化します。使うときにはパスフレーズを求めます。",
+      "walletBackupTitle": "ウォレットファイルをコピーするか、以前保存したものを復元します。",
+      "walletPqTitle": "送るトランザクションにポスト量子コミットメントを付けます。合意ルールは変わりません。",
+      "walletHistoryTitle": "ブロックを再スキャンし、ウォレットが自分のコインを見つけます。スキャンが終わると残高が更新されます。",
+      "syncTitle": "このフルノードがブロック、索引、分析用サイドカーをどう保存するか。",
+      "syncOptionsGroup": "ブロックの取得と保存。保存した本体の圧縮を含みます。",
+      "txIndexMaint": "すでにディスクにあるブロックからトランザクション索引を再構築します。txid の検索はこの索引を使います。",
+      "filterIndexMaint": "保存したブロックから BIP158 ブロックフィルタを再構築します。ウォレットは自分の取引がないブロックを飛ばせます。",
+      "syncAnalyticsGroup": "ローカルのグラフ（再編成、ピアのサンプル）を dogego_analytics.db に記録します。",
+      "miningGroup": "このノードでのソロ採掘：支払いアドレスと、Windows では OpenCL GPU マイナー。",
+      "p2pTitle": "待受ポート、ピアの上限、このノードが自分を知らせる方法。",
+      "dgrTitle": "直接の着信ポートを取れない、CGNAT の内側のノード向けリレー設定。",
+      "interfaceTitle": "言語、テーマ、表示するメニュー項目、ダッシュボードの PIN。",
+      "interfaceDisplayGroup": "テーマ、密度、サイドバーのどの項目を表示するか。",
+      "securityChecklistTitle": "このノードを動かし続ける前に確認したい、ホストとウォレットの習慣。",
+      "securityTitle": "ダッシュボードを開く6桁の PIN。ウォレットのパスフレーズとは別です。",
+      "dashboardBindsGroup": "ダッシュボードが待ち受けるアドレスとポート。",
+      "localTlsTitle": "このコンピューターでダッシュボードを HTTPS で出します。証明書はこのマシンに残します。",
+      "developerGroup": "ノードに関わる人向けの追加ログとデバッグスイッチ。",
+      "updatesTitle": "GitHub で新しい DogeGo のリリースを探し、この画面からインストールします。",
+      "toolsTitle": "ダッシュボードからの運用操作。たとえば索引の再構築。",
+      "advancedTitle": "メモリプール方針、リレー手数料、RPC のユーザー名とパスワード。",
+      "mempoolGroup": "メモリプールが育ってよい大きさと、トランザクションを受け付ける最低手数料。",
+      "packageLimits": "祖先と子孫のパッケージ上限。Core の制限オプションに合わせます。",
+      "standardness": "スクリプトの種類とトランザクションの形に対するリレー方針。",
+      "rpcAuthGroup": "HTTP JSON-RPC ポートをオンにし、クライアントが送るユーザー名とパスワードを設定します。",
+      "coreParityTitle": "任意の Dogecoin Core RPC のアドレス。比較検査だけが使います。",
+      "zmqTitle": "新しいブロックとトランザクションを公開する ZeroMQ ソケット。形は Core と同じです。",
+      "restartModalTitle": "設定の変更を読み込むため DogeGo プロセスを再起動します。チェーンは最後に保存したチェーンステートから続きます。"
+    },
+    "field": {
+      "signerCmd": {
+        "label": "外部のハードウェア署名器へのコマンド。鍵はデバイスに残ります。"
+      }
+    },
+    "modals": {
+      "transaction": "このノード上の1件のトランザクションの入力、出力、承認数。",
+      "unlockWallet": "このセッションが署名できるよう、ウォレットのパスフレーズを入力します。ダッシュボードの PIN は別の秘密です。"
+    }
+  }
+}

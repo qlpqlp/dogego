@@ -28,7 +28,7 @@ Join the SoftAP from the machine running DogeGo, or keep the device reachable on
 1. Build the universal zip (or install from catalog once published):
 
 ```powershell
-cd DogeGo/extensions/catalog/radiodoge
+cd core/extensions/catalog/radiodoge
 ./build-universal.ps1
 ```
 
@@ -74,5 +74,5 @@ Inbound hex seen in `/api/logs` is submitted via `sendrawtransaction`.
 
 ## Credits
 
-- RadioDoge firmware: [Dogecoin Foundation radiodoge](https://github.com/dogecoinfoundation/radiodoge)
+- RadioDoge firmware: [radiodoge](https://github.com/dogecoinfoundation/radiodoge)
 - Wallet SoftAP client pattern: Paulo Vidal / Dogecoin Wallet RadioDoge support

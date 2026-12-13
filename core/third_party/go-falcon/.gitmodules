@@ -1,0 +1,3 @@
+[submodule "tools/genkat/reference/falcon"]
+	path = tools/genkat/reference/falcon
+	url = https://github.com/nullun/falcon.git

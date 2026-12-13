@@ -1,286 +1,389 @@
 {
   "meta": {
-    "title": "DogeGo | ã‚ˆã‚Šé«˜é€Ÿãª Dogecoin ãƒ•ãƒ«ãƒŽãƒ¼ãƒ‰",
-    "description": "DogeGo ã¯ Go ã§æ›¸ã‹ã‚ŒãŸã‚ªãƒ¼ãƒ—ãƒ³ã‚½ãƒ¼ã‚¹ã® Dogecoin ãƒ•ãƒ«ãƒŽãƒ¼ãƒ‰ã§ã€çµ„ã¿è¾¼ã¿ Web ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ã€GitHub ã‹ã‚‰ã®è‡ªå‹•æ›´æ–°ã€ã‚¦ã‚©ãƒ¬ãƒƒãƒˆãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ãƒªãƒžã‚¤ãƒ³ãƒ€ãƒ¼ã€BlockStep ã‚¨ã‚¯ã‚¹ãƒ—ãƒ­ãƒ¼ãƒ©ãƒ¼ã€JSON-RPCã€ä¸»è¦ãƒ—ãƒ©ãƒƒãƒˆãƒ•ã‚©ãƒ¼ãƒ å‘ã‘ãƒã‚¤ãƒŠãƒªã‚’å‚™ãˆã¦ã„ã¾ã™ã€‚"
+    "title": "DogeGo | より高速な Dogecoin フルノード",
+    "description": "DogeGo は Go で書かれたオープンソースの Dogecoin フルノードで、組み込み Web ダッシュボード、GitHub からの自動更新、ウォレットバックアップリマインダー、BlockStep エクスプローラー、JSON-RPC、主要プラットフォーム向けバイナリを備えています。"
   },
   "lang": {
-    "aria": "è¨€èªžã‚’é¸æŠž",
-    "label": "è¨€èªž"
+    "aria": "言語を選択",
+    "label": "言語"
   },
-  "skip": "ã‚³ãƒ³ãƒ†ãƒ³ãƒ„ã¸ã‚¹ã‚­ãƒƒãƒ—",
+  "skip": "コンテンツへスキップ",
   "beta": "Beta",
   "reviewBanner": {
-    "title": "ã‚³ãƒ¼ãƒ‰ã¯ãƒ¬ãƒ“ãƒ¥ãƒ¼ä¸­",
-    "body": "DogeGo ã¯ãƒ™ãƒ¼ã‚¿æ®µéšŽã§ã™ã€‚ã“ã®ã‚³ãƒ¼ãƒ‰ãƒ™ãƒ¼ã‚¹ã¯ãƒ¬ãƒ“ãƒ¥ãƒ¼ä¸­ã§ã™ã€‚æŒ™å‹•ã¯ã¾ã å¤‰ã‚ã‚‹å¯èƒ½æ€§ãŒã‚ã‚Šã¾ã™ã€‚",
-    "dismissAria": "é–‰ã˜ã‚‹"
+    "title": "コードは未監査です",
+    "body": "DogeGo はベータ版であり、このコードはまだ正式な監査を受けていません。ウォレット機能を使用する場合は十分に注意し、少額のみでご利用ください。コードベースのレビューと改善に伴い、挙動はまだ変わる可能性があります。",
+    "ackLabel": "この注意事項を読み、理解しました",
+    "continue": "DogeGo へ進む"
   },
   "nav": {
-    "home": "DogeGo ãƒ›ãƒ¼ãƒ ",
-    "openMenu": "ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚’é–‹ã",
-    "closeMenu": "ãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚’é–‰ã˜ã‚‹",
-    "features": "æ©Ÿèƒ½",
-    "extensions": "Extensions",
-    "fullnode": "Full node",
+    "home": "DogeGo ホーム",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる",
+    "features": "機能",
+    "extensions": "拡張機能",
+    "fullnode": "フルノード",
     "roadmap": "Roadmap",
-    "care": "ã‚±ã‚¢",
+    "care": "ケア",
     "blockstep": "BlockStep",
-    "setup": "ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—",
-    "why": "DogeGo ã‚’é¸ã¶ç†ç”±",
-    "download": "ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰",
-    "developers": "é–‹ç™ºè€…",
-    "foundation": "Dogecoin Foundation",
+    "setup": "セットアップ",
+    "why": "DogeGo を選ぶ理由",
+    "download": "ダウンロード",
+    "developers": "開発者",
     "github": "GitHub",
-    "menu": "Menu",
-    "siteBadge": "website",
-    "groupExplore": "Explore",
-    "groupGetStarted": "Get started",
-    "pinSidebar": "Pin sidebar open",
-    "collapseSidebar": "Collapse to icons",
-    "docs": "Docs"
+    "menu": "メニュー",
+    "siteBadge": "ウェブサイト",
+    "groupExplore": "探索",
+    "groupGetStarted": "はじめに",
+    "pinSidebar": "サイドバーを開いたまま固定",
+    "collapseSidebar": "アイコンのみに折りたたむ",
+    "docs": "ドキュメント"
   },
   "hero": {
-    "eyebrow": "GitHub ã§ã‚ªãƒ¼ãƒ—ãƒ³ã‚½ãƒ¼ã‚¹",
-    "title": "ã‚ˆã‚Šé«˜é€Ÿãª Dogecoin ãƒ•ãƒ«ãƒŽãƒ¼ãƒ‰",
-    "lead": "ãƒã‚¹ãƒˆé‡å­ã‚³ãƒŸãƒƒãƒˆãƒ¡ãƒ³ãƒˆã€zstd åœ§ç¸®ã€CGNAT å¯¾å¿œãƒªãƒ¬ãƒ¼ã€æ›´æ–°ç¢ºèªãƒ»ã‚¦ã‚©ãƒ¬ãƒƒãƒˆãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ã®ä¿ƒã—ãƒ»ã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼ Docs ã‚’ã‚¢ãƒ—ãƒªå†…ã«åŒæ¢±ã™ã‚‹ãƒ–ãƒ©ã‚¦ã‚¶ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ã‚’å‚™ãˆãŸã€åˆã® Dogecoin ãƒ•ãƒ«ãƒŽãƒ¼ãƒ‰ã€‚",
-    "download": "ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰",
-    "viewGithub": "GitHub ã§è¦‹ã‚‹",
-    "note": "Beta: ready to try. Help us test and tune.",
+    "eyebrow": "GitHub でオープンソース",
+    "title": "より高速な Dogecoin フルノード",
+    "lead": "ポスト量子コミットメント、zstd 圧縮、CGNAT 対応リレー、自動 dbcache による高速なマルチピア IBD、一般的なコンピューターで scrypt をハッシュする内蔵マイナー、そして更新の確認、ウォレットバックアップの促し、アプリ内の運用ドキュメントを備えたブラウザダッシュボードを持つ、初の Dogecoin フルノードです。",
+    "download": "ダウンロード",
+    "viewGithub": "GitHub で見る",
+    "note": "ベータ版: 試せる状態です。テストと調整にご協力ください。",
     "releaseNote": ""
   },
   "stats": {
-    "aria": "ä¸»ãªãƒã‚¤ãƒ©ã‚¤ãƒˆ",
+    "aria": "主なハイライト",
     "quantum": {
-      "value": "é‡å­å¯¾å¿œ",
-      "label": "ãƒã‚¹ãƒˆé‡å­ã‚³ãƒŸãƒƒãƒˆãƒ¡ãƒ³ãƒˆ"
+      "value": "量子対応",
+      "label": "ポスト量子コミットメント"
     },
     "testnet": {
-      "value": "T ã‚¢ãƒ‰ãƒ¬ã‚¹",
-      "label": "æ–°ãƒªãƒ–ãƒ¼ãƒˆ testnet"
+      "value": "T アドレス",
+      "label": "新リブート testnet"
     },
     "rpc": {
       "value": "180+",
-      "label": "JSON-RPC ãƒ¡ã‚½ãƒƒãƒ‰"
+      "label": "JSON-RPC メソッド"
     },
     "autoupdate": {
-      "value": "è‡ªå‹•æ›´æ–°",
-      "label": "GitHub Releases ãƒã‚§ãƒƒã‚¯"
+      "value": "自動更新",
+      "label": "GitHub Releases チェック"
     },
     "walletcare": {
-      "value": "ã‚¦ã‚©ãƒ¬ãƒƒãƒˆã‚±ã‚¢",
-      "label": "ãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ãƒªãƒžã‚¤ãƒ³ãƒ€ãƒ¼ · éµãƒ­ãƒ¼ãƒ†ãƒ¼ã‚·ãƒ§ãƒ³"
+      "value": "ウォレットケア",
+      "label": "バックアップリマインダー · 鍵ローテーション"
     }
   },
   "demo": {
-    "aria": "DogeGo ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ã®ã‚¤ãƒ³ã‚¿ãƒ©ã‚¯ãƒ†ã‚£ãƒ–ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼",
-    "updateBanner": "æ›´æ–°ã‚ã‚Š - GitHub Releases ã® DogeGo <strong>0.2.0</strong>",
+    "aria": "DogeGo ダッシュボードのインタラクティブプレビュー",
+    "updateBanner": "更新あり - GitHub Releases の DogeGo <strong>0.1.1</strong>",
     "full": "full",
     "mainnet": "mainnet",
     "english": "English",
-    "peersOutIn": "é€ä¿¡ {out} · å—ä¿¡ {in}",
-    "mempoolTx": "{n} ä»¶",
-    "blockHeight": "ãƒ–ãƒ­ãƒƒã‚¯ #{n}",
-    "txProcessedM": "{n}M",
+    "peersOutIn": "送信 {out} · 受信 {in}",
+    "mempoolTx": "{n} 件",
+    "blockHeight": "ブロック #{n}",
     "blockstepMonths": [
-      "1æœˆ",
-      "3æœˆ",
-      "6æœˆ",
-      "9æœˆ",
-      "12æœˆ"
+      "1月",
+      "3月",
+      "6月",
+      "9月",
+      "12月"
     ],
-    "navWallet": "ã‚¦ã‚©ãƒ¬ãƒƒãƒˆ",
-    "navSend": "é€ä¿¡",
-    "navReceive": "å—ä¿¡",
-    "navHistory": "å±¥æ­´",
-    "navNode": "ãƒŽãƒ¼ãƒ‰",
-    "navOverview": "æ¦‚è¦",
+    "navWallet": "ウォレット",
+    "navSend": "送信",
+    "navReceive": "受信",
+    "navHistory": "履歴",
+    "navChecks": "小切手を書く",
+    "navFamily": "ファミリーモード",
+    "navReports": "レポート",
+    "navMultisig": "マルチシグ",
+    "walletTitle": "ウォレットツール",
+    "walletSub": "それぞれ専用のメニューがあります。設定で表示と非表示を切り替えられます。",
+    "toolCheck": "小切手を書く",
+    "toolCheckBody": "時間ロック付きアドレス。準備ができたら送信から入金します。",
+    "toolFamily": "ファミリーモード",
+    "toolFamilyBody": "DogecoinWallet.org 用の QR。メンバー一覧はここで管理します。",
+    "toolReports": "レポート",
+    "toolReportsBody": "受取、送金、差額。CSV、JSON、または印刷で書き出します。",
+    "toolMultisig": "マルチシグ",
+    "toolMultisigBody": "公開鍵から作る n-of-m アドレス。このウォレットが監視します。",
+    "familyTitle": "ファミリーモード",
+    "familySub": "DogecoinWallet.org 用の QR。メンバー一覧はここで管理します。",
+    "familyName": "名前",
+    "familyAdd": "メンバーを追加",
+    "familyQr": "有効化 QR を表示",
+    "checkTitle": "小切手を書く",
+    "checkSub": "時間ロック付きアドレス。準備ができたら送信から入金します。",
+    "checkPayTo": "受取人",
+    "checkAmount": "金額 (DOGE)",
+    "checkUnlock": "解除日",
+    "checkCreate": "小切手を作成",
+    "multisigTitle": "マルチシグ",
+    "multisigSub": "公開鍵から作る n-of-m アドレス。このウォレットが監視します。",
+    "multisigName": "名前",
+    "multisigSample": "家族の貯蓄",
+    "multisigRequired": "必要な署名数",
+    "multisigCreate": "マルチシグを作成",
+    "reportsTitle": "レポート",
+    "reportsSub": "受取、送金、差額。CSV、JSON、または印刷で書き出します。",
+    "reportsFrom": "開始",
+    "reportsTo": "終了",
+    "reportsGenerate": "レポートを作成",
+    "reportsReceived": "受取",
+    "reportsSent": "送金",
+    "reportsNet": "差額",
+    "navNode": "ノード",
+    "navOverview": "概要",
     "navBlockStep": "BlockStep",
-    "navSearch": "æ¤œç´¢",
+    "navSearch": "検索",
     "navMempool": "Mempool",
-    "navDocs": "Docs",
-    "navExtensions": "Extensions",
-    "navSettings": "è¨­å®š",
-    "navAnalytics": "åˆ†æž",
-    "navFeatures": "æ©Ÿèƒ½",
-    "navConsole": "ã‚³ãƒ³ã‚½ãƒ¼ãƒ«",
-    "overviewTitle": "ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰",
-    "overviewSub": "ã“ã®ãƒžã‚·ãƒ³ã‹ã‚‰ã®ãƒ©ã‚¤ãƒ–ãƒŽãƒ¼ãƒ‰ãƒ¡ãƒˆãƒªã‚¯ã‚¹ã€‚",
-    "searchPlaceholder": "é«˜ã•ã€ãƒãƒƒã‚·ãƒ¥ã€txidã€ã¾ãŸã¯ã‚¢ãƒ‰ãƒ¬ã‚¹â€¦",
-    "searchBtn": "æ¤œç´¢",
-    "kpiNodeHealth": "ãƒŽãƒ¼ãƒ‰å¥å…¨æ€§",
-    "kpiHeaderTip": "ãƒ˜ãƒƒãƒ€ãƒ¼å…ˆç«¯",
+    "navDocs": "ドキュメント",
+    "navExtensions": "拡張機能",
+    "navSettings": "設定",
+    "navAnalytics": "分析",
+    "navConsole": "コンソール",
+    "navConfig": "設定",
+    "overviewTitle": "ダッシュボード",
+    "overviewSub": "このマシンからのライブノードメトリクス。",
+    "searchPlaceholder": "高さ、ハッシュ、txid、またはアドレス…",
+    "searchBtn": "検索",
+    "kpiNodeHealth": "ノード健全性",
+    "kpiChainTip": "チェーン先端",
+    "kpiChainTipFoot": "保存済みブロック本体",
     "kpiSync": "Sync",
+    "kpiSyncFoot": "ブロック vs ヘッダー",
+    "kpiMining": "マイニング",
+    "kpiMiningFoot": "ローカルハッシュレート · 発見ブロック",
     "kpiMempool": "Mempool",
-    "kpiPeers": "Peers",
-    "kpiTxProcessed": "å‡¦ç†æ¸ˆã¿ Tx",
-    "kpiChainDisk": "ãƒã‚§ãƒ¼ãƒ³ãƒ‡ã‚£ã‚¹ã‚¯",
-    "chipBundled": "bundled",
-    "chipZstd": "zstd",
-    "chipTxIndex": "tx index",
-    "chipIbdOptimize": "IBD optimize",
-    "chipP2pBoth": "P2P both",
+    "kpiMempoolFoot": "メモリ内の Tx 数",
+    "kpiNetworkPulse": "ネットワークパルス",
+    "kpiTxDay": "トランザクション / 日",
+    "kpiFeesDay": "手数料 / 日",
+    "kpiHashrate": "ハッシュレート",
+    "kpiBlockInterval": "ブロック間隔",
+    "kpiVsPrev": "前 24 h 比",
     "blockstepTitle": "BlockStep",
-    "blockstepSub": "2013 å¹´ã‹ã‚‰ä»Šæ—¥ã¾ã§ Dogecoin ãƒã‚§ãƒ¼ãƒ³ã‚’æ­©ãã€‚",
+    "blockstepSub": "2013 年から今日まで Dogecoin チェーンを歩く。",
     "blockstepYear2013": "2013",
-    "blockstepSynced": "åŒæœŸæ¸ˆã¿",
-    "blockstepRange": "2013å¹´12æœˆã€œåŒæœŸå…ˆç«¯",
-    "blockstepYearTip": "å…ˆç«¯",
-    "blockstepOpenBlock": "ã“ã®ãƒ–ãƒ­ãƒƒã‚¯ã‚’é–‹ã",
+    "blockstepSynced": "同期済み",
+    "blockstepRange": "2013年12月〜同期先端",
+    "blockstepYearTip": "先端",
+    "blockstepOpenBlock": "このブロックを開く",
     "mempoolTitle": "Mempool",
-    "mempoolSub": "å‡†å…¥ãƒãƒªã‚·ãƒ¼ã€feefilterã€ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸åˆ¶é™ã€RBFã€‚",
-    "mempoolMeta": "124 tx · 0.42 MB · æœ€å°ãƒªãƒ¬ãƒ¼ 0.001 DOGE/kB · Full RBF ã‚ªãƒ•",
-    "featuresTitle": "æ©Ÿèƒ½ã¨ãƒ‘ãƒªãƒ†ã‚£",
-    "featuresSub": "ãƒ©ã‚¤ãƒ– RPC èƒ½åŠ›ãƒžãƒ‹ãƒ•ã‚§ã‚¹ãƒˆã¨ã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼ cert ãƒ—ãƒ­ãƒ¼ãƒ–ã€‚",
-    "featuresPillAuxpow": "AuxPoW Core ãƒ‘ãƒªãƒ†ã‚£",
-    "featuresPillRpc": "180+ JSON-RPC ãƒ¡ã‚½ãƒƒãƒ‰",
-    "featuresPillMempool": "Mempool ã‚³ãƒ¼ãƒ‘ã‚¹ (53/53)",
-    "featuresPillPsbt": "PSBT · BIP32 · HWI",
-    "featuresPillExtensions": "Extensions · zkproof-v1",
-    "featuresNote": "è¨­å®š -> Core æŽ¥ç¶šãƒ†ã‚¹ãƒˆ · ã‚­ãƒ£ãƒƒã‚·ãƒ¥ cert ãƒžãƒˆãƒªã‚¯ã‚¹ · OpenRPC ã¯ <code>/api/openrpc.json</code>",
-    "syncDockMain": "Body IBD · mainnet · {pct}%",
-    "syncDockMeta": "æŽ¥ç¶š <strong>{connected}</strong> · ä¿å­˜ <strong>{stored}</strong> · é…ã‚Œ <strong>{behind}</strong>",
-    "explainerHead": "ãƒ©ã‚¤ãƒ–ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ã®ãƒã‚¤ãƒ©ã‚¤ãƒˆ",
-    "caption": "ãƒ«ãƒ¼ãƒ—ãƒãƒƒã‚¯ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ <code>localhost:2013</code> - i18nã€æ›´æ–°ãƒãƒŠãƒ¼ã€sync dockã€çµ„ã¿è¾¼ã¿ Docsã€ã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼æ©Ÿèƒ½ã‚¿ãƒ–ã¯å®Ÿè¡Œä¸­ãƒŽãƒ¼ãƒ‰ã¨ä¸€è‡´ã€‚",
+    "mempoolSub": "准入ポリシー、feefilter、パッケージ制限、RBF。",
+    "mempoolMeta": "124 tx · 0.42 MB · 最小リレー 0.001 DOGE/kB · Full RBF オフ",
+    "docsTitle": "ドキュメント",
+    "docsSub": "役割に合ったガイドを選び、ビューアでファイルを開きます。",
+    "docsSearch": "ドキュメントを検索…",
+    "docsRailStart": "ここから開始",
+    "docsLinkQuickstart": "スタンドアロンノードのクイックスタート",
+    "docsLinkWebUi": "Web UI",
+    "docsRailOperate": "ノードを運用",
+    "docsLinkOperator": "Core オペレーターランブック",
+    "docsRailIntegrate": "連携 & RPC",
+    "docsLinkRpc": "RPC リファレンス",
+    "docsBack": "戻る",
+    "docsIndex": "索引",
+    "docsDocTitle": "スタンドアロンノードのクイックスタート",
+    "docsDocBody": "バイナリを 1 つダウンロードして実行し、ダッシュボードを開きます。まずヘッダー、次にブロック本体を並列で、最後にウォレットインデックス。Core のインストールは不要です。",
+    "syncDockMain": "ボディ IBD · メインネット · {pct}%",
+    "syncDockMeta": "接続 <strong>{connected}</strong> · 保存 <strong>{stored}</strong> · 遅れ <strong>{behind}</strong>",
+    "explainerHead": "ライブダッシュボードのハイライト",
+    "caption": "ループバックダッシュボード <code>localhost:2013</code> - i18n、更新バナー、sync dock、組み込み Docs、ネットワークパルスは実行中ノードと一致。",
     "explainer": {
       "overview": {
-        "title": "æ¦‚è¦ï¼šã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼ãƒ¡ãƒˆãƒªã‚¯ã‚¹ + æ¤œç´¢",
-        "body": "Chart.js ã‚¹ãƒ‘ãƒ¼ã‚¯ãƒ©ã‚¤ãƒ³ä»˜ããƒŽãƒ¼ãƒ‰å¥å…¨æ€§ KPIã€ãƒã‚§ãƒ¼ãƒ³ãƒ‡ã‚£ã‚¹ã‚¯å†…è¨³ã€é«˜ã•ãƒ»ãƒãƒƒã‚·ãƒ¥ãƒ»txidãƒ»ã‚¢ãƒ‰ãƒ¬ã‚¹ç”¨ãƒˆãƒƒãƒ—æ¤œç´¢ãƒãƒ¼ã€‚ãƒ“ãƒ«ãƒ‰ã‚ˆã‚Šæ–°ã—ã„ release ãŒã‚ã‚‹ã¨ GitHub è‡ªå‹•æ›´æ–°ãƒãƒŠãƒ¼ã€‚å›ºå®š sync dock ã¯æŽ¥ç¶š vs ä¿å­˜ãƒœãƒ‡ã‚£ã€ã‚¢ã‚·ã‚¹ãƒˆãƒ—ãƒ¼ãƒ«ã€IBD ETA ã‚’è¡¨ç¤ºã€‚",
+        "title": "概要: ノードの健全性 + ネットワークパルス",
+        "body": "ノードの健全性カード（チェーン先端、同期、マイニング、メモリプール）の下にネットワークパルス: このノードに保存されたブロックから算出した 1 日あたりのトランザクション、手数料、ハッシュレート、ブロック間隔を、30 日チャートと発見プール別に表示。上部バーから高さ、ハッシュ、txid、アドレスで検索。",
         "tags": [
-          "è‡ªå‹•æ›´æ–°",
-          "ã‚¹ãƒ‘ãƒ¼ã‚¯ãƒ©ã‚¤ãƒ³ KPI",
-          "Sync dock",
-          "ã‚¨ã‚¯ã‚¹ãƒ—ãƒ­ãƒ¼ãƒ©ãƒ¼æ¤œç´¢"
+          "ノードの健全性",
+          "ネットワークパルス",
+          "スパークライン KPI",
+          "エクスプローラー検索"
         ]
       },
       "blockstep": {
-        "title": "BlockStepï¼šgenesis ã‹ã‚‰å…ˆç«¯ã¾ã§ã®ã‚¿ã‚¤ãƒ ãƒ©ã‚¤ãƒ³",
-        "body": "2013å¹´12æœˆã‹ã‚‰åŒæœŸå…ˆç«¯ã¾ã§ Dogecoin å²ã‚’ã‚¹ã‚¯ãƒ©ãƒ–ã€‚ä»»æ„ãƒ–ãƒ­ãƒƒã‚¯ã‚’ã‚¨ã‚¯ã‚¹ãƒ—ãƒ­ãƒ¼ãƒ©ãƒ¼ã§é–‹ãã€coinbase ã¨ PQ OP_RETURN å‡ºåŠ›ã‚’æ¤œæŸ»ã—ã€ãƒ¯ãƒ³ã‚¯ãƒªãƒƒã‚¯ã§æ™‚ä»£ã‚’ã‚¸ãƒ£ãƒ³ãƒ—ã€‚BlockStep ã¯ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰æ¤œç´¢ã¨åŒã˜ tx ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’å…±æœ‰ã€‚",
+        "title": "BlockStep：genesis から先端までのタイムライン",
+        "body": "2013年12月から同期先端まで Dogecoin 史をスクラブ。任意ブロックをエクスプローラーで開き、coinbase と PQ OP_RETURN 出力を検査し、ワンクリックで時代をジャンプ。BlockStep はダッシュボード検索と同じ tx インデックスを共有。",
         "tags": [
-          "Tx ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹",
-          "ã‚¿ã‚¤ãƒ ãƒ©ã‚¤ãƒ³ã‚¹ã‚¯ãƒ©ãƒ–",
-          "PQ ã‚¨ã‚¯ã‚¹ãƒ—ãƒ­ãƒ¼ãƒ©ãƒ¼"
+          "Tx インデックス",
+          "タイムラインスクラブ",
+          "PQ エクスプローラー"
         ]
       },
       "mempool": {
-        "title": "æ¤œæŸ»å¯èƒ½ãª Mempool ãƒãƒªã‚·ãƒ¼",
-        "body": "å¾…æ©Ÿä¸­ãƒˆãƒ©ãƒ³ã‚¶ã‚¯ã‚·ãƒ§ãƒ³ã® feerateã€standardnessã€BIP125 RBF çŠ¶æ…‹ã‚’è¡¨ç¤ºã€‚ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸åˆ¶é™ã€æœ€å°ãƒªãƒ¬ãƒ¼æ‰‹æ•°æ–™ã€Full RBF ã¯ dogecoinconf.json ã® Core ãƒ•ãƒ©ã‚°åã«ä¸€è‡´ã€‚è¨­å®šæ™‚ã¯ testmempoolaccept è¡Œã‚’ Dogecoin Core ã¨ãƒ©ã‚¤ãƒ–æ¯”è¼ƒã€‚",
+        "title": "検査可能な Mempool ポリシー",
+        "body": "待機中トランザクションの feerate、standardness、BIP125 RBF 状態を表示。パッケージ制限、最小リレー手数料、Full RBF は dogecoinconf.json の Core フラグ名に一致。設定時は testmempoolaccept 行を Dogecoin Core とライブ比較。",
         "tags": [
           "BIP125 RBF",
-          "ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸åˆ¶é™",
-          "Core ãƒ‘ãƒªãƒ†ã‚£ãƒ—ãƒ­ãƒ¼ãƒ–"
+          "パッケージ制限",
+          "Core パリティプローブ"
         ]
       },
-      "features": {
-        "title": "æ©Ÿèƒ½ã‚¿ãƒ–ï¼šèƒ½åŠ›ã¨ cert ãƒžãƒˆãƒªã‚¯ã‚¹",
-        "body": "ãƒ©ã‚¤ãƒ– RPC èƒ½åŠ›ãƒžãƒ‹ãƒ•ã‚§ã‚¹ãƒˆã€OpenRPC ã¯ /api/openrpc.jsonã€ã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼ cert ãƒ—ãƒ­ãƒ¼ãƒ–ï¼ˆAuxPoW ãƒ‘ãƒªãƒ†ã‚£ã€mempool ã‚³ãƒ¼ãƒ‘ã‚¹ã€restart-resumeã€founder ãƒã‚§ãƒƒã‚¯ï¼‰ã€‚è¨­å®šã§ Core ä¸¦åˆ—æŽ¥ç¶šã‚’ãƒ†ã‚¹ãƒˆã—çµæžœã‚’ 90 ç§’ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã€‚",
+      "family": {
+        "title": "ファミリーモード: メンバーごとの QR",
+        "body": "このノードに家族メンバーを追加します。ウォレットが解除されている間、DogeGo は DogecoinWallet.org アプリが読み取ってそのメンバーを有効にする QR を表示します。一覧はここに残ります。",
         "tags": [
-          "OpenRPC",
-          "Core æ¯”è¼ƒ",
-          "ã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼ cert"
+          "有効化 QR",
+          "DogecoinWallet.org",
+          "メンバー一覧"
+        ]
+      },
+      "checks": {
+        "title": "小切手を書く: 時間ロック付きアドレス",
+        "body": "受取人、金額、解除日を指定します。作成してもコインは動きません。準備ができたら送信から入金します。任意の期限を付けると、このウォレットがコインを取り戻せます。",
+        "tags": [
+          "時間ロック",
+          "送信から入金",
+          "任意の期限"
+        ]
+      },
+      "multisig": {
+        "title": "マルチシグ: n-of-m アドレス",
+        "body": "圧縮公開鍵を貼り付けるか、解除中のこのウォレットから鍵を追加します。DogeGo がアドレスを作り、監視します。送信ページからそのアドレスへ送金します。",
+        "tags": [
+          "n-of-m",
+          "自分の鍵を追加",
+          "アドレスを監視"
+        ]
+      },
+      "reports": {
+        "title": "レポート: 受取、送金、差額",
+        "body": "このウォレットの履歴から期間を選びます。受取、送金、差額の合計が更新されます。CSV または JSON をダウンロードするか、印刷用の表示を開きます。",
+        "tags": [
+          "期間",
+          "CSV と JSON",
+          "印刷用表示"
+        ]
+      },
+      "docs": {
+        "title": "Docs タブ: ノード内の完全ガイド",
+        "body": "dogego.org と同じドキュメントレールをダッシュボードに組み込み: クイックスタート、オペレーターランブック、RPC リファレンス、拡張、DIP を検索してタブ内で表示。Core の機能フラグ、パリティ件数、オペレーター認証プローブは機能セクションにあります。",
+        "tags": [
+          "組み込みドキュメント",
+          "ガイドレール",
+          "Core パリティ"
         ]
       }
     }
   },
   "console": {
-    "title": "ã‚¿ãƒ¼ãƒŸãƒŠãƒ«ã‹ã‚‰å®Ÿè¡Œ",
-    "lead": "DogeGo ã¯å˜ä¸€ã® Go ãƒã‚¤ãƒŠãƒªã€‚GitHub Releases ã‹ã‚‰ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ã¾ãŸã¯ã‚½ãƒ¼ã‚¹ã‹ã‚‰ãƒ“ãƒ«ãƒ‰ã—ã€ãƒŽãƒ¼ãƒ‰ã‚’èµ·å‹•ã€‚ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ã¨ JSON-RPC ã¯è‡ªå‹•èµ·å‹•ã€‚",
-    "step1Title": "ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ã¾ãŸã¯ãƒ“ãƒ«ãƒ‰",
-    "step1Body": "<code>cd DogeGo && go build -o dogego ./cmd/dogego</code>",
-    "step2Title": "ãƒŽãƒ¼ãƒ‰ã‚’èµ·å‹•",
-    "step2Body": "<code>./dogego</code> ã¾ãŸã¯ <code>./dogego node -network mainnet</code>",
-    "step3Title": "ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ã‚’é–‹ã",
-    "step3Body": "ãƒ–ãƒ©ã‚¦ã‚¶ã§ <code>localhost:2013</code>ã€‚åˆå›žèµ·å‹•ã§ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰ã€‚",
-    "note": "P2P user-agent ã¯ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯ä¸Šã§ <code>/DogeGo:0.1.0-beta/</code> ã‚’å‘ŠçŸ¥ã€‚Shibetoshi ã§ã‚‚ Core ã§ã‚‚ãªã„ã€‚",
+    "title": "ターミナルから実行",
+    "lead": "DogeGo は単一の Go バイナリ。GitHub Releases からダウンロードまたはソースからビルドし、ノードを起動。ダッシュボードと JSON-RPC は自動起動。",
+    "step1Title": "ダウンロードまたはビルド",
+    "step1Body": "<code>cd core && go build -o dogego ./cmd/dogego</code>",
+    "step2Title": "ノードを起動",
+    "step2Body": "<code>./dogego</code> または <code>./dogego node -network mainnet</code>",
+    "step3Title": "ダッシュボードを開く",
+    "step3Body": "ブラウザで <code>localhost:2013</code>。初回起動でセットアップウィザード。",
+    "note": "P2P user-agent はネットワーク上で <code>/DogeGo:0.1.1-beta/</code> を告知します。Shibetoshi でも Dogecoin Core でもありません。",
     "windowTitle": "dogego node",
-    "running": "å®Ÿè¡Œä¸­",
-    "logAria": "ãƒŽãƒ¼ãƒ‰èµ·å‹•ãƒ­ã‚°",
+    "running": "実行中",
+    "logAria": "ノード起動ログ",
     "lines": [
-      "DogeGo 0.1.0-beta (1.14.9) · ã‚ˆã‚Šé«˜é€Ÿãª Dogecoin ãƒ•ãƒ«ãƒŽãƒ¼ãƒ‰",
-      "$ cd DogeGo && ./dogego",
-      "Web UI  http://localhost:2013/  ·  åˆå›žã¯ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰",
-      "JSON-RPC  http://127.0.0.1:22557/  (æœ‰åŠ¹æ™‚ cookie èªè¨¼)",
-      "P2P both · æœ€å¤§ 12 é€ä¿¡ · DGR ãƒªãƒ¬ãƒ¼è‡ªå‹•è¨­å®š",
-      "Storage: bundled blk*.dat + zstd · ã‚³ãƒ³ãƒ‘ã‚¯ãƒˆ tx ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹",
-      "Update check: github.com/qlpqlp/dogego/releases (æ¯Žæ—¥)",
-      "Wallet enabled · BIP44 HD · ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ PIN ä»»æ„",
-      "IBD 68.4% · headers 5,412,884 · bodies è¿½ã„ä¸Šã’ä¸­ â€¦",
+      "DogeGo 0.1.1-beta (1.14.9) · より高速な Dogecoin フルノード",
+      "$ cd core && ./dogego",
+      "Web UI  http://localhost:2013/  ·  初回はセットアップウィザード",
+      "JSON-RPC  http://127.0.0.1:22555/  (有効時 cookie 認証)",
+      "P2P both · 最大 12 送信 · DGR リレー自動設定",
+      "Storage: bundled blk*.dat + zstd · コンパクト tx インデックス",
+      "更新確認: github.com/dogego-org/dogego",
+      "Wallet enabled · BIP44 HD · ダッシュボード PIN 任意",
+      "IBD 68.4% · headers 5,412,884 · bodies 追い上げ中 …",
       "Sync dock: connected 3,701,204 · stored 3,842,880 · assist pool 4",
-      "çµ„ã¿è¾¼ã¿ Docs ã‚¿ãƒ– · æ©Ÿèƒ½ cert ãƒžãƒˆãƒªã‚¯ã‚¹ · ã‚³ãƒ³ã‚½ãƒ¼ãƒ« JSON-RPC ãƒ—ãƒªã‚»ãƒƒãƒˆ"
+      "組み込み Docs タブ · 機能 cert マトリクス · コンソール JSON-RPC プリセット"
     ]
   },
   "features": {
-    "title": "Dogecoin Core ã‚’è¶…ãˆã¦",
-    "lead": "DogeGo ã¯ Core ãŒä¸€åº¦ã‚‚åŒæ¢±ã—ãªã‹ã£ãŸã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼ãƒ„ãƒ¼ãƒ«ã€ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã€æœ€æ–°ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯ãƒ¢ãƒ¼ãƒ‰ã‚’ã€ãƒ–ãƒ©ã‚¦ã‚¶ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ä»˜ã Go ãƒã‚¤ãƒŠãƒª 1 ã¤ã«åŒæ¢±ã€‚",
+    "title": "DogeGo Core と Dogecoin Core",
+    "lead": "どちらも同じメインネット規則に従います。DogeGo Core は、元のコードが同梱しなかった運用ツール、索引、新しいネットワーク方式を、ブラウザダッシュボード付きの Go バイナリ 1 つに入れています。",
     "items": {
       "pq": {
-        "title": "ãƒã‚¹ãƒˆé‡å­ã‚³ãƒŸãƒƒãƒˆãƒ¡ãƒ³ãƒˆ",
-        "body": "Phase-1 PQ OP_RETURN ã‚­ãƒ£ãƒªã‚¢ (FLC1, DIL2, RCG4) ã‚’å‚™ãˆãŸåˆã® Dogecoin ãƒ•ãƒ«ãƒŽãƒ¼ãƒ‰ã€‚è‡ªå‹•ã‚¦ã‚©ãƒ¬ãƒƒãƒˆã‚³ãƒŸãƒƒãƒˆãƒ¡ãƒ³ãƒˆã§é€ä¿¡ã€<code>dogego_verifypqcommitment</code> ã§æ¤œè¨¼ã€ã‚¨ã‚¯ã‚¹ãƒ—ãƒ­ãƒ¼ãƒ©ãƒ¼ã§æ¤œæŸ»ã€‚"
+        "title": "ポスト量子コミットメント",
+        "body": "Phase-1 PQ OP_RETURN キャリア (FLC1, DIL2, RCG4) を備えた初の Dogecoin フルノード。自動ウォレットコミットメントで送信、<code>dogego_verifypqcommitment</code> で検証、エクスプローラーで検査。"
       },
       "zstd": {
-        "title": "zstd ãƒ–ãƒ­ãƒƒã‚¯åœ§ç¸®",
-        "body": "ä¿å­˜ãƒ–ãƒ­ãƒƒã‚¯ãƒœãƒ‡ã‚£ã¸ã®ä»»æ„ zstd ã¨ bundled <code>blk*.dat</code> ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆã€‚Core ã¯ç”Ÿãƒ–ãƒ­ãƒƒã‚¯ã‚’éžåœ§ç¸®ã®ã¾ã¾ã€‚DogeGo ã¯ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ã§åœ§ç¸®çŽ‡ã¨ãƒ‡ã‚£ã‚¹ã‚¯ç¯€ç´„ã‚’å ±å‘Šã€‚"
+        "title": "zstd ブロック圧縮",
+        "body": "保存ブロックボディへの任意 zstd と bundled <code>blk*.dat</code> レイアウト。Core は生ブロックを非圧縮のまま。DogeGo はダッシュボードで圧縮率とディスク節約を報告。"
       },
       "spv": {
-        "title": "ãƒ•ãƒ«ãƒŽãƒ¼ãƒ‰ã¾ãŸã¯ SPV",
-        "body": "headers-first IBD ã§å®Œå…¨æ¤œè¨¼ã€ã¾ãŸã¯è»½é‡ SPVï¼ˆãƒ˜ãƒƒãƒ€ãƒ¼ã®ã¿ï¼‰ã§æœ€å°ãƒ‡ã‚£ã‚¹ã‚¯ã€‚åŒä¸€ãƒã‚¤ãƒŠãƒªã€åŒä¸€ã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰ã€‚åˆå›žã«ãƒ—ãƒ­ãƒ•ã‚¡ã‚¤ãƒ«ã‚’é¸æŠžã€‚"
+        "title": "フルノードまたは SPV",
+        "body": "headers-first IBD で完全検証、または軽量 SPV（ヘッダーのみ）で最小ディスク。同一バイナリ、同一ウィザード。初回にプロファイルを選択。"
       },
       "cgnat": {
-        "title": "CGNAT ã¨ Starlink ãƒªãƒ¬ãƒ¼",
-        "body": "P2P ãƒ¢ãƒ¼ãƒ‰ï¼š<code>classic</code>ã€<code>cgnat</code>ï¼ˆé€ä¿¡ã®ã¿ï¼‰ã€<code>both</code>ã€‚æœ€å¤§ 12 é€ä¿¡ãƒ”ã‚¢ãŒå—ä¿¡ãƒãƒ¼ãƒˆè»¢é€ãªã—ã§ãƒ–ãƒ­ãƒƒã‚¯ã‚’ä¸­ç¶™ã€‚ã‚­ãƒ£ãƒªã‚¢ NAT ã¨ Starlink å‘ã‘ã€‚"
+        "title": "CGNAT と Starlink リレー",
+        "body": "P2P モード：<code>classic</code>、<code>cgnat</code>（送信のみ）、<code>both</code>。最大 12 送信ピアが受信ポート転送なしでブロックを中継。キャリア NAT と Starlink 向け。"
       },
       "testnet": {
-        "title": "ãƒªãƒ–ãƒ¼ãƒˆ testnet",
-        "body": "<strong>T</strong>ï¼ˆãƒ†ã‚¹ãƒˆç”¨ï¼‰ã§å§‹ã¾ã‚‹ã‚¢ãƒ‰ãƒ¬ã‚¹ã®æ–° testnetã€‚Core ã¨åŒæ§˜ã®å®Ÿ scrypt PoWï¼ˆRelaxedPoW ã‚ªãƒ•ï¼‰ã€‚Digishield min-diff ãŒä½Žãƒãƒƒã‚·ãƒ¥æ™‚ã® solo ãƒžã‚¤ãƒ‹ãƒ³ã‚°ã‚’æ”¯æ´ã€‚ãƒãƒ¼ãƒˆ <code>44556</code>ã€‚"
+        "title": "リブート testnet",
+        "body": "<strong>T</strong>（テスト用）で始まるアドレスの新 testnet。Core と同様の実 scrypt PoW（RelaxedPoW オフ）。Digishield min-diff が低ハッシュ時の solo マイニングを支援。ポート <code>44556</code>。ピアは内蔵 DNS シード <code>tseed.dogego.org</code> と <code>tseed.thedogego.org</code> で見つかります。"
       },
       "search": {
-        "title": "ã™ã¹ã¦æ¤œç´¢",
-        "body": "ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã§å®Œå…¨ tx ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã€‚ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ã‹ã‚‰é«˜ã•ã€ãƒ–ãƒ­ãƒƒã‚¯ãƒãƒƒã‚·ãƒ¥ã€txidã€ã‚¢ãƒ‰ãƒ¬ã‚¹ã‚’æ¤œç´¢ã€‚Dogecoin ã¯å…¬é–‹å°å¸³ã€DogeGo ã¯ã™ã¹ã¦ã®ã‚¨ãƒ³ãƒˆãƒªã‚’è¦‹ã¤ã‘ã‚„ã™ãã€‚"
+        "title": "すべて検索",
+        "body": "デフォルトで完全 tx インデックス。ダッシュボードから高さ、ブロックハッシュ、txid、アドレスを検索。Dogecoin は公開台帳、DogeGo はすべてのエントリを見つけやすく。"
       },
       "dashboard": {
-        "title": "Web ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰",
-        "body": "ãƒ«ãƒ¼ãƒ—ãƒãƒƒã‚¯ UI <code>:2013</code>ï¼šKPI ã‚«ãƒ¼ãƒ‰ã€è‡ªå‹•æ›´æ–°ãƒãƒŠãƒ¼ã€sync dockã€mempoolã€åˆ†æžã€çµ„ã¿è¾¼ã¿ Docsã€æ©Ÿèƒ½ cert ãƒžãƒˆãƒªã‚¯ã‚¹ã€5 ã‚¹ãƒ†ãƒƒãƒ—ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰ã€‚Qt ä¸è¦ã€‚"
+        "title": "Web ダッシュボード",
+        "body": "ループバック UI <code>:2013</code>：KPI カード、自動更新バナー、sync dock、mempool、分析、組み込み Docs、機能 cert マトリクス、5 ステップセットアップウィザード。Qt 不要。"
       },
       "rpc": {
-        "title": "180+ JSON-RPC ãƒ¡ã‚½ãƒƒãƒ‰",
-        "body": "Core äº’æ› HTTP JSON-RPCã€cookie èªè¨¼ã€ZMQ é€šçŸ¥ã€OpenRPC <code>/api/openrpc.json</code>ã€æ©Ÿèƒ½ã‚¿ãƒ–ã®ãƒ©ã‚¤ãƒ–èƒ½åŠ›ãƒ•ãƒ©ã‚°ã€‚"
+        "title": "180+ JSON-RPC メソッド",
+        "body": "Core 互換 HTTP JSON-RPC、cookie 認証、ZMQ 通知、OpenRPC <code>/api/openrpc.json</code>、機能タブのライブ能力フラグ。"
       },
       "wallet": {
-        "title": "çµ„ã¿è¾¼ã¿ HD ã‚¦ã‚©ãƒ¬ãƒƒãƒˆ",
-        "body": "BIP44 HD ã‚¦ã‚©ãƒ¬ãƒƒãƒˆã§é€å—ä¿¡ã¨å±¥æ­´ã€PIN ã‚¢ãƒ³ãƒ­ãƒƒã‚¯ã€ä»»æ„ WebAuthn ç”Ÿä½“èªè¨¼ã€coin controlã€æ‰‹æ•°æ–™ãƒ’ãƒ³ãƒˆã€BIP32 æ´¾ç”Ÿãƒ‘ã‚¹ä»˜ã PSBTã€ä»»æ„ HWI å¤–éƒ¨ç½²åè€…ã€Core wallet.dat ç§»è¡Œï¼ˆãƒ—ãƒ­ãƒ¼ãƒ– + ãƒã‚¤ãƒ†ã‚£ãƒ– BDB ã‚¤ãƒ³ãƒãƒ¼ãƒˆã€æš—å·åŒ–ã¯ãƒ‘ã‚¹ãƒ•ãƒ¬ãƒ¼ã‚ºã§å¾©å·ï¼‰ã€‚"
+        "title": "組み込み HD ウォレット",
+        "body": "BIP44 の送金、受取、履歴。PIN または WebAuthn で解除し、コインと手数料（低速、標準、高速、カスタム）を選び、ハードウェアウォレットで署名するか、Core の wallet.dat を取り込めます。"
+      },
+      "freshAddress": {
+        "title": "入金ごとに新しいアドレス",
+        "body": "現在の受取アドレスへの入金で、QR は次の派生鍵に切り替わります。次のコインは、公開鍵がまだチェーン上に出ていないアドレスに着金し、将来の量子コンピュータが攻撃できる対象を狭めます。"
+      },
+      "family": {
+        "title": "ファミリーモード",
+        "body": "このノードに家族メンバーを作り、DogecoinWallet.org アプリが読み取ってそのメンバーを有効にする QR を表示します。一覧は DogeGo に残ります。"
+      },
+      "check": {
+        "title": "小切手を書く",
+        "body": "時間ロック付きの Dogecoin アドレスを作り、準備ができたら送信から入金します。受取人は解除日のあと換金できます。任意の期限を付けると、このウォレットがコインを取り戻せます。"
+      },
+      "multisig": {
+        "title": "マルチシグ",
+        "body": "公開鍵から n-of-m アドレスを作ります。このウォレットが監視し、解除中なら自分の鍵も追加できます。"
+      },
+      "reports": {
+        "title": "レポート",
+        "body": "選んだ期間の受取、送金、差額の合計。CSV、JSON、または印刷用の表示。"
       },
       "autoupdate": {
-        "title": "çµ„ã¿è¾¼ã¿è‡ªå‹•æ›´æ–°",
-        "body": "ãƒŽãƒ¼ãƒ‰ã¯ <a href=\"https://github.com/qlpqlp/dogego/releases\">GitHub Releases</a> ã‚’æ¯Žæ—¥ãƒã‚§ãƒƒã‚¯ã—ã€ãƒ“ãƒ«ãƒ‰ã‚ˆã‚Šæ–°ã—ã„ semver ã‚¿ã‚°ã‚’æ¤œå‡ºã€‚æ¦‚è¦ã¨è¨­å®šã« release ãƒŽãƒ¼ãƒˆä»˜ããƒãƒŠãƒ¼ã¨ã€ä¸€è‡´ã™ã‚‹ãƒ—ãƒ©ãƒƒãƒˆãƒ•ã‚©ãƒ¼ãƒ è³‡ç”£ãŒã‚ã‚Œã°ç›´æŽ¥ãƒã‚¤ãƒŠãƒª DLã€‚"
+        "title": "組み込み自動更新",
+        "body": "ノードは <code>dogego-org/dogego</code> の GitHub Releases を使います。概要、設定、システムトレイから SHA256 検証済みのダウンロードとインストール再起動ができます。"
       },
       "backup": {
-        "title": "ã‚¦ã‚©ãƒ¬ãƒƒãƒˆãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ãƒªãƒžã‚¤ãƒ³ãƒ€ãƒ¼",
-        "body": "åˆå›žã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã¯èµ·å‹•å‰ã« <code>wallet.json</code> ã® DL ã‚’è¦æ±‚ã€‚å—ä¿¡ã‚¿ãƒ–ã§å®šæœŸçš„ãƒãƒŠãƒ¼ãŒã‚ªãƒ•ãƒ©ã‚¤ãƒ³ãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ã‚’ä¿ƒã™ - 30 æ—¥ dismiss ã¾ãŸã¯ HD éµã‚’ã‚¬ã‚¤ãƒ‰ä»˜ã sweep ã§æ–°ã‚¦ã‚©ãƒ¬ãƒƒãƒˆã¸ãƒ­ãƒ¼ãƒ†ãƒ¼ã‚·ãƒ§ãƒ³ã€‚"
+        "title": "ウォレットバックアップリマインダー",
+        "body": "初回セットアップは起動前に <code>wallet.json</code> の DL を要求。受信タブで定期的バナーがオフラインバックアップを促す - 30 日 dismiss または HD 鍵をガイド付き sweep で新ウォレットへローテーション。"
       },
       "dgr": {
-        "title": "DogeGo relay CGNAT (DGR)",
-        "body": "QUIC tunnel for peers behind carrier NAT. Wizard and Settings configure <code>dogego_relay_cgnat</code> roles (Off / Client / Operator), TLS cert pinning, relay DNS seeds, and live metrics on <code>GET /api/dgr</code>."
+        "title": "DogeGo リレー CGNAT（DGR）",
+        "body": "キャリア NAT の背後にあるピア向けの QUIC トンネル。ウィザードと設定で <code>dogego_relay_cgnat</code> のロール（オフ / クライアント / オペレーター）、TLS 証明書ピン留め、リレー DNS シード、<code>GET /api/dgr</code> のライブ指標を構成します。"
       },
       "dual": {
-        "title": "Dual mainnet + testnet",
-        "body": "Run both networks from one data folder with the <strong>Mainnet + testnet</strong> wizard profile. Separate <code>mainnet/</code> and <code>testnet/</code> chain dirs, dual dashboards (<code>:2013</code> / <code>:2014</code>), solo mining on testnet only."
+        "title": "メインネット + テストネットの同時運用",
+        "body": "ウィザードの <strong>メインネット + テストネット</strong> プロファイルで、1 つのデータフォルダから両方のネットワークを運用できます。<code>mainnet/</code> と <code>testnet/</code> のチェーンディレクトリを分離し、2 つのダッシュボード（<code>:2013</code> / <code>:2014</code>）。テストネットではソロマイニングが既定で有効、メインネットのマイニングはオプトインです。"
       },
       "bip152": {
-        "title": "BIP152 compact blocks",
-        "body": "sendcmpct HB negotiation with up to three peers, cmpctblock announce/reconstruct, and getblocktxn fallback. Live probe at <code>GET /api/core-bip152-probe</code>."
+        "title": "BIP152 コンパクトブロック",
+        "body": "最大 3 ピアとの sendcmpct HB ネゴシエーション、cmpctblock のアナウンス/再構築、getblocktxn フォールバック。ライブプローブは <code>GET /api/core-bip152-probe</code>。"
       },
       "mining": {
-        "title": "Miner ready (Core parity)",
-        "body": "<code>getblocktemplate</code> with Digishield <code>NextBlockBits</code> + BIP22 longpoll, <code>createauxblock</code>/<code>submitauxblock</code> for merge-mining, and reboot-testnet solo mining with mempool txs. Certified live via <code>GET /api/core-mining-probe</code> and <code>dogego cert mining</code>."
+        "title": "どのコンピューターでもマイニング",
+        "body": "<code>mine</code> を有効にすると、DogeGo がこの PC で scrypt をハッシュします（CPU、Windows では GPU も）。追加のマイナーは不要。テストネットではブロックを発見し、メインネットのソロは AuxPoW を使います。"
       },
       "mempoolPolicy": {
-        "title": "Mempool relay policy",
-        "body": "Wizard and Settings expose Core-shaped flags: <code>maxmempool</code>, <code>minrelaytxfee</code>, <code>incrementalrelayfee</code>, package limits, Full RBF, datacarrier, and bare multisig - plus a 58-template offline admission corpus."
+        "title": "メンプール中継ポリシー",
+        "body": "Wizard and Settings expose Core-shaped flags: <code>maxmempool</code>, <code>minrelaytxfee</code>, <code>incrementalrelayfee</code>, <code>harddustlimit</code>, <code>dustlimit</code>, <code>discardthreshold</code>, package limits, Full RBF, datacarrier, and bare multisig - plus a 58-template offline admission corpus."
       },
       "ibd": {
-        "title": "Parallel block download",
+        "title": "並列ブロックダウンロード",
         "body": "Multi-peer IBD with block-assist workers, relay lanes, height striping, and peer scores. UTXO snapshot body replay and contiguous ramp on restart."
       },
       "tray": {
-        "title": "System tray & notifications",
+        "title": "システムトレイと通知",
         "body": "Optional tray icon: open dashboard, check/download/install updates with SHA256 verify, and native OS notifications when a new GitHub release is detected."
       },
       "extensions": {
@@ -289,69 +392,69 @@
       },
       "segwit": {
         "title": "SegWit ready",
-        "body": "BIP141 interpreter, witness serialization, and weight/vsize helpers ship today, Core-aligned with Dogecoin Core. CLTV is already active. Softfork follows Core's schedule; see <a href=\"https://github.com/qlpqlp/dogego/blob/main/DogeGo/docs/SEGWIT_STATUS.md\">SEGWIT_STATUS.md</a> for upgrade effects on nodes and miners."
+        "body": "BIP141 インタープリター、witness シリアライズ、weight/vsize ヘルパーを現時点で搭載し、Dogecoin Core に準拠しています。CLTV はすでに有効。ソフトフォークは Core のスケジュールに従います。ノードとマイナーへの影響は <a href=\"https://github.com/dogego-org/dogego/blob/main/core/docs/SEGWIT_STATUS.md\">SEGWIT_STATUS.md</a> を参照してください。"
       }
     }
   },
   "extensions": {
-    "title": "Official extensions",
-    "lead": "Optional catalog packages you install beside the node. They do not fork mainnet consensus. Install from <strong>Settings â†’ Extensions</strong> or the GitHub catalog, then enable.",
-    "footnote": "Author your own packages too. Docs: <a href=\"guide/?path=docs%2FEXTENSIONS.md\">EXTENSIONS.md</a> · <a href=\"https://github.com/qlpqlp/dogego/tree/main/DogeGo/extensions/catalog\">catalog on GitHub</a>.",
+    "title": "公式拡張機能",
+    "lead": "ノードの横にインストールする任意のカタログパッケージ。メインネットのコンセンサスをフォークしません。<strong>設定 → 拡張機能</strong> または GitHub カタログからインストールして有効化します。",
+    "footnote": "独自のパッケージも作成できます。ドキュメント: <a href=\"guide/?path=docs%2FEXTENSIONS.md\">EXTENSIONS.md</a> · <a href=\"https://github.com/dogego-org/dogego/tree/main/core/extensions/catalog\">GitHub のカタログ</a>。",
     "items": {
       "zkl2": {
         "id": "dogego.zkl2",
-        "title": "ZK Layer 2",
-        "body": "Submit and sync ZK proofs anchored to confirmed Dogecoin txs over the <code>zkproof-v1</code> P2P overlay. No L1 consensus fork. Mainnet + testnet."
+        "title": "ZK レイヤー 2",
+        "body": "確認済み Dogecoin トランザクションに固定された ZK 証明を、P2P オーバーレイ <code>zkproof-v1</code> 経由で送信・同期します。L1 コンセンサスのフォークなし。メインネット + テストネット。"
       },
       "doginals": {
         "id": "dogego.doginals",
         "title": "Doginals / DRC-20 L2",
-        "body": "Index L1 Doginals and DRC-20. Mint tokens, images, and files on L2 only. Peers sync via <code>doginals-v1</code>. No consensus change."
+        "body": "L1 の Doginals と DRC-20 をインデックス化。トークン、画像、ファイルのミントは L2 のみ。ピアは <code>doginals-v1</code> で同期。コンセンサス変更なし。"
       },
       "radiodoge": {
         "id": "dogego.radiodoge",
         "title": "RadioDoge",
-        "body": "Heltec V3 SoftAP: LoRa broadcast when offline, relay mesh txs into DogeGo when online."
+        "body": "Heltec V3 SoftAP: オフライン時は LoRa ブロードキャスト、オンライン時はメッシュのトランザクションを DogeGo に中継します。"
       },
       "dogeos": {
         "id": "dogego.dogeos",
         "title": "DogeOS",
-        "body": "EVM bridge to DogeOS Chikyū testnet: live RPC metrics, MetaMask/Hardhat helpers, faucet and explorer links."
+        "body": "DogeOS Chikyū テストネットへの EVM ブリッジ: ライブ RPC 指標、MetaMask/Hardhat ヘルパー、フォーセットとエクスプローラーのリンク。"
       },
       "bbpow": {
         "id": "dogego.bbpow",
         "title": "BBPoW research",
-        "body": "Testnet-only research: Bitcoin SHA-256 commitments as a Dogecoin security signal. Not AuxPoW, not mainnet consensus."
+        "body": "テストネット限定の研究: Bitcoin SHA-256 コミットメントを Dogecoin のセキュリティ信号として利用。AuxPoW ではなく、メインネットのコンセンサスでもありません。"
       }
     }
   },
   "fullnode": {
-    "title": "Full Dogecoin node - what DogeGo runs today",
-    "lead": "Headers-first IBDã€ãƒã‚¤ãƒ†ã‚£ãƒ– Go ã‚¹ãƒˆãƒ¬ãƒ¼ã‚¸ã€Core äº’æ› JSON-RPCã€ã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼ãƒ„ãƒ¼ãƒ«ã‚’1ãƒã‚¤ãƒŠãƒªã«ã€‚ãƒ¡ã‚¤ãƒ³ãƒãƒƒãƒˆã®ã‚³ãƒ³ã‚»ãƒ³ã‚µã‚¹ã¯ Dogecoin Core ã«å¾“ã„ã¾ã™ï¼ˆãƒ—ãƒ­ãƒˆã‚³ãƒ«ãƒ•ã‚©ãƒ¼ã‚¯ãªã—ï¼‰ã€‚",
-    "liveHeading": "Live in the app & wizard",
+    "title": "Dogecoin フルノード - DogeGo が今日提供するもの",
+    "lead": "Headers-first IBD、ネイティブ Go ストレージ、Dogecoin Core と同じ形の JSON-RPC、運用ツールを 1 つのバイナリに。メインネットの合意は Dogecoin Core に従います（プロトコルフォークなし）。DogeGo Core は別のコードです。",
+    "liveHeading": "アプリとウィザードで稼働中",
     "live": {
       "sync": {
-        "title": "Chain sync & IBD",
+        "title": "チェーン同期と IBD",
         "body": "Headers journal, raw block bodies (bundled <code>blk*.dat</code> or per-file), block-assist peers, auto journal recovery, forward body fill, and sync dock with assist pool metrics."
       },
       "consensus": {
-        "title": "Validation & mempool",
+        "title": "検証とメンプール",
         "body": "Block/header checks, AuxPoW CAuxPow parity, in-memory UTXO cache with snapshot replay, 58-template mempool admission corpus, BIP125 RBF, feefilter, savemempool/loadmempool."
       },
       "p2p": {
-        "title": "P2P networking",
-        "body": "<code>classic</code> / <code>cgnat</code> / <code>both</code>, UPnP/NAT-PMP, learned addr store, addnode, setban, multi-peer relay, DGR QUIC tunnel, BIP152 v1 compact blocks."
+        "title": "P2P ネットワーク",
+        "body": "<code>classic</code> / <code>cgnat</code> / <code>both</code>、UPnP/NAT-PMP、学習済みアドレスストア、addnode、setban、マルチピア中継、DGR QUIC トンネル、BIP152 v1 コンパクトブロック。"
       },
       "rpc": {
-        "title": "JSON-RPC & ZMQ",
+        "title": "JSON-RPC と ZMQ",
         "body": "180+ methods, cookie auth, getblocktemplate BIP22, mining/aux RPC, estimatesmartfee, ZMQ hash/raw block+tx notifications, OpenRPC and RPC cookbooks in Settings -> Tools."
       },
       "wallet": {
-        "title": "Wallet & migration",
-        "body": "BIP44 HD per network, wizard backup + optional <code>encryptwallet</code>, fill-to-target <code>keypoolrefill</code>, PSBT/HWI, Core <code>wallet.dat</code> import + pool replay, coin control, Tx Flight, and <code>wallet.db</code> scan index for fast history (auto-rescan when the index lags)."
+        "title": "ウォレットと移行",
+        "body": "BIP44 HD per network, wizard backup + optional <code>encryptwallet</code> with optional TOTP 2FA (unlock and large sends), fill-to-target <code>keypoolrefill</code>, PSBT/HWI, Core <code>wallet.dat</code> import + pool replay, coin control, Tx Flight, and <code>wallet.db</code> scan index for fast history (auto-rescan when the index lags). Wallet menu also has Write a Check, Family Mode, accounting reports, and multisig."
       },
       "ops": {
-        "title": "Operator UX",
+        "title": "運用画面",
         "body": "Five-step wizard with five profiles, preflight (firewall, ports, CGNAT, founder), OS autostart, GitHub auto-update, 14 live cert web probes, embedded Docs, analytics Pebble sidecar, <code>dogego cert offline</code> gates."
       },
       "extensions": {
@@ -362,78 +465,78 @@
   },
   "roadmap": {
     "title": "Roadmap",
-    "lead": "Dogecoin Core-compatible Go full node. <strong>Mainnet consensus follows Core</strong> (no protocol forks). Sync, wallet migration, mining, RPC, and operator tooling ship today. Full checklist: <code>DogeGo/ROADMAP.md</code>.",
+    "lead": "DogeGo Core は Go のフルノードです。<strong>メインネットの合意は Dogecoin Core に従います</strong>（プロトコルフォークなし）。2つのコードベースは別のままです。同期、ウォレット移行、マイニング、RPC、運用ツールを現時点で提供。一覧: <code>core/ROADMAP.md</code>。",
     "doneTitle": "Major milestones",
     "done": {
-      "p2p": "CGNAT / classic / both, DGR relay phases 1-4, UPnP, multi-peer IBD, BIP152 v1 HB + offline soak cert, addrman buckets + slot indices + eclipse-pressure eviction",
+      "p2p": "CGNAT / classic / both、DGR リレーのフェーズ 1-4、UPnP、マルチピア IBD、BIP152 v1 HB + オフライン耐久認定、addrman バケット + スロットインデックス + エクリプス圧力による退避",
       "ibd": "Headers-first body IBD, IBD optimize + auto dbcache, UTXO snapshot replay/quarantine, connect catch-up, stall recovery",
       "consensus": "Scrypt PoW, AuxPoW check, differential harness (headers/blocks/script/mempool offline)",
-      "store": "Header segments, bundled+zstd raw blocks, UTXO cache crash quarantine/tmp purge, crash/corruption recovery suite",
-      "mempool": "58-template offline corpus, BIP125 RBF (PaysForRBF descendant conflict fees), submitpackage CPFP package feerate, package DAG property tests, live testmempoolaccept, 24/24 stateful reboottestnet map (offline)",
-      "rpc": "180+ JSON-RPC, OpenRPC, ZMQ, 17 live Features cert gates (mining GBT/aux + PQ), <code>dogego cert</code> offline / operator / pq / wallet-import / bip152-soak",
-      "wallet": "BIP44 HD wallet, fill-to-target keypoolrefill, Core wallet.dat pool replay, encrypt/unlock, coin control, HWI signer_cmd + mocksigner e2e, OS autostart",
-      "mining": "generatetoaddress, createauxblock/submitauxblock, reboot-testnet solo miner with mempool txs",
-      "ui": "Wizard, BlockStep, wallet tabs, Features cert matrix, GitHub auto-update, system tray",
-      "pq": "PQ OP_RETURN + carrier (RPC/web send; needs more soak testing)",
+      "store": "ヘッダーセグメント、バンドル+zstd の生ブロック、UTXO キャッシュのクラッシュ隔離/tmp パージ、クラッシュ/破損の復旧スイート",
+      "mempool": "58 テンプレートのオフラインコーパス、BIP125 RBF（PaysForRBF 子孫競合手数料）、submitpackage CPFP パッケージ手数料率、パッケージ DAG プロパティテスト、ライブ testmempoolaccept、24/24 のステートフル reboottestnet マップ（オフライン）",
+      "rpc": "180 以上の JSON-RPC、OpenRPC、ZMQ、17 のライブ運用認定ゲート（マイニング GBT/aux + PQ）、<code>dogego cert</code> offline / operator / pq / wallet-import / bip152-soak",
+      "wallet": "BIP44 HD wallet, fill-to-target keypoolrefill, Core wallet.dat pool replay, encrypt/unlock with optional TOTP 2FA, coin control, HWI signer_cmd + mocksigner e2e, OS autostart, Write a Check, Family Mode, accounting reports, and multisig",
+      "mining": "どの PC でも使える内蔵ソロマイナー（CPU、Windows では任意で OpenCL GPU）、追加バイナリ不要。reboot-testnet でブロックを発見、メインネットは AuxPoW ソロ。<code>getblocktemplate</code> Digishield ビット + BIP22。<code>GET /api/core-mining-probe</code>",
+      "ui": "Wizard, BlockStep, wallet tabs, operator cert matrix in Docs, GitHub auto-update, system tray",
+      "pq": "PQ OP_RETURN + キャリア（RPC/Web 送信。さらに耐久テストが必要）",
       "extensions": "Extensions catalog (wasm/subprocess), dogego.zkl2 ZK L2, dogego.doginals L2, beta dogego.bbpow (Bitcoin-backed DOGE mining research)",
-      "segwit": "SegWit ready: BIP141 machinery Core-aligned (CLTV active)"
+      "segwit": "SegWit 対応済み: BIP141 の仕組みは Core 準拠（CLTV 有効）"
     }
   },
   "care": {
-    "title": "çµ„ã¿è¾¼ã¿ã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼ä½“é¨“",
-    "lead": "DogeGo ã¯ sync ã¨ RPC ä»¥ä¸Š - ãƒ«ãƒ¼ãƒ—ãƒãƒƒã‚¯ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ã« Core ãŒä¸€ç®‡æ‰€ã«åŒæ¢±ã—ãªã‹ã£ãŸæ—¥å¸¸ãƒ„ãƒ¼ãƒ«ã€‚",
+    "title": "組み込みオペレーター体験",
+    "lead": "DogeGo Core は同期と RPC 以上です。ループバックのダッシュボードには、Dogecoin Core が一箇所に同梱しなかった日常ツールがあります。",
     "items": {
       "releases": {
-        "title": "Release é€šçŸ¥",
-        "body": "æ­£è¦ãƒªãƒ <code>github.com/qlpqlp/dogego</code> ã¸ã®æ¯Žæ—¥æ›´æ–°ãƒã‚§ãƒƒã‚¯ã€‚CLI ã‚‚ãƒ’ãƒ³ãƒˆè¡¨ç¤ºï¼›Web UI ã¾ãŸã¯ <code>POST /api/update/dismiss</code> ã§ release ã”ã¨ã« dismissã€‚"
+        "title": "Release 通知",
+        "body": "毎日の更新確認は <code>dogego-org/dogego</code> の GitHub Releases を使います。CLI、トレイ、Web UI から SHA256 検証済みのダウンロードとインストール再起動ができます。"
       },
       "backup": {
-        "title": "30 æ—¥ã”ã¨ã®ãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ä¿ƒã—",
-        "body": "å—ä¿¡ã‚¿ãƒ–ã«ã‚¦ã‚©ãƒ¬ãƒƒãƒˆãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ãƒãƒŠãƒ¼ï¼ˆã‚³ãƒ”ãƒ¼ DL ã¾ãŸã¯ 30 æ—¥ã‚¹ãƒŒãƒ¼ã‚ºã¾ã§ï¼‰ã€‚ã‚¦ã‚©ãƒ¬ãƒƒãƒˆæœ‰åŠ¹æ™‚ã€ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰ã¯ãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ç¢ºèªã¾ã§ <strong>ä¿å­˜ã—ã¦èµ·å‹•</strong> ã‚’ãƒ–ãƒ­ãƒƒã‚¯ã€‚"
+        "title": "30 日ごとのバックアップ促し",
+        "body": "受信タブにウォレットバックアップバナー（コピー DL または 30 日スヌーズまで）。ウォレット有効時、セットアップウィザードはバックアップ確認まで <strong>保存して起動</strong> をブロック。"
       },
       "rotation": {
-        "title": "HD éµãƒ­ãƒ¼ãƒ†ãƒ¼ã‚·ãƒ§ãƒ³",
-        "body": "ãƒ¯ãƒ³ã‚¯ãƒªãƒƒã‚¯ prepare -> sweep -> verify -> finalize ã§æ®‹é«˜ã‚’æ–° BIP44 ã‚¦ã‚©ãƒ¬ãƒƒãƒˆã¸ç§»ã—æ—§éµã‚’ã‚¢ãƒ¼ã‚«ã‚¤ãƒ– - å…ˆã«ãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—å¿…é ˆã€‚"
+        "title": "HD 鍵ローテーション",
+        "body": "ワンクリック prepare -> sweep -> verify -> finalize で残高を新 BIP44 ウォレットへ移し旧鍵をアーカイブ - 先にバックアップ必須。"
       },
       "autostart": {
-        "title": "OS ãƒ­ã‚°ã‚¤ãƒ³è‡ªå‹•èµ·å‹•",
-        "body": "Windowsï¼ˆã‚¿ã‚¹ã‚¯ã‚¹ã‚±ã‚¸ãƒ¥ãƒ¼ãƒ©ï¼‰ã€Linuxï¼ˆsystemd userï¼‰ã€macOSï¼ˆLaunchAgentï¼‰ã§ã‚µã‚¤ãƒ³ã‚¤ãƒ³æ™‚ç™»éŒ²ã€‚ã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰ã¨æ©Ÿèƒ½ã‚¿ãƒ–ã¯ <code>dogego cert autostart</code> ã¨åŒã˜ãƒ—ãƒ­ãƒ¼ãƒ–ã€‚"
+        "title": "OS ログイン自動起動",
+        "body": "Windows（タスクスケジューラ）、Linux（systemd user）、macOS（LaunchAgent）でサインイン時登録。ウィザードと機能タブは <code>dogego cert autostart</code> と同じプローブ。"
       },
       "txflight": {
-        "title": "Tx Flight é€ä¿¡ãƒãƒ¼",
-        "body": "é€ä¿¡æ™‚ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³é€²æ—ï¼šç½²åã€ãƒ–ãƒ­ãƒ¼ãƒ‰ã‚­ãƒ£ã‚¹ãƒˆã€mempool å¾…æ©Ÿã€ç¢ºèª - å±¥æ­´ã¾ãŸã¯ãƒ–ãƒ­ãƒƒã‚¯ã‚¨ã‚¯ã‚¹ãƒ—ãƒ­ãƒ¼ãƒ©ãƒ¼ã¸ãƒ¯ãƒ³ã‚¯ãƒªãƒƒã‚¯ã€‚"
+        "title": "Tx Flight 送信バー",
+        "body": "送信時のアニメーション進捗：署名、ブロードキャスト、mempool 待機、確認 - 履歴またはブロックエクスプローラーへワンクリック。"
       },
       "i18n": {
-        "title": "6 è¨€èªžãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰",
-        "body": "Englishã€Deutschã€FranÃ§aisã€PortuguÃªsã€æ—¥æœ¬èªžã€ä¸­æ–‡ - ã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰ã¨ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ã§åŒã˜ãƒ­ã‚±ãƒ¼ãƒ«ãƒ”ãƒƒã‚«ãƒ¼ã€‚"
+        "title": "6 言語ダッシュボード",
+        "body": "English、Deutsch、Français、Português、日本語、中文 - ウィザードとダッシュボードで同じロケールピッカー。"
       },
       "pin": {
-        "title": "PIN ã¨ WebAuthn ãƒ­ãƒƒã‚¯",
-        "body": "ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã¾ãŸã¯è¨­å®šã§ä»»æ„ 6 æ¡ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ PINã€‚ãƒ‡ãƒã‚¤ã‚¹ç”Ÿä½“èªè¨¼ (WebAuthn) ã¨çµ„ã¿åˆã‚ã›ã€é€ä¿¡ã¨ã‚¦ã‚©ãƒ¬ãƒƒãƒˆãƒ“ãƒ¥ãƒ¼ã‚’æ¯Žå›žå…¥åŠ›ã›ãšã‚¢ãƒ³ãƒ­ãƒƒã‚¯ã€‚"
+        "title": "PIN と WebAuthn ロック",
+        "body": "セットアップまたは設定で任意 6 桁ダッシュボード PIN。デバイス生体認証 (WebAuthn) と組み合わせ、送信とウォレットビューを毎回入力せずアンロック。"
       },
       "docs": {
-        "title": "çµ„ã¿è¾¼ã¿ Docs ã‚¿ãƒ–",
-        "body": "ã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼ runbookã€çµ±åˆã‚¬ã‚¤ãƒ‰ã€ãƒªãƒ markdown ã‚’ <code>GET /api/docs</code> ã§ãƒ–ãƒ©ã‚¦ã‚¶è¡¨ç¤º - ãƒŽãƒ¼ãƒ‰èª¿æ•´ä¸­ GitHub ã‚¿ãƒ–ä¸è¦ã€‚"
+        "title": "組み込み Docs タブ",
+        "body": "オペレーター runbook、統合ガイド、リポ markdown を <code>GET /api/docs</code> でブラウザ表示 - ノード調整中 GitHub タブ不要。"
       },
       "cert": {
-        "title": "ãƒ©ã‚¤ãƒ– cert ãƒžãƒˆãƒªã‚¯ã‚¹",
-        "body": "æ©Ÿèƒ½ã‚¿ãƒ–ã§ Core ãƒ‘ãƒªãƒ†ã‚£æ•°ã€OpenRPC <code>/api/openrpc.json</code>ã€10 ã®ãƒ©ã‚¤ãƒ–ã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼ãƒ—ãƒ­ãƒ¼ãƒ–ï¼ˆcompareã€mempoolã€autostartã€founderã€restart-resumeã€end-to-endï¼‰ã€‚"
+        "title": "ライブ cert マトリクス",
+        "body": "機能タブで Core パリティ数、OpenRPC <code>/api/openrpc.json</code>、10 のライブオペレータープローブ（compare、mempool、autostart、founder、restart-resume、end-to-end）。"
       },
       "syncdock": {
-        "title": "å›ºå®š sync dock",
-        "body": "IBD ä¸­ã® Core é¢¨ãƒ•ãƒƒã‚¿ãƒ¼ãƒãƒ¼ï¼šæŽ¥ç¶š vs ä¿å­˜ãƒœãƒ‡ã‚£ã€ã‚¢ã‚·ã‚¹ãƒˆãƒ—ãƒ¼ãƒ«ã€DL ãƒ¬ãƒ¼ãƒˆã€æŽ¥ç¶šãƒ©ã‚°ã€ETAã€å±•é–‹å¯èƒ½ãƒ©ã‚¤ãƒ–ãƒ­ã‚° - ã‚¿ãƒ–é–²è¦§ä¸­ã‚‚å¸¸ã«è¡¨ç¤ºã€‚"
+        "title": "固定 sync dock",
+        "body": "IBD 中の Core 風フッターバー：接続 vs 保存ボディ、アシストプール、DL レート、接続ラグ、ETA、展開可能ライブログ - タブ閲覧中も常に表示。"
       },
       "disk": {
-        "title": "ãƒ‡ã‚£ã‚¹ã‚¯å®¹é‡ã‚¬ãƒ¼ãƒ‰",
-        "body": "datadir ãƒœãƒªãƒ¥ãƒ¼ãƒ ã®ç©ºãå®¹é‡ã‚’ç›£è¦–ã—ã¾ã™ï¼ˆç´„ 30 ç§’ã”ã¨ï¼‰ã€‚<strong>1 GiB ä»¥ä¸‹</strong>ã«ãªã‚‹ã¨ Overview ã®ãƒãƒŠãƒ¼ã¨ä»»æ„ã®ãƒˆãƒ¬ã‚¤/ãƒ‡ã‚¹ã‚¯ãƒˆãƒƒãƒ—é€šçŸ¥ã§è­¦å‘Šã—ã€å®Œå…¨ãªãƒ–ãƒ­ãƒƒã‚¯ãƒœãƒ‡ã‚£ã®ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ã‚’<strong>ä¸€æ™‚åœæ­¢</strong>ã—ã¾ã™ã€‚1 GiB ã‚’è¶…ãˆã‚‹ç©ºããŒæˆ»ã‚‹ã¨è‡ªå‹•å†é–‹ã—ã¾ã™ï¼ˆãƒ˜ãƒƒãƒ€ãƒ¼åŒæœŸã¯ç¶™ç¶šå¯èƒ½ï¼‰ã€‚"
+        "title": "ディスク容量ガード",
+        "body": "datadir ボリュームの空き容量を監視します（約 30 秒ごと）。<strong>1 GiB 以下</strong>になると Overview のバナーと任意のトレイ/デスクトップ通知で警告し、完全なブロックボディのダウンロードを<strong>一時停止</strong>します。1 GiB を超える空きが戻ると自動再開します（ヘッダー同期は継続可能）。"
       },
       "firewall": {
-        "title": "ãƒ•ã‚¡ã‚¤ã‚¢ã‚¦ã‚©ãƒ¼ãƒ«ã¨ preflight",
-        "body": "ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰ãŒãƒãƒ¼ãƒˆã€CGNAT ãƒ’ãƒ³ãƒˆã€ä»»æ„ OS ãƒ•ã‚¡ã‚¤ã‚¢ã‚¦ã‚©ãƒ¼ãƒ«ãƒ«ãƒ¼ãƒ«ã‚’è‡ªå‹•ãƒã‚§ãƒƒã‚¯ã€‚è¦å¯¾å¿œæ™‚ã«æ¦‚è¦ã¸ã‚³ãƒ”ãƒšå¯èƒ½ãªæ˜‡æ ¼ã‚³ãƒžãƒ³ãƒ‰ã€‚"
+        "title": "ファイアウォールと preflight",
+        "body": "セットアップウィザードがポート、CGNAT ヒント、任意 OS ファイアウォールルールを自動チェック。要対応時に概要へコピペ可能な昇格コマンド。"
       },
       "history": {
-        "title": "ã‚¹ã‚±ãƒ¼ãƒ«ã™ã‚‹å±¥æ­´",
-        "body": "ç„¡é™ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ« tx ãƒ•ã‚£ãƒ¼ãƒ‰ã€ã‚µãƒ¼ãƒãƒ¼å´æ¤œç´¢ã¨ã‚¿ã‚¤ãƒ—ãƒ•ã‚£ãƒ«ã‚¿ã€CSV ã‚¨ã‚¯ã‚¹ãƒãƒ¼ãƒˆã€solo ãƒžã‚¤ãƒŠãƒ¼å‘ã‘ UTXO ã‚­ãƒ£ãƒƒã‚·ãƒ¥ fast pathã€ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ä½ç½®ã‚’ä¿æŒã™ã‚‹ã‚½ãƒ•ãƒˆæ›´æ–°ã€‚"
+        "title": "スケールする履歴",
+        "body": "無限スクロール tx フィード、サーバー側検索とタイプフィルタ、CSV エクスポート、solo マイナー向け UTXO キャッシュ fast path、スクロール位置を保持するソフト更新。"
       },
       "extensions": {
         "title": "Extensions catalog",
@@ -442,249 +545,289 @@
     }
   },
   "blockstep": {
-    "title": "BlockStepï¼šæ¥½ã—ã Dogecoin ã‚’æŽ¢ç´¢",
-    "lead": "Dogecoin ã¯å…¬é–‹å°å¸³ã€ã™ã¹ã¦ã®ãƒ–ãƒ­ãƒƒã‚¯ã¨ tx ã‚’è¦‹ã¤ã‘ã‚„ã™ãã€‚DogeGo ãŒãƒã‚§ãƒ¼ãƒ³ã‚’ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã—ã€BlockStep ãŒã‚¤ãƒ³ã‚¿ãƒ©ã‚¯ãƒ†ã‚£ãƒ–ã‚¿ã‚¤ãƒ ãƒ©ã‚¤ãƒ³ã«ã€‚",
+    "title": "BlockStep：楽しく Dogecoin を探索",
+    "lead": "Dogecoin は公開台帳、すべてのブロックと tx を見つけやすく。DogeGo がチェーンをインデックスし、BlockStep がインタラクティブタイムラインに。",
     "labelGenesis": "Genesis 2013",
     "labelHalving": "Joke era",
-    "labelToday": "ä»Šæ—¥",
-    "labelTip": "å…ˆç«¯",
-    "listSearch": "æ¦‚è¦ã¾ãŸã¯ã‚¨ã‚¯ã‚¹ãƒ—ãƒ­ãƒ¼ãƒ©ãƒ¼ã‹ã‚‰é«˜ã•ã€ãƒãƒƒã‚·ãƒ¥ã€txidã€ã‚¢ãƒ‰ãƒ¬ã‚¹ã§æ¤œç´¢",
-    "listTimeline": "BlockStep ã‚¿ã‚¤ãƒ ãƒ©ã‚¤ãƒ³ï¼šgenesis ã‹ã‚‰å…ˆç«¯ã¾ã§ã‚¹ã‚¯ãƒ©ãƒ–ã€ä»»æ„ãƒ–ãƒ­ãƒƒã‚¯ã¸",
-    "listIndex": "ãƒ•ãƒ©ãƒƒãƒˆ <code>indexes/tx/</code> ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã€Core chainstate ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆã§ã¯ãªã„",
-    "listPq": "PQ ã‚¨ã‚¯ã‚¹ãƒ—ãƒ­ãƒ¼ãƒ©ãƒ¼ãƒ‘ãƒãƒ«ï¼šãƒã‚¹ãƒˆé‡å­ã‚³ãƒŸãƒƒãƒˆãƒ¡ãƒ³ãƒˆã‚¹ã‚¯ãƒªãƒ—ãƒˆã‚’æ¤œæŸ»"
+    "labelToday": "今日",
+    "labelTip": "先端",
+    "listSearch": "概要またはエクスプローラーから高さ、ハッシュ、txid、アドレスで検索",
+    "listTimeline": "BlockStep タイムライン：genesis から先端までスクラブ、任意ブロックへ",
+    "listIndex": "共有 Pebble <code>indexes/db</code>、Core chainstate レイアウトではない",
+    "listPq": "PQ エクスプローラーパネル：ポスト量子コミットメントスクリプトを検査"
   },
   "wizard": {
-    "title": "5 ã‚¹ãƒ†ãƒƒãƒ—ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰",
-    "lead": "åˆå›žã¯ <code>/setup</code> ã§ã‚¬ã‚¤ãƒ‰ä»˜ãã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰ã€‚ãƒ—ãƒ­ãƒ•ã‚¡ã‚¤ãƒ«é¸æŠžã€è‡ªå‹• preflightã€bundled+zstd ã‚¹ãƒˆãƒ¬ãƒ¼ã‚¸è¨­å®šã€ä»»æ„ PINãƒ»OS è‡ªå‹•èµ·å‹•ãƒ»ã‚¦ã‚©ãƒ¬ãƒƒãƒˆãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ã§ä¿å­˜ã€‚",
-    "aria": "ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼",
+    "title": "5 ステップセットアップウィザード",
+    "lead": "初回は <code>/setup</code> でガイド付きウィザード。プロファイル選択、自動 preflight、bundled+zstd ストレージ設定、任意 PIN・OS 自動起動・ウォレットバックアップで保存。",
+    "aria": "アニメーションセットアップウィザードプレビュー",
     "setupBadge": "setup",
-    "firstRun": "åˆå›žèµ·å‹•",
-    "stepKicker": "ã‚¹ãƒ†ãƒƒãƒ— {n}/5 · {label}",
+    "firstRun": "初回起動",
+    "stepKicker": "ステップ {n}/5 · {label}",
     "steps": {
-      "profile": "ãƒ—ãƒ­ãƒ•ã‚¡ã‚¤ãƒ«",
-      "data": "ãƒ‡ãƒ¼ã‚¿",
-      "network": "ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯",
+      "profile": "プロファイル",
+      "data": "データ",
+      "network": "ネットワーク",
       "sync": "Sync",
-      "finish": "å®Œäº†"
+      "finish": "完了"
     },
-    "progressAria": "ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—é€²æ—",
+    "progressAria": "セットアップ進捗",
     "panels": {
-      "profileTitle": "ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã‚’é¸æŠž",
-      "profileHint": "ã‚«ãƒ¼ãƒ‰ã‚’ã‚¿ãƒƒãƒ— - å„ãƒ—ãƒ­ãƒ•ã‚¡ã‚¤ãƒ«ãŒãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯ã€ãƒŽãƒ¼ãƒ‰ãƒ¢ãƒ¼ãƒ‰ã€ã‚¦ã‚©ãƒ¬ãƒƒãƒˆã€P2P ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚’è¨­å®šã€‚",
-      "profileTryTestnet": "testnet ã‚’è©¦ã™",
-      "profileTryTestnetSub": "ãƒ•ãƒ«ãƒŽãƒ¼ãƒ‰ · ã‚¦ã‚©ãƒ¬ãƒƒãƒˆ ON · åˆå›žå‘ã‘",
-      "profileMainnetFull": "Mainnet ãƒ•ãƒ«ãƒŽãƒ¼ãƒ‰",
-      "profileMainnetFullSub": "æœ¬ç•ª Dogecoin · é•·ã„ syncã€å®Œå…¨æ¤œè¨¼",
-      "profileMainnetWallet": "Mainnet + ã‚¦ã‚©ãƒ¬ãƒƒãƒˆ",
-      "profileMainnetWalletSub": "é€å—ä¿¡ · å®Œäº†æ™‚ä»»æ„ 6 æ¡ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ PIN",
-      "profileLightSpv": "ãƒ©ã‚¤ãƒˆ SPV + ã‚¦ã‚©ãƒ¬ãƒƒãƒˆ",
-      "profileLightSpvSub": "ãƒ˜ãƒƒãƒ€ãƒ¼ã®ã¿ · ä½Žãƒ‡ã‚£ã‚¹ã‚¯ · CGNAT å¯¾å¿œ",
-      "profileDual": "Mainnet + testnet",
-      "profileDualSub": "Two nodes · wallet on both · mine on testnet",
-      "advancedToggle": "å¾Œã®ã‚¹ãƒ†ãƒƒãƒ—ã§è©³ç´°ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã‚’è¡¨ç¤º",
-      "dataTitle": "ãƒ‡ãƒ¼ã‚¿ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã¨ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯",
-      "dataHint": "Go ãƒã‚¤ãƒ†ã‚£ãƒ–ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆ - <code>headers.bin</code>ã€<code>rawblocks/</code>ã€<code>indexes/</code> - Core <code>chainstate/</code> ã§ã¯ãªã„ã€‚",
-      "dataDirLabel": "ãƒ‡ãƒ¼ã‚¿ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒª",
+      "profileTitle": "セットアップを選択",
+      "profileHint": "カードをタップ - 各プロファイルがネットワーク、ノードモード、ウォレット、P2P デフォルトを設定。",
+      "profileTryTestnet": "testnet を試す",
+      "profileTryTestnetSub": "フルノード · ウォレット ON · 初回向け",
+      "profileMainnetFull": "Mainnet フルノード",
+      "profileMainnetFullSub": "本番 Dogecoin · 長い sync、完全検証",
+      "profileMainnetWallet": "Mainnet + ウォレット",
+      "profileMainnetWalletSub": "送受信 · 完了時任意 6 桁ダッシュボード PIN",
+      "profileLightSpv": "ライト SPV + ウォレット",
+      "profileLightSpvSub": "ヘッダーのみ · 低ディスク · CGNAT 対応",
+      "profileDual": "メインネット + テストネット",
+      "profileDualSub": "2 ノード · 両方でウォレット · テストネットでマイニング",
+      "advancedToggle": "後のステップで詳細オプションを表示",
+      "dataTitle": "データディレクトリとネットワーク",
+      "dataHint": "Go ネイティブレイアウト - <code>headers.bin</code>、<code>rawblocks/</code>、<code>indexes/</code> - Core <code>chainstate/</code> ではない。",
+      "dataDirLabel": "データディレクトリ",
       "dataDirValue": "./dogedata",
       "dataTestnet": "Testnet",
-      "dataTestnetSub": "å®‰å…¨ãªã‚µãƒ³ãƒ‰ãƒœãƒƒã‚¯ã‚¹",
+      "dataTestnetSub": "安全なサンドボックス",
       "dataMainnet": "Mainnet",
-      "dataFullNode": "ãƒ•ãƒ«ãƒŽãƒ¼ãƒ‰",
-      "dataFullNodeSub": "ãƒ˜ãƒƒãƒ€ãƒ¼ + ãƒœãƒ‡ã‚£",
+      "dataFullNode": "フルノード",
+      "dataFullNodeSub": "ヘッダー + ボディ",
       "dataSpv": "SPV (light)",
-      "dataFoot": "ãƒ”ã‚¢ç©ºæ¬„ -> è‡ªå‹• DNS + addrman ç™ºè¦‹ã€‚",
-      "networkTitle": "ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯ã¨ P2P",
-      "networkHint": "æŽ¥ç¶šã€ãƒ•ã‚¡ã‚¤ã‚¢ã‚¦ã‚©ãƒ¼ãƒ«ã€UPnPã€sync å‰ã®è‡ªå‹• preflightã€‚",
+      "dataFoot": "ピア空欄 -> 自動 DNS + addrman 発見。",
+      "networkTitle": "ネットワークと P2P",
+      "networkHint": "接続、ファイアウォール、UPnP、sync 前の自動 preflight。",
       "networkBoth": "Both",
-      "networkBothSub": "å—ä¿¡ + é€ä¿¡ · DGR ãƒªãƒ¬ãƒ¼",
+      "networkBothSub": "受信 + 送信 · DGR リレー",
       "networkCgnat": "CGNAT",
       "networkClassic": "Classic",
-      "preflightP2p": "P2P ãƒãƒ¼ãƒˆåˆ°é”å¯èƒ½",
-      "preflightWebui": "Web UI ãƒ«ãƒ¼ãƒ—ãƒãƒƒã‚¯ <code>localhost:2013</code>",
-      "preflightUpnp": "ãƒªã‚¹ãƒ³æ™‚ UPnP è‡ªå‹•",
-      "syncTitle": "Sync ã¨ã‚¹ãƒˆãƒ¬ãƒ¼ã‚¸",
-      "syncHint": "æŽ¨å¥¨ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆï¼šbundled <code>blk*.dat</code>ã€zstd åœ§ç¸®ã€ã‚³ãƒ³ãƒ‘ã‚¯ãƒˆ tx ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã€‚",
-      "syncBundled": "Bundled ãƒ–ãƒ­ãƒƒã‚¯ã‚¹ãƒˆãƒ¬ãƒ¼ã‚¸",
-      "syncZstd": "ä¿å­˜ãƒ–ãƒ­ãƒƒã‚¯ã‚’åœ§ç¸® (zstd)",
-      "syncTxIndex": "ãƒˆãƒ©ãƒ³ã‚¶ã‚¯ã‚·ãƒ§ãƒ³ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹",
-      "syncEmbedTx": "ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã«å®Œå…¨ tx ãƒã‚¤ãƒˆã‚’åŸ‹ã‚è¾¼ã¿",
-      "syncAnalytics": "åˆ†æž sidecar (Pebble)",
-      "syncIbdOptimize": "Optimize initial block download",
-      "syncDbcache": "DB cache / UTXO (auto RAM)",
+      "preflightP2p": "P2P ポート到達可能",
+      "preflightWebui": "Web UI ループバック <code>localhost:2013</code>",
+      "preflightUpnp": "リスン時 UPnP 自動",
+      "syncTitle": "Sync とストレージ",
+      "syncHint": "推奨デフォルト：bundled <code>blk*.dat</code>、zstd 圧縮、コンパクト tx インデックス。",
+      "syncBundled": "Bundled ブロックストレージ",
+      "syncZstd": "保存ブロックを圧縮 (zstd)",
+      "syncTxIndex": "トランザクションインデックス",
+      "syncEmbedTx": "インデックスに完全 tx バイトを埋め込み",
+      "syncAnalytics": "分析 sidecar (Pebble)",
+      "syncIbdOptimize": "初期ブロックダウンロードを最適化",
+      "syncDbcache": "DB キャッシュ / UTXO（自動 RAM）",
       "syncOn": "on",
       "syncOff": "off",
-      "syncFoot": "ãƒ–ãƒ­ãƒƒã‚¯ sync workerï¼šè‡ªå‹•ï¼ˆIBD ä¸­ 2-6 peersï¼‰ã€‚",
-      "finishTitle": "å®Œäº†ã—ã¦èµ·å‹•",
-      "finishHint": "ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ã‚»ã‚­ãƒ¥ãƒªãƒ†ã‚£ã€OS è‡ªå‹•èµ·å‹•ã€ã‚¦ã‚©ãƒ¬ãƒƒãƒˆãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ã€è¨­å®šã‚µãƒžãƒªãƒ¼ã€‚",
-      "finishBackupBanner": "<strong>ã‚¦ã‚©ãƒ¬ãƒƒãƒˆãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—å¿…é ˆ</strong> - ä¿å­˜ã—ã¦èµ·å‹•ã®å‰ã« <code>wallet.json</code> ã‚’ DL",
-      "finishPin": "6 æ¡ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ PINï¼ˆä»»æ„ï¼‰",
-      "finishAutostart": "OS ã‚µã‚¤ãƒ³ã‚¤ãƒ³æ™‚ã«èµ·å‹•",
+      "syncFoot": "ブロック sync worker：自動（IBD 中 2-6 peers）。",
+      "finishTitle": "完了して起動",
+      "finishHint": "ダッシュボードセキュリティ、OS 自動起動、ウォレットバックアップ、設定サマリー。",
+      "finishBackupBanner": "<strong>ウォレットバックアップ必須</strong> - 保存して起動の前に <code>wallet.json</code> を DL",
+      "finishPin": "6 桁ダッシュボード PIN（任意）",
+      "finishAutostart": "OS サインイン時に起動",
       "finishReview": "testnet · full · P2P both · bundled+zstd · wallet on",
-      "finishStartBtn": "ä¿å­˜ã—ã¦ãƒŽãƒ¼ãƒ‰èµ·å‹•"
+      "finishStartBtn": "保存してノード起動"
     },
     "list": {
-      "i18n": "6 UI è¨€èªžï¼ˆEnglishã€Deutschã€FranÃ§aisã€æ—¥æœ¬èªžã€ä¸­æ–‡ã€PortuguÃªsï¼‰",
-      "preflight": "è‡ªå‹• preflight - ãƒ•ã‚¡ã‚¤ã‚¢ã‚¦ã‚©ãƒ¼ãƒ«ã€ãƒãƒ¼ãƒˆã€CGNAT ãƒ’ãƒ³ãƒˆã€ãƒªãƒ–ãƒ¼ãƒˆ testnet ã® founder ãƒã‚§ãƒƒã‚¯",
-      "backup": "å®Œäº†æ™‚ã‚¦ã‚©ãƒ¬ãƒƒãƒˆãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ã‚²ãƒ¼ãƒˆï¼›å—ä¿¡ã‚¿ãƒ–ã¯ DL ã¾ãŸã¯ dismiss ã¾ã§ 30 æ—¥ã”ã¨ã«ãƒªãƒžã‚¤ãƒ³ãƒ‰",
-      "autostart": "OS ãƒ­ã‚°ã‚¤ãƒ³è‡ªå‹•èµ·å‹•ã€<code>dogego cert autostart</code> ãƒ‘ãƒªãƒ†ã‚£ãƒ—ãƒ­ãƒ¼ãƒ–ä»˜ã",
-      "dual": "Dual mainnet+testnet profile with shared datadir and separate RPC/dashboard ports",
-      "ibd": "IBD optimize on by default; auto dbcache sizes UTXO RAM from free memory",
-      "mempool": "Advanced mempool relay policy on finish (maxmempool, min relay, package limits, Full RBF)",
-      "encrypt": "Optional wallet encryption on finish (Core encryptwallet) after backup download",
-      "dgr": "DGR relay auto-configured when P2P mode is both or cgnat",
-      "tray": "System tray, <code>dogecoin://</code> link handler, and optional no-browser / no-webui flags"
+      "i18n": "6 UI 言語（English、Deutsch、Français、日本語、中文、Português）",
+      "preflight": "自動 preflight - ファイアウォール、ポート、CGNAT ヒント、リブート testnet の founder チェック",
+      "backup": "完了時ウォレットバックアップゲート；受信タブは DL または dismiss まで 30 日ごとにリマインド",
+      "autostart": "OS ログイン自動起動、<code>dogego cert autostart</code> パリティプローブ付き",
+      "dual": "datadir を共有し RPC/ダッシュボードのポートを分けた、メインネット+テストネットのデュアルプロファイル",
+      "ibd": "IBD 最適化は既定で有効。自動 dbcache が空きメモリから UTXO の RAM を決定",
+      "mempool": "完了時の高度なメンプール中継ポリシー（maxmempool、最小中継、パッケージ制限、Full RBF）",
+      "encrypt": "バックアップのダウンロード後、完了時に任意でウォレットを暗号化（Core encryptwallet）",
+      "dgr": "P2P モードが both または cgnat のとき DGR リレーを自動設定",
+      "tray": "システムトレイ、<code>dogecoin://</code> リンクハンドラー、任意の no-browser / no-webui フラグ"
     }
   },
   "compare": {
-    "title": "ã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼ãŒ DogeGo ã‚’é¸ã¶ç†ç”±",
-    "lead": "DogeGo is beta. Run it, break things, report what needs tuning. It ships capabilities Core does not (web dashboard, CGNAT relay, analytics, extensions).",
+    "title": "オペレーターが DogeGo を選ぶ理由",
+    "lead": "列は2つのコードベースです。DogeGo はベータ版です。動かして、壊して、調整が必要な点を報告してください。",
     "headers": {
-      "cap": "èƒ½åŠ›",
-      "doge": "DogeGo",
+      "cap": "能力",
+      "doge": "DogeGo Core",
       "core": "Dogecoin Core"
     },
     "rows": {
       "browserDashboard": {
-        "cap": "ãƒ–ãƒ©ã‚¦ã‚¶ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰",
-        "doge": ":2013 ã«çµ„ã¿è¾¼ã¿",
-        "core": "Qt ãƒ‡ã‚¹ã‚¯ãƒˆãƒƒãƒ—ã®ã¿"
+        "cap": "ブラウザダッシュボード",
+        "doge": ":2013 に組み込み",
+        "core": "Qt デスクトップのみ"
       },
       "setupWizard": {
-        "cap": "ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰",
-        "doge": "5 ã‚¹ãƒ†ãƒƒãƒ— · ãƒ—ãƒ­ãƒ•ã‚¡ã‚¤ãƒ« · preflight · ã‚¦ã‚©ãƒ¬ãƒƒãƒˆãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—",
-        "core": "æ‰‹å‹•è¨­å®š"
+        "cap": "セットアップウィザード",
+        "doge": "5 ステップ · プロファイル · preflight · ウォレットバックアップ",
+        "core": "手動設定"
+      },
+      "soloMining": {
+        "cap": "どのコンピューターでもマイニング",
+        "doge": "内蔵の CPU または GPU、追加マイナー不要",
+        "core": "外部マイナー / プール"
+      },
+      "multiPeerIbd": {
+        "cap": "マルチピアのブロックダウンロード",
+        "doge": "並列 IBD、自動 dbcache、ディスク不足時は一時停止",
+        "core": "Core 既定の IBD"
+      },
+      "inAppDocs": {
+        "cap": "アプリ内の運用ドキュメント",
+        "doge": "Docs タブ + dogego.org/guide",
+        "core": "別のウェブサイト"
       },
       "blockstepExplorer": {
-        "cap": "BlockStep ã‚¨ã‚¯ã‚¹ãƒ—ãƒ­ãƒ¼ãƒ©ãƒ¼",
-        "doge": "ã‚¤ãƒ³ã‚¿ãƒ©ã‚¯ãƒ†ã‚£ãƒ–ã‚¿ã‚¤ãƒ ãƒ©ã‚¤ãƒ³",
-        "core": "åŒæ¢±ã‚¨ã‚¯ã‚¹ãƒ—ãƒ­ãƒ¼ãƒ©ãƒ¼ãªã—"
+        "cap": "BlockStep エクスプローラー",
+        "doge": "インタラクティブタイムライン",
+        "core": "同梱エクスプローラーなし"
       },
       "postQuantum": {
-        "cap": "ãƒã‚¹ãƒˆé‡å­é€ä¿¡",
-        "doge": "FLC1/DIL2/RCG4 ã‚³ãƒŸãƒƒãƒˆãƒ¡ãƒ³ãƒˆ",
-        "core": "åˆ©ç”¨ä¸å¯"
+        "cap": "ポスト量子送信",
+        "doge": "FLC1/DIL2/RCG4 コミットメント",
+        "core": "利用不可"
       },
       "zstdCompression": {
-        "cap": "zstd ãƒ–ãƒ­ãƒƒã‚¯åœ§ç¸®",
-        "doge": "ä»»æ„ã€æ¯”çŽ‡ãƒ¡ãƒˆãƒªã‚¯ã‚¹ä»˜ã",
-        "core": "éžåœ§ç¸® blocks/"
+        "cap": "zstd ブロック圧縮",
+        "doge": "任意、比率メトリクス付き",
+        "core": "非圧縮 blocks/"
       },
       "cgnatRelay": {
-        "cap": "CGNAT / Starlink ãƒªãƒ¬ãƒ¼",
-        "doge": "é€ä¿¡ãƒžãƒ«ãƒãƒ”ã‚¢ãƒ¢ãƒ¼ãƒ‰",
-        "core": "å—ä¿¡ãƒãƒ¼ãƒˆå¿…è¦"
+        "cap": "CGNAT / Starlink リレー",
+        "doge": "送信マルチピアモード",
+        "core": "受信ポート必要"
+      },
+      "dgrQuic": {
+        "cap": "DGR QUIC リレー",
+        "doge": "クライアント / オペレーターのロール · TLS ピン · 指標",
+        "core": "なし"
+      },
+      "dualNetwork": {
+        "cap": "デュアルネットワークインスタンス",
+        "doge": "1 つのウィザードからメインネット + reboot テストネット",
+        "core": "datadir を手動で分ける"
+      },
+      "extensions": {
+        "cap": "拡張機能",
+        "doge": "カタログ（Doginals、ZK L2、RadioDoge、DogeOS、BBPoW）",
+        "core": "なし"
       },
       "spvMode": {
-        "cap": "SPV ãƒ¢ãƒ¼ãƒ‰",
-        "doge": "ãƒ˜ãƒƒãƒ€ãƒ¼ã®ã¿ãƒ—ãƒ­ãƒ•ã‚¡ã‚¤ãƒ«",
-        "core": "åˆ¥ãƒ„ãƒ¼ãƒ«"
+        "cap": "SPV モード",
+        "doge": "ヘッダーのみプロファイル",
+        "core": "別ツール"
       },
       "analyticsSidecar": {
-        "cap": "åˆ†æž sidecar",
-        "doge": "UI å†… Pebble ãƒãƒ£ãƒ¼ãƒˆ",
-        "core": "å¤–éƒ¨ãƒ„ãƒ¼ãƒ«"
+        "cap": "分析 sidecar",
+        "doge": "UI 内 Pebble チャート",
+        "core": "外部ツール"
       },
       "testnetAddresses": {
-        "cap": "Testnet T ã‚¢ãƒ‰ãƒ¬ã‚¹",
-        "doge": "ãƒªãƒ–ãƒ¼ãƒˆ testnet · Digishield min-diff",
-        "core": "ãƒ¬ã‚¬ã‚·ãƒ¼ testnet"
+        "cap": "Testnet T アドレス",
+        "doge": "リブート testnet · Digishield min-diff",
+        "core": "レガシー testnet"
       },
       "autoUpdate": {
-        "cap": "è‡ªå‹•æ›´æ–°",
-        "doge": "GitHub Releases · Web ãƒãƒŠãƒ¼ · CLI é€šçŸ¥",
-        "core": "æ‰‹å‹• DL"
+        "cap": "自動更新",
+        "doge": "GitHub Releases · Web バナー · CLI 通知",
+        "core": "手動 DL"
       },
       "walletBackupCare": {
-        "cap": "ã‚¦ã‚©ãƒ¬ãƒƒãƒˆãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ã‚±ã‚¢",
-        "doge": "ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã‚²ãƒ¼ãƒˆ · 30 æ—¥ãƒªãƒžã‚¤ãƒ³ãƒ€ãƒ¼ · éµãƒ­ãƒ¼ãƒ†ãƒ¼ã‚·ãƒ§ãƒ³",
-        "core": "ã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼è²¬ä»»"
+        "cap": "ウォレットバックアップケア",
+        "doge": "セットアップゲート · 30 日リマインダー · 鍵ローテーション",
+        "core": "オペレーター責任"
       },
       "osAutostart": {
-        "cap": "OS è‡ªå‹•èµ·å‹•",
-        "doge": "ãƒ­ã‚°ã‚¤ãƒ³è‡ªå‹•èµ·å‹• + cert ãƒ—ãƒ­ãƒ¼ãƒ–",
-        "core": "æ‰‹å‹•ã‚µãƒ¼ãƒ“ã‚¹è¨­å®š"
+        "cap": "OS 自動起動",
+        "doge": "ログイン自動起動 + cert プローブ",
+        "core": "手動サービス設定"
+      },
+      "trayAutoUpdate": {
+        "cap": "システムトレイ + 自動更新インストール",
+        "doge": "SHA256 検証 · ネイティブ通知",
+        "core": "手動ダウンロード"
       },
       "dashboardI18n": {
-        "cap": "ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰ i18n",
-        "doge": "ã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰ + UI ã§ 6 è¨€èªž",
-        "core": "è‹±èªž Qt ã®ã¿"
+        "cap": "ダッシュボード i18n",
+        "doge": "ウィザード + UI で 6 言語",
+        "core": "英語 Qt のみ"
       },
       "coreSideBySide": {
-        "cap": "Core ä¸¦åˆ—ãƒ—ãƒ­ãƒ¼ãƒ–",
-        "doge": "ãƒ©ã‚¤ãƒ– compare · cert ãƒžãƒˆãƒªã‚¯ã‚¹ · ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ãƒ—ãƒªã‚»ãƒƒãƒˆ",
-        "core": "å¤–éƒ¨ã‚¹ã‚¯ãƒªãƒ—ãƒˆ"
+        "cap": "Core 並列プローブ",
+        "doge": "ライブ compare · cert マトリクス · コンソールプリセット",
+        "core": "外部スクリプト"
       },
       "coreWalletMigration": {
-        "cap": "Core wallet.dat ç§»è¡Œ",
-        "doge": "ãƒã‚¤ãƒ†ã‚£ãƒ– BDB ãƒ—ãƒ­ãƒ¼ãƒ– · ã‚¤ãƒ³ãƒãƒ¼ãƒˆ · æš—å·åŒ–ãƒ‘ã‚¹ãƒ•ãƒ¬ãƒ¼ã‚º · Core RPC ãƒ•ã‚©ãƒ¼ãƒ«ãƒãƒƒã‚¯",
-        "core": "ãƒã‚¤ãƒ†ã‚£ãƒ– wallet.dat å½¢å¼"
+        "cap": "Core wallet.dat 移行",
+        "doge": "ネイティブ BDB プローブ · インポート · 暗号化パスフレーズ · Core RPC フォールバック",
+        "core": "ネイティブ wallet.dat 形式"
       },
       "productionCertification": {
-        "cap": "æœ¬ç•ªèªè¨¼",
-        "doge": "é€²è¡Œä¸­ (beta)",
-        "core": "ç¢ºç«‹"
+        "cap": "本番認証",
+        "doge": "進行中 (beta)",
+        "core": "確立"
       }
     }
   },
   "networks": {
-    "title": "ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯ã¨ãƒãƒ¼ãƒˆ",
+    "title": "ネットワークとポート",
+    "intro": "dogecoinconf.json（またはセットアップウィザード）で network を mainnet または testnet に設定します。JSON-RPC と着信 P2P は Dogecoin Core と同じです：mainnet 22555 / 22556、reboot testnet 44555 / 44556。Dogecoin Core がすでに 22555 を使っているときだけ 22557 を使います。",
     "headers": {
-      "service": "ã‚µãƒ¼ãƒ“ã‚¹",
+      "service": "サービス",
       "mainnet": "Mainnet",
-      "rebootTestnet": "ãƒªãƒ–ãƒ¼ãƒˆ testnet"
+      "rebootTestnet": "リブート testnet"
     },
     "rows": {
       "webDashboard": {
-        "service": "Web ãƒ€ãƒƒã‚·ãƒ¥ãƒœãƒ¼ãƒ‰",
+        "service": "Web ダッシュボード",
         "mainnet": "localhost:2013",
         "rebootTestnet": "localhost:2013"
       },
       "jsonRpc": {
         "service": "JSON-RPC",
-        "mainnet": "127.0.0.1:22557",
-        "rebootTestnet": "127.0.0.1:18556"
+        "mainnet": "127.0.0.1:22555",
+        "rebootTestnet": "127.0.0.1:44555"
       },
       "p2p": {
         "service": "P2P",
         "mainnet": ":22556",
         "rebootTestnet": ":44556"
       },
+      "dnsSeed": {
+        "service": "DNS シード",
+        "rebootTestnet": "<a href=\"https://tseed.dogego.org\" rel=\"noopener\"><code>tseed.dogego.org</code></a> と <a href=\"https://tseed.thedogego.org\" rel=\"noopener\"><code>tseed.thedogego.org</code></a>（内蔵、最初に問い合わせ）"
+      },
       "configFile": {
-        "service": "è¨­å®šãƒ•ã‚¡ã‚¤ãƒ«",
-        "value": "ãƒ‡ãƒ¼ã‚¿ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªå†…ã® dogecoinconf.json"
+        "service": "設定ファイル",
+        "value": "データディレクトリ内の dogecoinconf.json"
       },
       "testnetAddresses": {
-        "service": "Testnet ã‚¢ãƒ‰ãƒ¬ã‚¹",
-        "value": "ãƒªãƒ–ãƒ¼ãƒˆ testnetï¼šã™ã¹ã¦ã® P2PKH ã‚¢ãƒ‰ãƒ¬ã‚¹ã¯ T ã§å§‹ã¾ã‚‹ï¼ˆãƒ—ãƒ¬ãƒ•ã‚£ãƒƒã‚¯ã‚¹ 0x41ï¼‰"
+        "service": "Testnet アドレス",
+        "value": "リブート testnet：すべての P2PKH アドレスは T で始まる（プレフィックス 0x41）"
       }
     }
   },
   "download": {
-    "title": "DogeGo ã‚’ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰",
-    "lead": "Go ãŒã‚µãƒãƒ¼ãƒˆã™ã‚‹å…¨ãƒ—ãƒ©ãƒƒãƒˆãƒ•ã‚©ãƒ¼ãƒ å‘ã‘ãƒ“ãƒ«ãƒ‰æ¸ˆã¿ãƒã‚¤ãƒŠãƒªã€‚",
-    "checkingTitle": "Checking GitHub Releasesâ€¦",
-    "checkingBody": "Querying qlpqlp/dogego, dogeorg/dogego, and dogecoinfoundation/dogego for the newest release or pre-release tag.",
-    "soonTitle": "Pre-built binaries - available soon",
-    "soonBody": "No GitHub Release has been published yet on the configured repos. Build from source below, or watch <a href=\"https://github.com/qlpqlp/dogego\" rel=\"noopener noreferrer\" target=\"_blank\">github.com/qlpqlp/dogego</a> for the first tagged release.",
-    "soonCta": "Build from source",
-    "soonLink": "Available soon",
-    "soonHeroNote": "No release published yet - build from source or check back soon.",
-    "readyTitle": "Latest release {version}",
-    "readyTitlePrerelease": "Latest pre-release {version}",
-    "readyBody": "Newest semver from GitHub Releases (<strong>{source}</strong>).",
-    "readyBodyPrerelease": "Newest pre-release from GitHub Releases (<strong>{source}</strong>).",
-    "readyHeroNote": "Latest on {source}",
-    "readyHeroNotePrerelease": "Latest pre-release on {source}",
-    "heroCta": "Download {version}",
-    "showMore": "Show more",
-    "showLess": "Show less",
-    "viewSource": "View source on GitHub",
-    "assetsHeading": "Download by platform",
-    "getReleases": "Releases ã‚’å–å¾—",
+    "title": "DogeGo をダウンロード",
+    "lead": "バージョンタグを push すると、GitHub Releases（dogego-org/dogego）にインストーラーとバイナリを公開します。Windows Setup と exe（amd64/arm64）、macOS .dmg（Apple Silicon/Intel）、Linux AppImage/.deb/.rpm とバイナリ（amd64/arm64）。",
+    "checkingTitle": "GitHub Releases を確認中…",
+    "checkingBody": "dogego-org/dogego の GitHub Releases を確認しています…",
+    "soonTitle": "ビルド済みバイナリ - 近日公開",
+    "soonBody": "dogego-org/dogego にはまだ GitHub Release が公開されていません。下のソースからビルドするか、最初のタグ付きリリースについて <a href=\"https://github.com/dogego-org/dogego\" rel=\"noopener noreferrer\" target=\"_blank\">github.com/dogego-org/dogego</a> を確認してください。",
+    "soonCta": "ソースからビルド",
+    "soonLink": "まもなく公開",
+    "soonHeroNote": "リリースはまだ公開されていません - ソースからビルドするか、しばらくしてから再度確認してください。",
+    "readyTitle": "最新リリース {version}",
+    "readyTitlePrerelease": "最新プレリリース {version}",
+    "readyBody": "GitHub Releases の最新 semver（<strong>{source}</strong>）。",
+    "readyBodyPrerelease": "GitHub Releases の最新プレリリース（<strong>{source}</strong>）。",
+    "readyHeroNote": "{source} の最新版",
+    "readyHeroNotePrerelease": "{source} の最新プレリリース",
+    "heroCta": "{version} をダウンロード",
+    "showMore": "さらに表示",
+    "showLess": "折りたたむ",
+    "viewSource": "GitHub でソースを見る",
+    "assetsHeading": "プラットフォーム別ダウンロード",
+    "getReleases": "Releases を取得",
     "platforms": {
       "windows": {
         "name": "Windows",
-        "arch": "amd64"
+        "arch": "amd64 · arm64"
       },
       "macosIntel": {
         "name": "macOS (Intel)",
@@ -696,90 +839,113 @@
       },
       "linux": {
         "name": "Linux",
-        "arch": "amd64"
+        "arch": "amd64 · arm64"
+      },
+      "macos": {
+        "name": "macOS",
+        "arch": "Apple Silicon · Intel"
       }
     },
-    "downloadLink": "ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰",
+    "downloadLink": "ダウンロード",
     "sha256Label": "SHA256",
     "copySha": "Copy",
     "copiedSha": "Copied",
-    "copyShaAria": "Copy SHA256 checksum",
+    "copyShaAria": "SHA256 チェックサムをコピー",
     "badgeStable": "Stable",
     "badgePrerelease": "Pre-release",
-    "checksumPending": "Loading checksumâ€¦",
-    "checksumUnavailable": "Checksum not published",
-    "readyBodyPlain": "Latest {version} from {source}. Verify SHA256 below before installing.",
-    "readyBodyPrereleasePlain": "Latest pre-release {version} from {source}. Verify SHA256 below before installing.",
-    "soonBodyPlain": "No GitHub Release published yet. Build from source below.",
-    "buildTitle": "ã‚½ãƒ¼ã‚¹ã‹ã‚‰ãƒ“ãƒ«ãƒ‰",
+    "checksumPending": "チェックサムを読み込み中…",
+    "checksumUnavailable": "チェックサム未公開",
+    "readyBodyPlain": "{source} の最新 {version}。インストール前に下の SHA256 を確認してください。",
+    "readyBodyPrereleasePlain": "{source} の最新プレリリース {version}。インストール前に下の SHA256 を確認してください。",
+    "soonBodyPlain": "GitHub Release はまだ公開されていません。下のソースからビルドしてください。",
+    "buildTitle": "ソースからビルド",
     "buildEditorTitle": "bash · dogego",
-    "buildCode": "git clone https://github.com/qlpqlp/dogego.git\ncd dogego/DogeGo\ngo build -o dogego ./cmd/dogego\n./dogego",
-    "buildNote": "<a href=\"https://go.dev/dl/\" rel=\"noopener noreferrer\" target=\"_blank\">Go 1.22+</a> ãŒå¿…è¦ã€‚ã‚¢ãƒ—ãƒªã‚½ãƒ¼ã‚¹ã¯ <code>DogeGo/</code>ã€Web ã‚µã‚¤ãƒˆã¯ãƒªãƒãƒ«ãƒ¼ãƒˆ <code>docs/</code>ã€‚",
+    "buildCode": "git clone https://github.com/dogego-org/dogego.git\ncd dogego/core\ngo build -o dogego ./cmd/dogego\n./dogego",
+    "buildNote": "<a href=\"https://go.dev/dl/\" rel=\"noopener noreferrer\" target=\"_blank\">Go 1.22+</a> が必要。アプリソースは <code>core/</code>、Web サイトはリポルート <code>docs/</code>。",
     "copyCode": "Copy",
     "copiedCode": "Copied",
-    "copyCodeAria": "Copy build commands",
-    "viewRepo": "ãƒªãƒã‚¸ãƒˆãƒªã‚’è¦‹ã‚‹"
+    "copyCodeAria": "ビルドコマンドをコピー",
+    "viewRepo": "リポジトリを見る",
+    "options": {
+      "setupX64": "セットアップ (x64)",
+      "setupArm64": "セットアップ (arm64)",
+      "exeAmd64": "ポータブル exe (amd64)",
+      "exeArm64": "ポータブル exe (arm64)",
+      "dmgArm64": "ディスクイメージ (Apple Silicon)",
+      "dmgAmd64": "ディスクイメージ (Intel)",
+      "binDarwinArm64": "バイナリ (darwin-arm64)",
+      "binDarwinAmd64": "バイナリ (darwin-amd64)",
+      "appimageAmd64": "AppImage (x86_64)",
+      "appimageArm64": "AppImage (aarch64)",
+      "debAmd64": "Debian パッケージ (amd64)",
+      "debArm64": "Debian パッケージ (arm64)",
+      "rpmAmd64": "RPM (x86_64)",
+      "rpmArm64": "RPM (aarch64)",
+      "binLinuxAmd64": "バイナリ (linux-amd64)",
+      "binLinuxArm64": "バイナリ (linux-arm64)"
+    }
   },
   "developers": {
-    "title": "é–‹ç™ºè€…å‘ã‘",
-    "lead": "Dogecoin Core ã¨åŒã˜ JSON-RPC å½¢çŠ¶ã§çµ±åˆã€‚",
+    "title": "開発者向け",
+    "lead": "Dogecoin Core と同じ形の JSON-RPC、自分で出せる拡張、オンラインとアプリ内の運用ドキュメント。",
     "openrpc": {
-      "title": "OpenRPC ã¨ cookbook",
-      "body": "ãƒ©ã‚¤ãƒ–èƒ½åŠ›ãƒžãƒ‹ãƒ•ã‚§ã‚¹ãƒˆ <code>/api/capabilities</code>ã€OpenRPC <code>/api/openrpc.json</code>ã€‚"
+      "title": "OpenRPC と cookbook",
+      "body": "ライブ能力マニフェスト <code>/api/capabilities</code>、OpenRPC <code>/api/openrpc.json</code>。"
     },
     "extensions": {
       "title": "Extension RPC",
-      "body": "Third-party packages register <code>dogego_ext_&lt;id&gt;_&lt;method&gt;</code> handlers. See <code>DogeGo/docs/EXTENSIONS.md</code>, <code>dogego.zkl2</code> (submitproof, verifyproof, P2P zkinv), <code>dogego.doginals</code> (indexrange, putasset, P2P dinv), and beta <code>dogego.bbpow</code> (compare, verifyproof, buildcommitment)."
+      "body": "Third-party packages register <code>dogego_ext_&lt;id&gt;_&lt;method&gt;</code> handlers. See <code>core/docs/EXTENSIONS.md</code>, <code>dogego.zkl2</code> (submitproof, verifyproof, P2P zkinv), <code>dogego.doginals</code> (indexrange, putasset, P2P dinv), and beta <code>dogego.bbpow</code> (compare, verifyproof, buildcommitment)."
     },
     "docs": {
-      "title": "Full documentation",
-      "body": "Operator guides, DIPs, extension authoring, and the Bitcoin white paper on the <a href=\"guide/\">public docs site</a> - the same library as the in-app Docs tab."
+      "title": "すべてのドキュメント",
+      "body": "運用ガイド、DIP、拡張機能の作成、Bitcoin ホワイトペーパーを<a href=\"guide/\">公開ドキュメントサイト</a>で - アプリ内 Docs タブと同じライブラリです。"
     },
     "zmq": {
-      "title": "ZMQ é€šçŸ¥",
-      "body": "hash blocksã€hash transactionsã€raw blocksã€raw transactions ã‚’è³¼èª­ã€‚"
+      "title": "ZMQ 通知",
+      "body": "hash blocks、hash transactions、raw blocks、raw transactions を購読。"
     },
     "auth": {
-      "title": "èªè¨¼ã¨ãƒ¬ãƒ¼ãƒˆåˆ¶é™",
-      "body": "Cookie èªè¨¼ã€HTTP basic authã€IP è¨±å¯ãƒªã‚¹ãƒˆã€è¨­å®šå¯èƒ½ãƒ¬ãƒ¼ãƒˆåˆ¶é™ã€‚"
+      "title": "認証とレート制限",
+      "body": "Cookie 認証、HTTP basic auth、IP 許可リスト、設定可能レート制限。"
     }
   },
   "disclaimer": {
-    "title": "Beta: try it",
-    "body": "DogeGo is a pure-Go Dogecoin full node with Core-compatible consensus, RPC, wallet migration, and mining. It is <strong>beta</strong>: please run it on testnet or mainnet, try the workflows you care about, and tell us what needs tuning. Storage uses DogeGo native layout (not Core LevelDB); optional long-haul self-cert is in the dashboard Features tab (<code>dogego cert live-soak</code>)."
+    "title": "ベータ版: お試しください",
+    "body": "DogeGo Core は純粋な Go のコードです。合意、RPC、ウォレット移行、マイニングの形は Dogecoin Core に合わせています。<strong>ベータ</strong>です。テストネットまたはメインネットで動かし、調整が必要な点を教えてください。保存は DogeGo Core 自身のレイアウトです。Dogecoin Core は LevelDB のままです。任意の長期自己認証はダッシュボードの Docs タブ、機能セクション（<code>dogego cert live-soak</code>）。"
   },
   "footer": {
-    "tagline": "ã‚ˆã‚Šé«˜é€Ÿãª Dogecoin ãƒ•ãƒ«ãƒŽãƒ¼ãƒ‰ã€Go ã§æ›¸ã‹ã‚Œãƒ–ãƒ©ã‚¦ã‚¶ã‹ã‚‰é‹ç”¨ã€‚",
+    "tagline": "より高速な Dogecoin フルノード、Go で書かれブラウザから運用。",
     "uaLabel": "P2P user-agent",
-    "uaNote": "ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯ä¸Š DogeGo ã¨ã—ã¦å‘ŠçŸ¥ã€‚Shibetoshi ã§ã‚‚ Core ã§ã‚‚ãªã„ã€‚ä»»æ„ã‚³ãƒ¡ãƒ³ãƒˆï¼š<code>/DogeGo:0.1.0-beta(your-note)/</code>",
-    "productHeading": "è£½å“",
-    "productFullnode": "Full node",
+    "uaNote": "ネットワーク上では DogeGo として告知します。Shibetoshi でも Dogecoin Core でもありません。任意コメント：<code>/DogeGo:0.1.1-beta(your-note)/</code>",
+    "productHeading": "製品",
+    "productFullnode": "フルノード",
     "productRoadmap": "Roadmap",
-    "productFeatures": "æ©Ÿèƒ½",
-    "productCare": "ã‚ªãƒšãƒ¬ãƒ¼ã‚¿ãƒ¼ã‚±ã‚¢",
+    "productFeatures": "機能",
+    "productCare": "オペレーターケア",
     "productBlockstep": "BlockStep",
-    "productWizard": "ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã‚¦ã‚£ã‚¶ãƒ¼ãƒ‰",
-    "productVsCore": "vs Core",
-    "productDownload": "ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰",
-    "devHeading": "é–‹ç™ºè€…",
+    "productWizard": "セットアップウィザード",
+    "productVsCore": "DogeGo Core と Dogecoin Core",
+    "productDownload": "ダウンロード",
+    "devHeading": "開発者",
     "devRpc": "JSON-RPC",
     "devGithub": "GitHub",
     "devReleases": "Releases",
-    "devNetworks": "ãƒãƒ¼ãƒˆã¨ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯",
-    "copyright": "DogeGo v0.1.0-beta · Dogecoin Node · dogego.org",
-    "disclaimer": "ãƒ¡ã‚¤ãƒ³ãƒãƒƒãƒˆã®ã‚³ãƒ³ã‚»ãƒ³ã‚µã‚¹ã¯ Core ã«å¾“ã„ã¾ã™ï¼ˆãƒ—ãƒ­ãƒˆã‚³ãƒ«ãƒ•ã‚©ãƒ¼ã‚¯ãªã—ï¼‰ã€‚ãƒã‚¤ãƒ†ã‚£ãƒ– Go ã‚¹ãƒˆãƒ¬ãƒ¼ã‚¸ã€‚Features / dogego cert live-soak ã§ä»»æ„ã‚»ãƒ«ãƒ•è¨¼æ˜Žã€‚",
-    "devDocs": "Documentation"
+    "devNetworks": "ポートとネットワーク",
+    "copyright": "DogeGo v0.1.1-beta · Dogecoin Node · dogego.org",
+    "disclaimer": "メインネットの規則は Dogecoin Core に従います（プロトコルフォークなし）。DogeGo Core はネイティブな Go ストレージを使います。任意の自己認証は Docs タブ（機能）/ dogego cert live-soak。",
+    "devDocs": "ドキュメント",
+    "devCredits": "クレジット"
   },
   "guide": {
-    "title": "DogeGo documentation",
-    "lead": "Read how DogeGo works without installing. Same guides as the in-app Docs tab, plus Satoshi Nakamoto Bitcoin white paper.",
-    "search": "Search docs...",
-    "back": "Back",
-    "index": "Index",
-    "download": "Download DogeGo",
-    "loading": "Loading documentation...",
-    "toc": "ãƒ‰ã‚­ãƒ¥ãƒ¡ãƒ³ãƒˆãƒ¡ãƒ‹ãƒ¥ãƒ¼",
-    "tocOpen": "ãƒ‰ã‚­ãƒ¥ãƒ¡ãƒ³ãƒˆãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚’é–‹ã",
-    "tocClose": "ãƒ‰ã‚­ãƒ¥ãƒ¡ãƒ³ãƒˆãƒ¡ãƒ‹ãƒ¥ãƒ¼ã‚’é–‰ã˜ã‚‹"
+    "title": "DogeGo ドキュメント",
+    "lead": "インストールせずに DogeGo の仕組みを読めます。アプリ内 Docs タブと同じガイドに加え、Satoshi Nakamoto の Bitcoin ホワイトペーパーも。",
+    "search": "ドキュメントを検索...",
+    "back": "戻る",
+    "index": "目次",
+    "download": "DogeGo をダウンロード",
+    "loading": "ドキュメントを読み込み中...",
+    "toc": "ドキュメントメニュー",
+    "tocOpen": "ドキュメントメニューを開く",
+    "tocClose": "ドキュメントメニューを閉じる"
   }
 }

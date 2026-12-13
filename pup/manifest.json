@@ -2,12 +2,12 @@
   "manifestVersion": 1,
   "meta": {
     "name": "DogeGo",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "logoPath": "logo.png",
     "shortDescription": "Much Faster Full Dogecoin Node",
     "longDescription": "DogeGo is an open-source Dogecoin full node written in Go, with a built-in web dashboard, BlockStep explorer, HD wallet, and Core-compatible JSON-RPC. This PUP starts the setup wizard over plain HTTP (native -notls / DOGEGO_NO_TLS) for DogeBox. Use ./dogedata under /storage/dogego in the wizard, then configure the node in the web UI.",
     "upstreamVersions": {
-      "DogeGo": "0.1.0-beta"
+      "DogeGo": "0.1.1-beta"
     }
   },
   "config": {
@@ -16,7 +16,7 @@
   "container": {
     "build": {
       "nixFile": "pup.nix",
-      "nixFileSha256": "4936442dabbfac6fad72d34020028b92e4107d056c17ac2af4e03b68100fbe22"
+      "nixFileSha256": "f57a1521ab64d57ae6cdeae4357aba1279229f6a3b8ad0e48093c1c6dfeaf7fd"
     },
     "services": [
       {
@@ -83,7 +83,7 @@
   "interfaces": [
     {
       "name": "dogego-webui",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "permissionGroups": [
         {
           "name": "WebUI",
@@ -96,7 +96,7 @@
     },
     {
       "name": "dogego-p2p-mainnet",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "permissionGroups": [
         {
           "name": "P2P",
@@ -109,7 +109,7 @@
     },
     {
       "name": "dogego-p2p-testnet",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "permissionGroups": [
         {
           "name": "P2P",
@@ -122,7 +122,7 @@
     },
     {
       "name": "dogego-rpc",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "permissionGroups": [
         {
           "name": "RPC",
