@@ -177,20 +177,11 @@ jobs:
           set -euo pipefail
           export PATH="${MINGW_BIN}:$PATH"
           mkdir -p dist
-          # Static-link GMP/MPFR/zstd so the release .exe does not need MinGW DLLs on PATH.
-          # Private lib dir with ONLY .a files: gcc 16 otherwise prefers libmpfr.dll.a
-          # (__imp_mpfr_*). GMP_STATICLIB turns off dllimport in MSYS2 gmp.h / mpfr.h.
+          # Packaged libmpfr.a calls __imp___gmp* (GMP DLL). Rebuild it against static GMP.
           MINGW_PREFIX="$(cd "${MINGW_BIN}/.." && pwd)"
-          STATIC_LIBDIR="$(pwd)/.ci-static-libs"
-          rm -rf "$STATIC_LIBDIR"
-          mkdir -p "$STATIC_LIBDIR"
-          for f in "$MINGW_PREFIX/lib/libmpfr.a" "$MINGW_PREFIX/lib/libgmp.a" "$MINGW_PREFIX/lib/libzstd.a"; do
-            test -f "$f" || { echo "missing $f"; ls -la "$(dirname "$f")"; exit 1; }
-            cp "$f" "$STATIC_LIBDIR/"
-          done
-          export CGO_CFLAGS="-DGMP_STATICLIB"
-          unset LIBRARY_PATH PKG_CONFIG_PATH || true
-          export CGO_LDFLAGS="-L${STATIC_LIBDIR} -Wl,-Bstatic -lmpfr -lgmp -lzstd -Wl,-Bdynamic -lbcrypt -static-libgcc"
+          bash "$(cygpath -u "$GITHUB_WORKSPACE")/.github/scripts/windows-static-mpfr.sh" "$MINGW_PREFIX"
+          # shellcheck disable=SC1091
+          source ./.ci-static/cgo-env.sh
           # -H=windowsgui: no console window on double-click, Start Menu or sign-in autostart.
           go build -tags raccoon_g -trimpath -ldflags="-s -w -H=windowsgui" -o "dist/${{ matrix.asset }}" ./cmd/dogego
           if objdump -p "dist/${{ matrix.asset }}" | grep -Ei 'DLL Name:.*(libmpfr|libgmp|libzstd)'; then

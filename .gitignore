@@ -1,3 +1,6 @@
+# CI rebuild of static MPFR (windows-static-mpfr.sh)
+core/.ci-static/
+
 # Local build outputs (keep published extension package zips trackable)
 **/dist/**
 !**/dist/**/

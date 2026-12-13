@@ -12,7 +12,8 @@ package pqcrypto
 #cgo LDFLAGS: -lm
 #cgo linux LDFLAGS: -lgmp -lmpfr
 // Windows: MSYS2 gmp.h sets __GMP_LIBGMP_DLL unless GMP_STATICLIB is defined.
-// Without it gcc emits __imp_mpfr_* and static libmpfr.a cannot satisfy the link.
+// Without it gcc emits __imp_mpfr_* / __imp___gmp*. Packaged libmpfr.a was built
+// against the GMP DLL, so CI rebuilds MPFR (see .github/scripts/windows-static-mpfr.sh).
 #cgo windows CFLAGS: -DGMP_STATICLIB
 // Windows: static-link mpfr/gmp/zstd so Release .exe needs no MinGW DLLs. bcrypt stays dynamic.
 #cgo windows LDFLAGS: -Wl,-Bstatic -lmpfr -lgmp -lzstd -Wl,-Bdynamic -lbcrypt -static-libgcc

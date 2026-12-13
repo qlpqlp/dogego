@@ -9,12 +9,14 @@ on:
   pull_request:
     paths:
       - "core/pqcrypto/**"
+      - ".github/scripts/windows-static-mpfr.sh"
       - ".github/workflows/raccoon_g.yml"
       - ".github/workflows/release.yml"
   push:
     branches: [main, master]
     paths:
       - "core/pqcrypto/**"
+      - ".github/scripts/windows-static-mpfr.sh"
       - ".github/workflows/raccoon_g.yml"
       - ".github/workflows/release.yml"
   workflow_dispatch:
@@ -122,18 +124,10 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="/mingw64/bin:$PATH"
-          # Only .a files on -L so gcc 16 cannot pick libmpfr.dll.a (__imp_mpfr_*).
-          # GMP_STATICLIB turns off dllimport in MSYS2 gmp.h / mpfr.h.
-          STATIC_LIBDIR="$(pwd)/.ci-static-libs"
-          rm -rf "$STATIC_LIBDIR"
-          mkdir -p "$STATIC_LIBDIR"
-          for f in /mingw64/lib/libmpfr.a /mingw64/lib/libgmp.a /mingw64/lib/libzstd.a; do
-            test -f "$f" || { echo "missing $f"; ls -la "$(dirname "$f")"; exit 1; }
-            cp "$f" "$STATIC_LIBDIR/"
-          done
-          export CGO_CFLAGS="-DGMP_STATICLIB"
-          unset LIBRARY_PATH PKG_CONFIG_PATH || true
-          export CGO_LDFLAGS="-L${STATIC_LIBDIR} -Wl,-Bstatic -lmpfr -lgmp -lzstd -Wl,-Bdynamic -lbcrypt -static-libgcc"
+          # Packaged libmpfr.a calls __imp___gmp* (GMP DLL). Rebuild it against static GMP.
+          bash "$(cygpath -u "$GITHUB_WORKSPACE")/.github/scripts/windows-static-mpfr.sh" /mingw64
+          # shellcheck disable=SC1091
+          source ./.ci-static/cgo-env.sh
           go test -tags raccoon_g ./pqcrypto/ -run 'TestRaccoon|TestFalcon|TestDilithium' -count=1
           go test -tags raccoon_g ./consensus/ -run TestVerifyPQCarrierPairRaccoon -count=1
           go build -tags raccoon_g -o dogego-raccoon.exe ./cmd/dogego
